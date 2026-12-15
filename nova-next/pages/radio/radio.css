@@ -60,3 +60,7 @@ h1 { display: flex; align-items: center; gap: 10px; }
 
 .empty-note { color: var(--text-3); text-align: center; margin-top: 70px; line-height: 1.9; }
 .empty-note svg { width: 34px; height: 34px; color: var(--text-3); display: block; margin: 0 auto 10px; }
+
+/* Noorliummi Island: the Noor Li Ummi logo in the title bar */
+.titlebar .logo { background: url("../build/icon.png") center / cover no-repeat; border-radius: 6px; box-shadow: none; }
+.titlebar .logo i { display: none; }

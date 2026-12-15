@@ -72,6 +72,10 @@ the license asks of modified versions.
 - Reminder cards: a long source line no longer runs into the progress bar.
 - The Microsoft Store package (identity, location capability), built by GitHub Actions.
 
+## 1.0.8 (December 2026)
+- Quran Radio lists all of the plugin's stations again (1.0.6 had kept the recitation ones only).
+- The Noor Li Ummi logo in the title bar of the Radio and Tasks windows.
+
 ## Not changed yet
 - Plugins and news are still checked against the original author's signing key, so the two
   built-in plugins (Quran Radio, Tasks) work exactly as he published them, and nothing else can be
