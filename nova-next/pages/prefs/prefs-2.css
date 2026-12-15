@@ -89,3 +89,9 @@ html.i18n-wait body { visibility: hidden; }
 .ls-now .txt { min-width: 0; flex: 1; }
 .ls-title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ls-bar { display: block; width: 100%; margin-top: 6px; accent-color: #e6cf9a; }
+
+/* Noorliummi Island: Settings in the project's colours (emerald, gold), readable lists */
+:root { --accent: #2e9272; --accent-2: #e6cf9a; }
+.adhan-row .adhan-site, .ls-series { color: var(--text, #fff); background-color: rgba(255, 255, 255, .08); border: 0; }
+#lessons { margin-bottom: 22px; }
+#lessons .hint { margin: 8px 4px 0; font-size: 12px; color: var(--text-2); }

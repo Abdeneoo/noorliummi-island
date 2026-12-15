@@ -97,12 +97,20 @@ fn check_radio(m: &Value) -> Option<Map<String, Value>> {
         if name.is_empty() || !id_ok(s["id"].as_str().unwrap_or("")) || !radio_url_ok(s["url"].as_str().unwrap_or("")) {
             return None;
         }
+        // Noorliummi Island: the Qur'an radio is continuous recitation only (the reciters, and the
+        // mixed recitations). The talk stations, tafsir, translations and the rest are left out.
+        if !matches!(s["group"].as_str(), Some("القرّاء" | "تلاوات متنوعة")) {
+            continue;
+        }
         let mut st = json!({ "id": s["id"], "name": name, "url": s["url"], "group": text(&s["group"], 40) });
         // 1.8: a reciter's surahs, each played from its own file on mp3quran's server
         if let Some(su) = s.get("surahs") {
             st["surahs"] = check_surahs(su)?;
         }
         stations.push(st);
+    }
+    if stations.is_empty() {
+        return None;
     }
     let mut out = Map::new();
     out.insert("stations".into(), Value::Array(stations));

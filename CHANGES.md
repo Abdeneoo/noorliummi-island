@@ -63,6 +63,11 @@ the license asks of modified versions.
   direction from the place the prayer times are for.
 - A version raised on main is released by GitHub Actions by itself.
 
+## 1.0.6 (December 2026)
+- Quran Radio lists continuous recitation only: the reciters and the mixed recitations. The talk
+  stations, tafsir, hadith, adhkar and translation stations of the plugin are not shown.
+- Settings in the project's colours, and readable adhan and series lists.
+
 ## Not changed yet
 - Plugins and news are still checked against the original author's signing key, so the two
   built-in plugins (Quran Radio, Tasks) work exactly as he published them, and nothing else can be
