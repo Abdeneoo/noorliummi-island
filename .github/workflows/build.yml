@@ -52,6 +52,12 @@ jobs:
           "version: $version`nfiles:`n  - url: $name`n    sha512: $sha`n    size: $size`npath: $name`nsha512: $sha`nreleaseDate: '$date'`n" | Set-Content -NoNewline -Encoding utf8 nova-next\target\dist\latest.yml
           "VERSION=$version" >> $env:GITHUB_ENV
           Get-Content nova-next\target\dist\latest.yml
+      - name: Microsoft Store package (uploaded to Partner Center by hand)
+        run: powershell -ExecutionPolicy Bypass -File nova-next\installer\msix\build.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Noorliummi-Island-Store-${{ env.VERSION }}
+          path: nova-next/target/dist/Noorliummi-Island-*-Store.msixupload
       - uses: actions/upload-artifact@v4
         with:
           name: Noorliummi-Island-Setup-${{ env.VERSION }}

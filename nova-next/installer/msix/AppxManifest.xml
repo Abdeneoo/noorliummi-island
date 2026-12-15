@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The Microsoft Store package of Noorliummi Island (built by build.ps1, which fills in {VERSION}).
-     Same identity, app path and startup task as 1.7.0's (reference/AppxManifest-1.7.0.xml), so
-     the Store delivers it as an update; plus the notification listener for "App notifications on
-     the island". -->
+     The identity is the one Partner Center gave this app (Store ID 9NVQCF1XL568). The notification
+     listener is for "App notifications on the island". -->
 <Package
    xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
    xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
@@ -11,7 +10,7 @@
    xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities">
   <Identity Name="NoorLiUmmi.NoorliummiIsland"
     ProcessorArchitecture="x64"
-    Publisher="CN=REPLACE-WITH-OUR-STORE-PUBLISHER-ID"
+    Publisher="CN=3DC20670-A3C2-409F-85CD-61B658128FC4"
     Version="{VERSION}.0" />
   <Properties>
     <DisplayName>Noorliummi Island</DisplayName>
@@ -29,6 +28,8 @@
   <Capabilities>
     <uap3:Capability Name="userNotificationListener" />
     <rescap:Capability Name="runFullTrust" />
+    <!-- Noorliummi Island: the city for the prayer times, from Windows' location service -->
+    <DeviceCapability Name="location" />
   </Capabilities>
   <Applications>
     <Application Id="NoorliummiIsland" Executable="app\Noorliummi Island.exe" EntryPoint="Windows.FullTrustApplication">
