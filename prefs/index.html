@@ -305,6 +305,18 @@
       <section id="noor" class="page">
         <span class="noor-logo" aria-hidden="true"></span>
         <h1>Noor Li Ummi</h1>
+        <div class="group" id="lessons">
+          <h2>Lessons</h2>
+          <div class="card">
+            <div class="row"><div class="txt"><b>Series</b><small class="ls-by"></small></div><select class="btn ls-series" aria-label="Series"></select></div>
+            <div class="row ls-now" hidden>
+              <div class="txt"><b class="ls-title" dir="auto"></b><small class="ls-time"></small><input type="range" class="ls-bar" min="0" max="1" value="0" aria-label="Position"></div>
+              <div class="adhan-btns"><button class="btn accent ls-toggle">Pause</button><button class="btn ls-stop">Stop</button></div>
+            </div>
+            <div class="ls-list" dir="rtl" lang="ar"></div>
+          </div>
+          <p class="hint">Lessons play on the island and go on after this window is closed.</p>
+        </div>
         <p class="lead">What the site offers, one click away. Each opens in your browser.</p>
         <div class="group">
           <div class="card">
@@ -337,5 +349,7 @@
   </div>
   <div class="saved" id="saved" role="status">Saved</div>
   <script src="prefs.js"></script>
+  <script src="lessons-data.js"></script>
+  <script src="lessons.js"></script>
 </body>
 </html>

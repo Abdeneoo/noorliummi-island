@@ -93,6 +93,11 @@ pub fn notify_general(app: &Rc<RefCell<App>>) {
     crate::prefs::send(app, "general", g);
 }
 
+thread_local! {
+    /// Noorliummi Island: the last state the island's lesson player reported.
+    static LESSON: RefCell<Value> = const { RefCell::new(Value::Null) };
+}
+
 /// Settings > Support: the page names a link, the app holds the addresses.
 fn support_link(key: &str) -> Option<&'static str> {
     Some(match key {
@@ -229,6 +234,28 @@ fn prefs_channel(app: &Rc<RefCell<App>>, channel: &str, args: &[Value], id: Opti
                 }
             }
             r
+        }
+        // Noorliummi Island: lessons (Settings chooses, the island plays). Only the lecturer's
+        // podcast host is accepted, and the island is asked for its state on "lesson-get".
+        "lesson-cmd" => {
+            let ok_url = |u: &Value| u.as_str().is_some_and(|u| u.starts_with("https://api.spreaker.com/download/episode/") && u.len() < 200 && !u.contains(['"', '\'', ' ', '<']));
+            let ok = match arg0["cmd"].as_str() {
+                Some("play") => arg0["queue"].as_array().is_some_and(|q| !q.is_empty() && q.len() <= 80 && q.iter().all(|e| ok_url(&e["url"]) && e["key"].is_string() && e["title"].is_string())),
+                Some("pause" | "resume" | "stop" | "seek") => true,
+                _ => false,
+            };
+            if ok {
+                if let Some(p) = app.borrow().page.clone() {
+                    p.event("lesson", arg0.clone());
+                }
+            }
+            Value::Null
+        }
+        "lesson-get" => {
+            if let Some(p) = app.borrow().page.clone() {
+                p.event("lesson", json!({ "cmd": "get" }));
+            }
+            LESSON.with(|l| l.borrow().clone())
         }
         // Noorliummi Island: an adhan from noorliummi.io's public-domain ones
         "adhan-site-list" => crate::adhan::site_list(),
@@ -391,6 +418,12 @@ pub fn handle(app: &Rc<RefCell<App>>, msg: Msg, src: Src) {
         // (1.8.7) a verse / dhikr / du'a card for the taskbar strip (the strip is on)
         "strip-card" => {
             crate::taskbar::card(&arg0);
+            Value::Null
+        }
+        // Noorliummi Island: what the island's lesson player is doing, for Settings
+        "lesson-state" => {
+            LESSON.with(|l| *l.borrow_mut() = arg0.clone());
+            crate::prefs::send(app, "lesson-state", arg0.clone());
             Value::Null
         }
         "copy-text" => {

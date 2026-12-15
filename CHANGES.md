@@ -49,6 +49,13 @@ the license asks of modified versions.
 - A theme in the colours of Noor Li Ummi (emerald and gold), the default for new installs.
 - A left click on the tray icon, and Ctrl+Alt+I, bring back an island that was hidden.
 
+## 1.0.4 (December 2026)
+- Lessons: Settings › Noor Li Ummi lists the series of noorliummi.io (the Prophet's biography, the
+  Companions, stories of the Qur'an and others); a lesson plays on the island from the lecturer's
+  own podcast host, goes on to the next one, remembers where it stopped, and keeps playing after
+  Settings is closed. For this the island's page may play media from any https address.
+- Two desktop widgets: the request for a prayer, and a dhikr from Hisn al-Muslim that changes each hour.
+
 ## Not changed yet
 - Plugins and news are still checked against the original author's signing key, so the two
   built-in plugins (Quran Radio, Tasks) work exactly as he published them, and nothing else can be

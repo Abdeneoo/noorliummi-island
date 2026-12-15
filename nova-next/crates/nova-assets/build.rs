@@ -413,6 +413,14 @@ const PATCHES: &[(&str, &str, &str)] = &[
   <script src="views/adhan.js"></script>
 "##),
     ("index.html", "https://qurango.net https://*.qurango.net https://cdn.mp3quran.net", "https://qurango.net https://*.qurango.net https://cdn.mp3quran.net 'self'"),
+    // Noorliummi Island: the lessons of noorliummi.io, played by the island (pages/views/lessons.js)
+    // and chosen in Settings (pages/prefs/lessons.js). Their audio is on the lecturer's podcast
+    // host, which answers through other hosts, so the island may play media from any https address;
+    // nova-app (router.rs) only hands it addresses of that podcast host.
+    ("index.html", "  <script src=\"views/ready.js\"></script>\n", "  <script src=\"views/lessons.js\"></script>\n  <script src=\"views/ready.js\"></script>\n"),
+    ("index.html", "media-src ", "media-src https: "),
+    ("preload.js", "  onFeatures: on('features'),\n", "  onFeatures: on('features'),\n  onLesson: on('lesson'),\n  lessonState: (s) => ipcRenderer.send('lesson-state', s),\n"),
+    ("prefs/preload.js", "  onFeatures: on('features'),\n", "  onFeatures: on('features'),\n  lessonCmd: (c) => ipcRenderer.send('lesson-cmd', c),\n  lessonGet: () => ipcRenderer.invoke('lesson-get'),\n  onLessonState: on('lesson-state'),\n"),
 ];
 
 /// The file's bytes with this file's PATCHES made (each must match exactly once).
