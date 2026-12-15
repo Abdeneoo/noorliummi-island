@@ -35,6 +35,9 @@ the license asks of modified versions.
 - "Show on the taskbar" can be switched on (Nova Island 1.8.7 kept it off as "Coming soon"). It is
   marked experimental.
 
+## 1.0.2 (December 2026)
+- Reminder cards are shorter: smaller text sizes.
+
 ## Not changed yet
 - Plugins and news are still checked against the original author's signing key, so the two
   built-in plugins (Quran Radio, Tasks) work exactly as he published them, and nothing else can be

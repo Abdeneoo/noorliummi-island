@@ -72,7 +72,7 @@
     }
     // diacritics and Qur'anic marks (U+064B–065F, U+0670, U+06D6–06ED) add characters but no width
     const len = item.text.replace(/[ً-ٰٟۖ-ۭ]/g, '').length;
-    let fs = len <= 40 ? 30 : len <= 80 ? 26 : 23;
+    let fs = len <= 40 ? 25 : len <= 80 ? 22 : 20; // Noorliummi Island: a shorter card (Nova Island: 30, 26, 23)
     const w = anchor.vertical ? V_WIDTH : WIDTH;
     measure.style.width = `${w - 44}px`;
     measure.innerHTML = words(item);
@@ -80,7 +80,7 @@
     // padding 12 + head 24 + gaps 12 + ref 16 + bottom 16
     for (;;) {
       measure.style.setProperty('--rm-fs', `${fs}px`);
-      if (fs <= 17 || measure.scrollHeight + 82 <= MAX_H) break;
+      if (fs <= 15 || measure.scrollHeight + 82 <= MAX_H) break;
       fs -= 2;
     }
     layer.style.setProperty('--rm-fs', `${fs}px`);
