@@ -1,13 +1,18 @@
 # Builds Noorliummi Island on Windows: the app and its installer.
 # Every push to main: the installer as a downloadable artifact of the run.
-# A tag vX.Y.Z (equal to the version in nova-next/crates/nova-app/Cargo.toml): a GitHub release
-# with the installer and latest.yml, which is what the app's updater reads.
+# A release (the installer and latest.yml, which is what the app's updater reads): Actions > build >
+# Run workflow with "release" ticked, or a pushed tag vX.Y.Z equal to the app's version.
 name: build
 on:
   push:
     branches: [main]
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      release:
+        description: 'Publish this version as a release (the app updates itself from it)'
+        type: boolean
+        default: false
 permissions:
   contents: write
 jobs:
@@ -52,11 +57,12 @@ jobs:
           path: |
             nova-next/target/dist/Noorliummi-Island-Setup-*.exe
             nova-next/target/dist/latest.yml
-      - name: Release (tags only)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Release (a tag, or "Run workflow" with release ticked)
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release)
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ("v$env:VERSION" -ne "${{ github.ref_name }}") { throw "tag ${{ github.ref_name }} is not the app's version $env:VERSION" }
-          gh release create "${{ github.ref_name }}" "nova-next/target/dist/Noorliummi-Island-Setup-$env:VERSION.exe" nova-next/target/dist/latest.yml --title "Noorliummi Island $env:VERSION" --generate-notes
+          $tag = "v$env:VERSION"
+          if ("${{ github.ref_type }}" -eq 'tag' -and $tag -ne "${{ github.ref_name }}") { throw "tag ${{ github.ref_name }} is not the app's version $env:VERSION" }
+          gh release create $tag "nova-next/target/dist/Noorliummi-Island-Setup-$env:VERSION.exe" nova-next/target/dist/latest.yml --target "${{ github.sha }}" --title "Noorliummi Island $env:VERSION" --generate-notes
