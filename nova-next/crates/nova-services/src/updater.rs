@@ -14,7 +14,7 @@ use sha2::{Digest, Sha512};
 
 use crate::ctx::{now_ms, Ctx, Wake};
 
-pub const FEED: &str = "https://github.com/NOVA-TECH-KIT/nova-island/releases/latest/download/";
+pub const FEED: &str = "https://github.com/Abdeneoo/noorliummi-island/releases/latest/download/";
 const FIRST_MS: u64 = 60 * 1000;
 const EVERY_MS: u64 = 6 * 60 * 60 * 1000;
 const DAY_MS: f64 = 24.0 * 60.0 * 60.0 * 1000.0;
@@ -310,8 +310,8 @@ mod tests {
 
     #[test]
     fn latest_yml() {
-        let y = "version: 1.9.1\nfiles:\n  - url: Nova-Island-Setup-1.9.1.exe\n    sha512: abc==\n    size: 5\npath: Nova-Island-Setup-1.9.1.exe\nsha512: abc==\nreleaseDate: '2026-11-03T00:00:00.000Z'\n";
-        assert_eq!(parse_latest(y), Some(Release { version: "1.9.1".into(), path: "Nova-Island-Setup-1.9.1.exe".into(), sha512: "abc==".into() }));
+        let y = "version: 1.9.1\nfiles:\n  - url: Noorliummi-Island-Setup-1.9.1.exe\n    sha512: abc==\n    size: 5\npath: Noorliummi-Island-Setup-1.9.1.exe\nsha512: abc==\nreleaseDate: '2026-11-03T00:00:00.000Z'\n";
+        assert_eq!(parse_latest(y), Some(Release { version: "1.9.1".into(), path: "Noorliummi-Island-Setup-1.9.1.exe".into(), sha512: "abc==".into() }));
         assert_eq!(parse_latest("files:\n  - url: x\n"), None);
     }
 
@@ -324,7 +324,7 @@ mod tests {
         assert!(newer("1.9.0-beta.10", "1.9.0-beta.2") && !newer("1.9.0-beta.2", "1.9.0-beta.10"));
         assert!(newer("1.9.0-rc.1", "1.9.0-beta.9") && newer("1.9.0-beta.1.1", "1.9.0-beta.1") && newer("1.9.0-beta", "1.9.0-1"));
         assert!(!newer("1.9.0+build.5", "1.9.0+build.4") && !newer("1.9.0-beta.1", "1.9.0-beta.1"));
-        assert_eq!(safe_name("Nova-Island-Setup-1.9.1.exe").as_deref(), Some("Nova-Island-Setup-1.9.1.exe"));
+        assert_eq!(safe_name("Noorliummi-Island-Setup-1.9.1.exe").as_deref(), Some("Noorliummi-Island-Setup-1.9.1.exe"));
         assert_eq!(safe_name("x/../evil.bat"), None);
     }
 }

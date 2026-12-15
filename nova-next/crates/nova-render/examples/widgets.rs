@@ -23,7 +23,7 @@ fn main() {
         .enumerate()
         .find(|(i, a)| !a.starts_with("--") && (*i == 0 || !takes_value.contains(&args[i - 1].as_str())))
         .map(|(_, a)| PathBuf::from(a))
-        .unwrap_or_else(|| PathBuf::from(std::env::var("APPDATA").unwrap_or_default()).join("dynamic-nova"));
+        .unwrap_or_else(|| PathBuf::from(std::env::var("APPDATA").unwrap_or_default()).join("noorliummi-island"));
 
     if args.iter().any(|a| a == "--fresh") {
         let mut v = nova_render::desktop::read(&dir);
@@ -42,11 +42,11 @@ fn main() {
     if args.iter().any(|a| a == "--test-explorer-restart") {
         use windows::{core::w, Win32::{Foundation::{LPARAM, WPARAM}, UI::WindowsAndMessaging::*}};
         unsafe {
-            let h = FindWindowW(w!("NovaWidget"), None).expect("widget window");
+            let h = FindWindowW(w!("NoorliummiWidget"), None).expect("widget window");
             let _ = DestroyWindow(h);
-            let watch = FindWindowW(w!("NovaWidgetWatch"), None).expect("watcher");
+            let watch = FindWindowW(w!("NoorliummiWidgetWatch"), None).expect("watcher");
             let _ = SendMessageW(watch, RegisterWindowMessageW(w!("TaskbarCreated")), Some(WPARAM(0)), Some(LPARAM(0)));
-            let back = FindWindowW(w!("NovaWidget"), None);
+            let back = FindWindowW(w!("NoorliummiWidget"), None);
             println!("after TaskbarCreated: widget window there = {}, visible = {}", back.is_ok(), back.map(|h| IsWindowVisible(h).as_bool()).unwrap_or(false));
         }
         return;

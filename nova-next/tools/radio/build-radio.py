@@ -1,4 +1,4 @@
-"""Quran Radio 1.1.0 for Nova Island: the 1.0.0 stations, sorted into clear groups, and each
+"""Quran Radio 1.1.0 for Noorliummi Island: the 1.0.0 stations, sorted into clear groups, and each
 reciter with the surahs mp3quran.net has for him (played from the first ayah, in Mushaf order),
 besides his live station.
 

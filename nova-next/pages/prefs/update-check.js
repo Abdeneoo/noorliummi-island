@@ -1,6 +1,6 @@
 // Settings › General › Check for updates (1.8.6): a check at once, and what it found, under
 // Auto-update. A newer version is downloaded first; then the button becomes "Update now" (the
-// island counts down, installs and reopens Nova), as the bar at the top of the page does. Hidden
+// island counts down, installs and reopens Noor), as the bar at the top of the page does. Hidden
 // in the Store version, which the Store updates. Text is English; prefs-i18n.js adds the Arabic.
 (() => {
   const row = document.getElementById('update-check-row');

@@ -12,7 +12,7 @@ use std::{
 use serde_json::Value;
 
 fn main() {
-    let cache = std::path::PathBuf::from(std::env::var("APPDATA").unwrap()).join("dynamic-nova/apps-cache.json");
+    let cache = std::path::PathBuf::from(std::env::var("APPDATA").unwrap()).join("noorliummi-island/apps-cache.json");
     let apps: Vec<Value> = serde_json::from_str(&std::fs::read_to_string(cache).expect("apps-cache.json")).unwrap();
     // apps.js: the exe hint is the icon path when it's an exe file
     let pairs: Vec<(String, String)> = apps

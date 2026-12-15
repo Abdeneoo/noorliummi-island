@@ -21,7 +21,7 @@ function nope(el) {
 
 // ---- themes: a gallery of live previews (colors from ../themes.css) ----
 const THEMES = [
-  ['original', 'Original Nova', 'Liquid glass'],
+  ['original', 'Original Noor', 'Liquid glass'],
   ['bakka', 'Bakka', 'Deep green and gold'],
   ['outline', 'Outline', 'Glass with a clean line'],
   ['midnight', 'Midnight', 'Pure black'],
@@ -262,7 +262,7 @@ async function showBridge() {
   el.textContent = s.state === 'ok' ? 'Running' : s.state === 'starting' ? 'Starting…' : 'Stopped';
   const detail = $('#bridge-detail');
   detail.hidden = s.state !== 'failed';
-  detail.textContent = 'Allow Nova Island in your antivirus, then restart it';
+  detail.textContent = 'Allow Noorliummi Island in your antivirus, then restart it';
 }
 showBridge();
 setInterval(showBridge, 4000);

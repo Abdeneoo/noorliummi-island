@@ -119,7 +119,7 @@
         fired.add(`${id}-now`);
         note('🕌', `أذان ${NAMES[k]} ${clock(t)}`);
         chime();
-        // Nova in her prayer cap on the rug; the plain toast when she's off or there's no room
+        // Noor in her prayer cap on the rug; the plain toast when she's off or there's no room
         const iftar = k === 'maghrib' && isRamadan(d) ? ' · تقبّل الله صيامك' : '';
         const shown = feat('novaPrayer') && window.playScene?.({
           who: 'nova', props: ['cap', 'rug'], arms: 'fold', tone: 'gold', badge: '☾ الأذان', lang: 'ar',

@@ -225,10 +225,10 @@ fn watch() {
     }
     unsafe {
         let Ok(inst) = GetModuleHandleW(None) else { return };
-        let cls = WNDCLASSW { lpfnWndProc: Some(watch_proc), hInstance: inst.into(), lpszClassName: w!("NovaWidgetWatch"), ..Default::default() };
+        let cls = WNDCLASSW { lpfnWndProc: Some(watch_proc), hInstance: inst.into(), lpszClassName: w!("NoorliummiWidgetWatch"), ..Default::default() };
         RegisterClassW(&cls);
         // top level (not message-only): only top-level windows hear the broadcast
-        if let Ok(h) = CreateWindowExW(WS_EX_TOOLWINDOW, w!("NovaWidgetWatch"), w!(""), WS_POPUP, 0, 0, 0, 0, None, None, Some(inst.into()), None) {
+        if let Ok(h) = CreateWindowExW(WS_EX_TOOLWINDOW, w!("NoorliummiWidgetWatch"), w!(""), WS_POPUP, 0, 0, 0, 0, None, None, Some(inst.into()), None) {
             WATCH.with(|w| w.set(Some(h)));
         }
     }
@@ -363,15 +363,15 @@ fn create(face: Box<dyn Face>, pos: Option<(i32, i32)>, on_moved: OnMoved, group
             Ok(())
         })?;
         let inst = GetModuleHandleW(None)?;
-        let cls = WNDCLASSW { lpfnWndProc: Some(wndproc), hInstance: inst.into(), lpszClassName: w!("NovaWidget"), hCursor: LoadCursorW(None, IDC_SIZEALL)?, ..Default::default() };
+        let cls = WNDCLASSW { lpfnWndProc: Some(wndproc), hInstance: inst.into(), lpszClassName: w!("NoorliummiWidget"), hCursor: LoadCursorW(None, IDC_SIZEALL)?, ..Default::default() };
         RegisterClassW(&cls);
         // the desktop owns it: it stays with the desktop when Win+D brings the desktop up
         let desktop = FindWindowW(w!("Progman"), None).ok();
         let (x, y) = pos.unwrap_or((40, 60));
         let hwnd = CreateWindowExW(
             WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
-            w!("NovaWidget"),
-            w!("Nova widget"),
+            w!("NoorliummiWidget"),
+            w!("Noorliummi widget"),
             WS_POPUP,
             x,
             y,

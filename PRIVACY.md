@@ -1,20 +1,20 @@
-# Nova Island privacy policy
+# Noorliummi Island privacy policy
 
-*Last updated: November 2, 2026*
+*Last updated: December 15, 2026*
 
-Nova Island is a free, open-source app by AmerTech. It has no account, no ads and no analytics. Nothing you do in Nova is collected, sold or shared.
+Noorliummi Island is a free, open-source app from the Noor Li Ummi project, based on Nova Island by AmerTech. It has no account, no ads and no analytics. Nothing you do in Noorliummi Island is collected, sold or shared.
 
 ## What stays on your PC
-Everything Nova shows is read and kept on your PC only:
+Everything Noorliummi Island shows is read and kept on your PC only:
 - the media playing, its title and controls
 - downloads, volume, brightness and battery
 - clipboard history and files on the shelf
 - your settings, reminders and error log
 
-Nova never sends any of this anywhere.
+Noorliummi Island never sends any of this anywhere.
 
-## What Nova reads from the internet
-Nova only *downloads* the following. It doesn't send personal data with these requests, beyond what any internet request carries, such as your IP address.
+## What Noorliummi Island reads from the internet
+Noorliummi Island only *downloads* the following. It doesn't send personal data with these requests, beyond what any internet request carries, such as your IP address.
 
 | What | From | Why |
 |---|---|---|
@@ -22,19 +22,19 @@ Nova only *downloads* the following. It doesn't send personal data with these re
 | City search | open-meteo.com | Only when you search for your city in Settings |
 | Weather | open-meteo.com | The weather in the island |
 | Connection check | msftconnecttest.com (Microsoft) | Knowing whether you're online |
-| Updates | github.com | New versions (the Microsoft Store version is updated by the Store instead) |
-| News from Nova | github.com | Occasional news from the Nova team. Can be turned off in Settings |
+| Updates | github.com | New versions |
+| News | github.com | Occasional news from this project. Can be turned off in Settings |
 | Plugins list and plugins | github.com | Only when you open Settings > Plugins or install a plugin |
 | Radio streams | The radio's own servers | Only while you listen with the Quran Radio plugin |
 
 ## Microphone and camera
-Nova shows a small dot when *another* app uses your microphone or camera. It never records or accesses the microphone or camera itself.
+Noorliummi Island shows a small dot when *another* app uses your microphone or camera. It never records or accesses the microphone or camera itself.
 
 ## Children
-Nova doesn't collect data from anyone, including children.
+Noorliummi Island doesn't collect data from anyone, including children.
 
 ## Changes
 Changes to this policy are published in this file, in the app's public repository on GitHub.
 
 ## Contact
-Open an issue at https://github.com/NOVA-TECH-KIT/nova-island/issues
+Open an issue at https://github.com/Abdeneoo/noorliummi-island/issues

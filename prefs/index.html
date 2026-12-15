@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:">
-  <title>Nova Island Settings</title>
+  <title>Noorliummi Island Settings</title>
   <link rel="stylesheet" href="../themes.css">
   <link rel="stylesheet" href="prefs.css">
 </head>
@@ -11,7 +11,7 @@
   <header class="titlebar">
     <div class="brand">
       <span class="logo" aria-hidden="true"><i></i></span>
-      <b>Nova Island</b>
+      <b>Noorliummi Island</b>
     </div>
     <div class="win-btns">
       <button data-win="minimize" aria-label="Minimize"><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></button>
@@ -34,10 +34,9 @@
       <a href="#connections" data-page="connections"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Connections</a>
       <a href="#plugins" data-page="plugins"><svg viewBox="0 0 24 24"><path d="M19.4 13.6a2.4 2.4 0 1 0 0-3.2H18V7a1 1 0 0 0-1-1h-3.4V4.6a2.4 2.4 0 1 0-3.2 0V6H7a1 1 0 0 0-1 1v3.4H4.6a2.4 2.4 0 1 0 0 3.2H6V17a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-3.4Z"/></svg>Plugins</a>
       <a href="#support" data-page="support"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Support</a>
-      <a href="#more" data-page="more"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>More by Nova</a>
-      <button class="side-social" data-support="facebook" title="facebook.com/nova4kit">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.6A21 21 0 0 0 14.6 2.5C12.2 2.5 10.6 4 10.6 6.6v1.9H8v3.2h2.6V21.5H14v-9.8h2.6l.4-3.2H14Z"/></svg>
-        <span>Nova on Facebook</span>
+      <button class="side-social" data-support="site" title="noorliummi.io">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm7.4 9h-3.5a15 15 0 0 0-1.2-5.6A8 8 0 0 1 19.4 11ZM12 4.1c.9 1.3 1.7 3.7 1.9 6.9h-3.8c.2-3.2 1-5.6 1.9-6.9ZM9.3 5.4A15 15 0 0 0 8.1 11H4.6a8 8 0 0 1 4.7-5.6ZM4.6 13h3.5a15 15 0 0 0 1.2 5.6A8 8 0 0 1 4.6 13Zm7.4 6.9c-.9-1.3-1.7-3.7-1.9-6.9h3.8c-.2 3.2-1 5.6-1.9 6.9Zm2.7-1.3a15 15 0 0 0 1.2-5.6h3.5a8 8 0 0 1-4.7 5.6Z"/></svg>
+        <span>noorliummi.io</span>
       </button>
       <p class="side-foot"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd> opens the island<br><span id="version"></span></p>
     </nav>
@@ -131,7 +130,7 @@
       <!-- THEMES -->
       <section id="themes-page" class="page">
         <h1>Themes</h1>
-        <p class="lead">Give the island a new look. Every theme is free, and none of them makes Nova heavier; solid themes are even lighter.</p>
+        <p class="lead">Give the island a new look. Every theme is free, and none of them makes Noor heavier; solid themes are even lighter.</p>
         <div class="group">
           <div class="themes" id="themes" role="radiogroup" aria-label="Theme"></div>
         </div>
@@ -141,7 +140,7 @@
       <section id="companion" class="page">
         <h1>Companion</h1>
         <div class="group">
-          <h2>Nova</h2>
+          <h2>Noor</h2>
           <div class="card">
             <label class="row"><b>Eyes</b><input type="checkbox" class="sw" data-feature="novaEyes"></label>
             <label class="row"><b>At the adhan</b><input type="checkbox" class="sw" data-feature="novaPrayer"></label>
@@ -222,7 +221,7 @@
             <label class="row"><b>Battery</b><input type="checkbox" class="sw" data-feature="battery"></label>
             <label class="row"><b>Keyboard language</b><input type="checkbox" class="sw" data-feature="kbdToast"></label>
             <label class="row"><b>Caps Lock</b><input type="checkbox" class="sw" data-feature="capsToast"></label>
-            <label class="row"><div class="txt"><b>News from Nova</b><small>Plugins, updates and news from the Nova team. Nothing is sent from your PC.</small></div><input type="checkbox" class="sw" data-feature="news"></label>
+            <label class="row"><div class="txt"><b>News from Noor</b><small>Plugins, updates and news from the Noor team. Nothing is sent from your PC.</small></div><input type="checkbox" class="sw" data-feature="news"></label>
             <label class="row"><b>Screenshots</b><input type="checkbox" class="sw" data-feature="screenshotToast"></label>
             <label class="row sub" data-needs="screenshotToast"><div class="txt"><b>Save screenshots to Shelf</b><small>The file stays where it was saved</small></div><input type="checkbox" class="sw" data-feature="shotAutoShelf"></label>
             <div class="row sub2" data-needs="screenshotToast shotAutoShelf"><b>Keep on Shelf</b>
@@ -302,40 +301,16 @@
       <!-- SUPPORT -->
       <section id="support" class="page">
         <h1>Support</h1>
-        <p class="lead">Nova Island is free, with no ads, and always will be. If it makes your day a little better:</p>
+        <p class="lead">Noorliummi Island is free, with no ads, and always will be. Part of the Noor Li Ummi project.</p>
         <div class="group">
           <div class="card">
-            <div class="row"><div class="txt"><b>Buy us a coffee</b><small>Ko-fi · cards and PayPal</small></div><button class="btn accent" data-support="kofi">Ko-fi</button></div>
-            <div class="row"><div class="txt"><b>InstaPay</b><small>From Egypt</small></div><button class="btn" data-support="instapay">InstaPay</button></div>
-            <div class="row"><div class="txt"><b>Star on GitHub</b><small>Free, and it helps others find Nova</small></div><button class="btn" data-support="github">⭐ Star</button></div>
+            <div class="row"><div class="txt"><b>Noor Li Ummi</b><small>Quran, adhkar and more on the web</small></div><button class="btn accent" data-support="site">noorliummi.io</button></div>
+            <div class="row"><div class="txt"><b>Source code</b><small>Free software under the GPL v3</small></div><button class="btn" data-support="github">GitHub</button></div>
+            <div class="row"><div class="txt"><b>Based on Nova Island</b><small>The original app, by AmerTech</small></div><button class="btn" data-support="upstream">GitHub</button></div>
           </div>
         </div>
       </section>
 
-      <!-- MORE BY NOVA -->
-      <section id="more" class="page">
-        <h1>More by Nova</h1>
-        <p class="lead">Other apps from the Nova team. Free and open source, like Nova Island.</p>
-        <div class="group">
-          <div class="card">
-            <div class="row app">
-              <img class="app-ico" src="apps/qr-nova.png" alt="">
-              <div class="txt">
-                <b>QR Nova</b>
-                <small>Beautiful QR codes, in seconds. Links, PDFs, Wi-Fi, contacts and more.</small>
-                <div class="app-foot">
-                  <span class="app-tags"><i>Free</i><i>Open source</i><i>Windows</i></span>
-                  <span class="btns">
-                    <button class="btn" data-support="qrnova-src">GitHub</button>
-                    <button class="btn accent" data-support="qrnova">Download</button>
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <p class="hint">More apps are on the way.</p>
-        </div>
-      </section>
     </main>
   </div>
   <div class="saved" id="saved" role="status">Saved</div>

@@ -20,7 +20,7 @@ use windows::{
 fn island_of(pid: u32) -> Option<HWND> {
     let mut after = None;
     loop {
-        let h = unsafe { FindWindowExW(None, after, w!("NovaIsland"), PCWSTR::null()) }.ok().filter(|h| !h.is_invalid())?;
+        let h = unsafe { FindWindowExW(None, after, w!("NoorliummiIsland"), PCWSTR::null()) }.ok().filter(|h| !h.is_invalid())?;
         let mut p = 0u32;
         unsafe { GetWindowThreadProcessId(h, Some(&mut p)) };
         if p == pid {
@@ -56,7 +56,7 @@ fn click(x: i32, y: i32, dx: i32, dy: i32) -> bool {
         let h = WindowFromPoint(POINT { x, y });
         let mut buf = [0u16; 64];
         let n = GetClassNameW(h, &mut buf) as usize;
-        if String::from_utf16_lossy(&buf[..n]) != "NovaWidget" {
+        if String::from_utf16_lossy(&buf[..n]) != "NoorliummiWidget" {
             return false;
         }
         let ev = |f| INPUT { r#type: INPUT_MOUSE, Anonymous: INPUT_0 { mi: MOUSEINPUT { dwFlags: f, ..Default::default() } } };
@@ -130,7 +130,7 @@ fn main() {
         Some("rgn") => unsafe {
             use windows::Win32::{Foundation::RECT, Graphics::Gdi::{CreateRectRgn, GetRgnBox, GetWindowRgn}};
             let mut after = None;
-            while let Ok(h) = FindWindowExW(None, after, w!("NovaWidget"), PCWSTR::null()) {
+            while let Ok(h) = FindWindowExW(None, after, w!("NoorliummiWidget"), PCWSTR::null()) {
                 if h.is_invalid() {
                     break;
                 }

@@ -25,7 +25,7 @@ fn main() {
     let lines = std::sync::Arc::new(std::sync::atomic::AtomicU64::new(0));
     let l2 = lines.clone();
     let tx = nova_sys::start_every(move |_| { l2.fetch_add(1, std::sync::atomic::Ordering::Relaxed); }, 50);
-    let cache = std::path::PathBuf::from(std::env::var("APPDATA").unwrap()).join("dynamic-nova/apps-cache.json");
+    let cache = std::path::PathBuf::from(std::env::var("APPDATA").unwrap()).join("noorliummi-island/apps-cache.json");
     let apps: Vec<serde_json::Value> = serde_json::from_str(&std::fs::read_to_string(cache).unwrap_or("[]".into())).unwrap_or_default();
     let running = format!("runningapps\t{}", apps.iter().take(40).map(|a| format!("{}\t", a["id"].as_str().unwrap_or(""))).collect::<String>());
     let start = Instant::now();

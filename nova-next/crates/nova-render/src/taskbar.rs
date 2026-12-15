@@ -203,13 +203,13 @@ unsafe extern "system" fn wndproc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRES
 fn create() -> Option<Strip> {
     unsafe {
         let inst = GetModuleHandleW(None).ok()?;
-        let class = w!("NovaTaskbarStrip");
+        let class = w!("NoorliummiTaskbarStrip");
         let wc = WNDCLASSW { lpfnWndProc: Some(wndproc), hInstance: inst.into(), lpszClassName: class, ..Default::default() };
         RegisterClassW(&wc);
         let hwnd = CreateWindowExW(
             WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_TOPMOST,
             class,
-            w!("Nova"),
+            w!("Noorliummi"),
             WS_POPUP,
             0,
             0,
@@ -723,7 +723,7 @@ fn draw_card(st: &mut Strip) {
     }
     let Some(body) = body else { return };
     let head = text(&dw, &c.kind, 11.0, true, inner);
-    let brand = text(&dw, "Nova", 10.0, false, 60.0);
+    let brand = text(&dw, "Noor", 10.0, false, 60.0);
     let refer = (!c.reference.is_empty()).then(|| text(&dw, &c.reference, 11.0, false, inner)).flatten();
     let head_h = 16.0;
     let ref_h = refer.as_ref().map(|r| r.h + 2.0).unwrap_or(0.0);
@@ -742,10 +742,10 @@ fn draw_card(st: &mut Strip) {
             Some(hw) => hw,
             None => {
                 let inst = windows::Win32::System::LibraryLoader::GetModuleHandleW(None).ok();
-                let class = w!("NovaTaskbarCard");
+                let class = w!("NoorliummiTaskbarCard");
                 let wc = WNDCLASSW { lpfnWndProc: Some(wndproc), hInstance: inst.map(Into::into).unwrap_or_default(), lpszClassName: class, ..Default::default() };
                 RegisterClassW(&wc);
-                let Ok(hw) = CreateWindowExW(WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_TOPMOST, class, w!("Nova"), WS_POPUP, 0, 0, 10, 10, None, None, inst.map(Into::into), None) else { return };
+                let Ok(hw) = CreateWindowExW(WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_TOPMOST, class, w!("Noorliummi"), WS_POPUP, 0, 0, 10, 10, None, None, inst.map(Into::into), None) else { return };
                 st.card_hwnd = Some(hw);
                 hw
             }

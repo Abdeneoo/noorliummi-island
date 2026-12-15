@@ -27,13 +27,13 @@ BEGIN
   BEGIN
     BLOCK "040904B0"
     BEGIN
-      VALUE "CompanyName", "AmerTech"
-      VALUE "FileDescription", "Nova Island"
+      VALUE "CompanyName", "Noor Li Ummi"
+      VALUE "FileDescription", "Noorliummi Island"
       VALUE "FileVersion", "{v}"
-      VALUE "InternalName", "Nova Island"
-      VALUE "LegalCopyright", "Copyright (C) 2026 AmerTech. GPL v3."
-      VALUE "OriginalFilename", "Nova Island.exe"
-      VALUE "ProductName", "Nova Island"
+      VALUE "InternalName", "Noorliummi Island"
+      VALUE "LegalCopyright", "(C) 2026 Noor Li Ummi; based on Nova Island (C) 2026 AmerTech. GPL v3."
+      VALUE "OriginalFilename", "Noorliummi Island.exe"
+      VALUE "ProductName", "Noorliummi Island"
       VALUE "ProductVersion", "{v}"
     END
   END

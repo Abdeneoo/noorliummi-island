@@ -96,13 +96,11 @@ pub fn notify_general(app: &Rc<RefCell<App>>) {
 /// Settings > Support: the page names a link, the app holds the addresses.
 fn support_link(key: &str) -> Option<&'static str> {
     Some(match key {
-        "kofi" => "https://ko-fi.com/binamer",
-        "instapay" => "https://ipn.eg/S/binamerbm/instapay/38txJO",
-        "github" => "https://github.com/NOVA-TECH-KIT/nova-island",
-        "facebook" => "https://www.facebook.com/nova4kit/",
-        "telegram" => "https://t.me/nova4apps",
-        "qrnova" => "https://github.com/NOVA-TECH-KIT/qr-nova/releases/latest",
-        "qrnova-src" => "https://github.com/NOVA-TECH-KIT/qr-nova",
+        // Noorliummi Island: the project's own pages only (the original app's donation and social
+        // links are not part of this edition)
+        "github" => "https://github.com/Abdeneoo/noorliummi-island",
+        "site" => "https://noorliummi.io",
+        "upstream" => "https://github.com/NOVA-TECH-KIT/nova-island",
         "startupapps" => "ms-settings:startupapps",
         _ => return None,
     })
@@ -233,7 +231,7 @@ fn prefs_channel(app: &Rc<RefCell<App>>, channel: &str, args: &[Value], id: Opti
         }
         "plugin-install-file" => {
             let hwnd = app.borrow().prefs.as_ref().map(|p| p.hwnd);
-            match crate::files::pick(hwnd, "Install a plugin", false, Some(("Nova Island plugin", "*.nvp"))) {
+            match crate::files::pick(hwnd, "Install a plugin", false, Some(("Noorliummi Island plugin", "*.nvp"))) {
                 Some(p) => app.borrow().plugins.install_file(&p),
                 None => Value::Null,
             }

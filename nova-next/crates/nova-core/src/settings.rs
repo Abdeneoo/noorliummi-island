@@ -1,4 +1,4 @@
-//! Small JSON store in the app's data folder (settings.js): %APPDATA%\dynamic-nova, the folder 1.7
+//! Small JSON store in the app's data folder (settings.js): %APPDATA%\noorliummi-island, the folder 1.7
 //! uses, so 1.8 keeps every setting.
 use std::{fs, path::PathBuf};
 
@@ -6,9 +6,9 @@ use serde_json::Value;
 
 use crate::json;
 
-/// %APPDATA%\dynamic-nova (nova.js sets userData to this before anything else loads).
+/// %APPDATA%\noorliummi-island (nova.js sets userData to this before anything else loads).
 pub fn dir() -> PathBuf {
-    PathBuf::from(std::env::var_os("APPDATA").unwrap_or_default()).join("dynamic-nova")
+    PathBuf::from(std::env::var_os("APPDATA").unwrap_or_default()).join("noorliummi-island")
 }
 
 pub struct Store {

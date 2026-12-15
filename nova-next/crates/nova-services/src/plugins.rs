@@ -14,8 +14,8 @@ use sha2::{Digest, Sha256};
 
 use crate::ctx::{now_ms, Ctx};
 
-const CATALOG_URL: &str = "https://raw.githubusercontent.com/NOVA-TECH-KIT/nova-island-plugins/main/plugins.json";
-const RELEASES_URL: &str = "https://api.github.com/repos/NOVA-TECH-KIT/nova-island-plugins/releases?per_page=100";
+const CATALOG_URL: &str = "https://raw.githubusercontent.com/Abdeneoo/noorliummi-island-plugins/main/plugins.json";
+const RELEASES_URL: &str = "https://api.github.com/repos/Abdeneoo/noorliummi-island-plugins/releases?per_page=100";
 const CATALOG_MS: f64 = 6.0 * 60.0 * 60.0 * 1000.0;
 const MAX_BYTES: usize = 2 * 1024 * 1024;
 
@@ -48,9 +48,9 @@ fn word_dot(s: &str) -> bool {
     !s.is_empty() && s.bytes().all(|b| b.is_ascii_alphanumeric() || b"_.-".contains(&b))
 }
 
-/// ^https://github.com/NOVA-TECH-KIT/nova-island-plugins/releases/download/<tag>/<file>.nvp$
+/// ^https://github.com/Abdeneoo/noorliummi-island-plugins/releases/download/<tag>/<file>.nvp$
 fn asset_url_ok(u: &str) -> bool {
-    let Some(rest) = u.strip_prefix("https://github.com/NOVA-TECH-KIT/nova-island-plugins/releases/download/") else { return false };
+    let Some(rest) = u.strip_prefix("https://github.com/Abdeneoo/noorliummi-island-plugins/releases/download/") else { return false };
     let Some((tag, file)) = rest.split_once('/') else { return false };
     word_dot(tag) && file.ends_with(".nvp") && word_dot(file) && file.len() > 4
 }
@@ -356,7 +356,7 @@ impl Plugins {
             return;
         }
         let get = |url: &str| -> Result<Value, String> {
-            let r = nova_core::http::request("GET", url, "accept: application/json\r\nuser-agent: Nova Island\r\n", None, 15000)?;
+            let r = nova_core::http::request("GET", url, "accept: application/json\r\nuser-agent: Noorliummi Island\r\n", None, 15000)?;
             if !r.ok() {
                 return Err(format!("HTTP {}", r.status));
             }
@@ -455,7 +455,7 @@ impl Plugins {
                 }
                 true
             };
-            let r = nova_core::http::request_progress("GET", entry["url"].as_str().unwrap_or(""), "user-agent: Nova Island\r\n", None, 60000, &mut on)?;
+            let r = nova_core::http::request_progress("GET", entry["url"].as_str().unwrap_or(""), "user-agent: Noorliummi Island\r\n", None, 60000, &mut on)?;
             if !r.ok() {
                 return Err(format!("HTTP {}", r.status));
             }
@@ -490,13 +490,13 @@ impl Plugins {
             return json!({ "ok": false, "error": "This file is too big for a plugin" });
         }
         let Some(bundle) = std::fs::read_to_string(file).ok().and_then(|t| serde_json::from_str::<Value>(&t).ok()) else {
-            return json!({ "ok": false, "error": "This isn't a Nova Island plugin file" });
+            return json!({ "ok": false, "error": "This isn't a Noorliummi Island plugin file" });
         };
         let Some(m) = check_bundle(&bundle) else {
-            return json!({ "ok": false, "error": "This plugin isn't signed by Nova Island, so it can't be installed" });
+            return json!({ "ok": false, "error": "This plugin isn't signed by Noorliummi Island, so it can't be installed" });
         };
         if self.save(&bundle, &m).is_err() {
-            return json!({ "ok": false, "error": "This isn't a Nova Island plugin file" });
+            return json!({ "ok": false, "error": "This isn't a Noorliummi Island plugin file" });
         }
         self.progress(m["id"].as_str().unwrap_or(""), json!({ "pct": 1, "done": true, "name": m["name"] }));
         self.changed();

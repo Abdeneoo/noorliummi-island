@@ -1,4 +1,4 @@
-//! Nova Island's services, each matching its 1.7 module.
+//! Noorliummi Island's services, each matching its 1.7 module.
 pub mod apps;
 pub mod appnotify;
 pub mod calendar;

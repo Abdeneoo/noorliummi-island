@@ -15,7 +15,6 @@ const SERVED: &[(&str, &[&str])] = &[
     ("views", &["js"]),
     ("fonts", &["ttf"]),
     ("prefs", &["html", "css", "js"]),
-    ("prefs/apps", &["png"]),
     ("mini", &["html", "css", "js"]),
 ];
 // single files outside those folders
@@ -51,30 +50,11 @@ const PATCHES: &[(&str, &str, &str)] = &[
         "            <label class=\"row\"><b>New track card</b><input type=\"checkbox\" class=\"sw\" data-feature=\"trackPeek\"></label>\n          </div>\n        </div>\n",
         "            <label class=\"row\"><b>New track card</b><input type=\"checkbox\" class=\"sw\" data-feature=\"trackPeek\"></label>\n          </div>\n        </div>\n        <div class=\"group\">\n          <h2>Apps</h2>\n          <div class=\"card\">\n            <label class=\"row\"><div class=\"txt\"><b>Open apps first</b><small>Apps with a window open come first in the Apps tab</small></div><input type=\"checkbox\" class=\"sw\" data-feature=\"appsRunningFirst\"></label>\n          </div>\n        </div>\n",
     ),
-    // Settings: its own 1.8 styles, and Telegram beside Facebook (1.8)
+    // Settings: its own 1.8 styles (1.8). Noorliummi Island: no social buttons to add
     ("prefs/index.html", "  <link rel=\"stylesheet\" href=\"prefs.css\">
 ", "  <link rel=\"stylesheet\" href=\"prefs.css\">
   <link rel=\"stylesheet\" href=\"prefs-2.css\">
 "),
-    (
-        "prefs/index.html",
-        "      <button class=\"side-social\" data-support=\"facebook\" title=\"facebook.com/nova4kit\">
-        <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.6A21 21 0 0 0 14.6 2.5C12.2 2.5 10.6 4 10.6 6.6v1.9H8v3.2h2.6V21.5H14v-9.8h2.6l.4-3.2H14Z\"/></svg>
-        <span>Nova on Facebook</span>
-      </button>
-",
-        "      <div class=\"side-socials\">
-      <button class=\"side-social\" data-support=\"facebook\" title=\"facebook.com/nova4kit\">
-        <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.6A21 21 0 0 0 14.6 2.5C12.2 2.5 10.6 4 10.6 6.6v1.9H8v3.2h2.6V21.5H14v-9.8h2.6l.4-3.2H14Z\"/></svg>
-        <span>Facebook</span>
-      </button>
-      <button class=\"side-social tg\" data-support=\"telegram\" title=\"t.me/nova4apps\">
-        <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M21.4 3.7 2.9 10.9c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.5c.2.6.4.9.9.9.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.2-15c.3-1.3-.5-1.9-1.6-1.6Zm-11.9 11-.4 3.6-1.4-4.6L18 7.3l-8.5 7.4Z\"/></svg>
-        <span>Telegram</span>
-      </button>
-      </div>
-",
-    ),
     // Reminders and scenes (water, the adhan) that never left (1.8.1): hovering pauses their
     // countdown, and a card that opened under a mouse resting there (the browser's tabs) counted
     // as hovered, so it stayed until the mouse moved. Now only a mouse that moved since the card
@@ -248,7 +228,7 @@ const PATCHES: &[(&str, &str, &str)] = &[
         "            <div class=\"row\"><b>Time format</b>\n              <div class=\"seg\" role=\"radiogroup\" aria-label=\"Time format\">\n                <button role=\"radio\" data-clock=\"12\">12-hour</button>\n                <button role=\"radio\" data-clock=\"24\">24-hour</button>\n              </div>\n            </div>\n            <div class=\"row\"><div class=\"txt\"><b>In the browser</b>",
     ),
     ("prefs/index.html", "  <script src=\"prefs.js\"></script>\n  <script src=\"prefs-i18n.js\"></script>\n", "  <script src=\"../time-format.js\"></script>\n  <script src=\"prefs.js\"></script>\n  <script src=\"prefs-i18n.js\"></script>\n"),
-    // Nova's eyes: after the cursor has stayed right by the island 2 s (1.7: 3 s). 1.8.6 waited
+    // Noor's eyes: after the cursor has stayed right by the island 2 s (1.7: 3 s). 1.8.6 waited
     // 10 s, but its reach was a wide band over the browser's tabs, so they still came up with
     // nobody near; 1.8.7 measures from the island's edge (core.rs NEAR_EDGE_PX). The light
     // island's own rule said the same.
@@ -299,7 +279,7 @@ const PATCHES: &[(&str, &str, &str)] = &[
     ("prefs/prefs.js", "  api.setFeatures({ addrIsland: b.dataset.browser === 'addr' });\n", "  api.setFeatures({ addrIsland: b.dataset.browser === 'addr', browserLine: b.dataset.browser === 'line' });\n"),
     // ...and the line a little longer and thicker than the address bar's was, so it is seen
     ("renderer.js", "[w, h] = anchor.addr === 'line' ? [90, 3] : [anchor.sw, anchor.sh];", "[w, h] = anchor.addr === 'line' ? [120, 4] : [anchor.sw, anchor.sh];"),
-    // (1.8.7) Settings › General: the Nova strip on the taskbar (nova-app/src/taskbar.rs). Off for
+    // (1.8.7) Settings › General: the Noor strip on the taskbar (nova-app/src/taskbar.rs). Off for
     // now and marked "Coming soon" (nova-core features.rs keeps taskbarStrip off)
     ("prefs/index.html", "            <label class=\"row\"><b>Hide in full screen</b>", "            <label class=\"row soon\"><div class=\"txt\"><b>Show on the taskbar</b><small>Coming soon</small></div><input type=\"checkbox\" class=\"sw\" disabled></label>\n            <label class=\"row\"><b>Hide in full screen</b>"),
     // (1.8.7) the taskbar strip on: a verse / dhikr / du'a card shows over the strip instead of
@@ -314,7 +294,7 @@ const PATCHES: &[(&str, &str, &str)] = &[
       <section id="companion" class="page">
         <h1>Companion</h1>
         <div class="group">
-          <h2>Nova</h2>
+          <h2>Noor</h2>
           <div class="card">
             <label class="row"><b>Eyes</b><input type="checkbox" class="sw" data-feature="novaEyes"></label>
             <label class="row"><b>At the adhan</b><input type="checkbox" class="sw" data-feature="novaPrayer"></label>
@@ -393,10 +373,10 @@ const PATCHES: &[(&str, &str, &str)] = &[
     ("prefs/index.html", r##"            <label class="row"><b>Hanafi Asr</b><input type="checkbox" class="sw" data-feature="asrHanafi"></label>
 "##, r##"            <label class="row"><b>Hanafi Asr</b><input type="checkbox" class="sw" data-feature="asrHanafi"></label>
             <label class="row"><div class="txt"><b>Adhan sound</b><small>Plays with the prayer alert, which lasts as long as the adhan</small></div><input type="checkbox" class="sw" data-feature="adhanSound"></label>
-            <div class="row sub adhan-row" data-adhan="main"><div class="txt"><b>Adhan</b><small class="adhan-name">Nova's adhan</small></div>
+            <div class="row sub adhan-row" data-adhan="main"><div class="txt"><b>Adhan</b><small class="adhan-name">Noor's adhan</small></div>
               <div class="adhan-btns"><button class="btn adhan-play">Play</button><button class="btn adhan-pick">Choose file</button><button class="btn adhan-reset" hidden>Default</button></div>
             </div>
-            <div class="row sub adhan-row" data-adhan="fajr"><div class="txt"><b>Fajr adhan</b><small class="adhan-name">Nova's Fajr adhan</small></div>
+            <div class="row sub adhan-row" data-adhan="fajr"><div class="txt"><b>Fajr adhan</b><small class="adhan-name">Noor's Fajr adhan</small></div>
               <div class="adhan-btns"><button class="btn adhan-play">Play</button><button class="btn adhan-pick">Choose file</button><button class="btn adhan-reset" hidden>Default</button></div>
             </div>
 "##),

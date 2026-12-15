@@ -4,7 +4,7 @@
 //   the dot     a small green dot on the island the whole time an update is waiting
 //   Settings    a bar at the top of every page with "Update now" (pages/prefs/update-bar.js);
 //               its button asks the island to do what its own card does
-// "Update now" first says Nova is about to restart, counting down 10 seconds, then installs and
+// "Update now" first says Noor is about to restart, counting down 10 seconds, then installs and
 // reopens. It also installs when the app quits.
 (() => {
   const COUNTDOWN_S = 10;

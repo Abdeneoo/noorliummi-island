@@ -1,5 +1,5 @@
 // Settings (1.8): while a downloaded update waits, a bar at the top of every page says so, with
-// "Update now" (the island counts down, installs and reopens Nova). Text is English here;
+// "Update now" (the island counts down, installs and reopens Noor). Text is English here;
 // prefs-i18n.js puts the Arabic over it.
 (() => {
   const content = document.getElementById('content');
@@ -16,7 +16,7 @@
   version.className = 'ver';
   version.setAttribute('data-no-i18n', '');
   const sub = document.createElement('small');
-  sub.textContent = 'A new version of Nova Island is ready to install';
+  sub.textContent = 'A new version of Noorliummi Island is ready to install';
   const head = document.createElement('div');
   head.append(title, version);
   title.textContent = 'Update ready';

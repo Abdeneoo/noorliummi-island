@@ -1,4 +1,4 @@
-// Scenes: for a moment the island itself becomes a character (Nova, or the Drop) with a card
+// Scenes: for a moment the island itself becomes a character (Noor, or the Drop) with a card
 // beside it — the adhan, a glass of water, a focus session. The island's own morph (size and
 // place) does the transformation; the skin, face, limbs and props fade in after it.
 //

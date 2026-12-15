@@ -1,5 +1,5 @@
 // (1.8.7) Settings › Prayer & Dhikr › the adhan's files (the Fajr one and the one for the other
-// prayers): play it, choose another, back to Nova's own.
+// prayers): play it, choose another, back to Noor's own.
 (() => {
   const api = window.prefs;
   if (!api.adhan) return;
@@ -24,7 +24,7 @@
       const usesMain = which === 'fajr' && !i.custom && !i.hasDefault;
       const main = info.main;
       row.querySelector('.adhan-name').textContent = i.custom ? i.name
-        : i.hasDefault ? (which === 'fajr' ? "Nova's Fajr adhan" : "Nova's adhan")
+        : i.hasDefault ? (which === 'fajr' ? "Noor's Fajr adhan" : "Noor's adhan")
           : usesMain && (main.custom || main.hasDefault) ? 'Same as the adhan' : 'No file yet';
       row.querySelector('.adhan-reset').hidden = !i.custom;
       row.querySelector('.adhan-play').disabled = !(i.custom || i.hasDefault || main.custom || main.hasDefault);

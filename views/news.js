@@ -1,4 +1,4 @@
-// News from the Nova team (main reads and checks news.json): a new item shows once as a toast
+// News from the Noor team (main reads and checks news.json): a new item shows once as a toast
 // for 30 s, only when the island is free (on screen, nothing else showing, not open); a click
 // opens its link. Every item shown stays in the bell's list (header, beside the gear) until closed
 // with ✕, and the bell has a dot while one is unread; opening the list reads them all.
@@ -9,7 +9,7 @@
   let cards = [];
 
   function render() {
-    // the bell stays; only "News from Nova" turned off in Settings takes it away
+    // the bell stays; only "News from Noor" turned off in Settings takes it away
     bell.hidden = state.features?.news === false;
     bell.classList.toggle('unread', cards.some((c) => c.unread));
     list.innerHTML = cards.slice().reverse().map((c) => `
@@ -55,7 +55,7 @@
   }
   setInterval(tryShow, 5000);
 
-  // "News from Nova" switched in Settings (renderer.js has already stored the new features)
+  // "News from Noor" switched in Settings (renderer.js has already stored the new features)
   bridge.onFeatures(render);
   render();
 

@@ -15,7 +15,7 @@
   const time = Date.prototype.toLocaleTimeString;
   const both = Date.prototype.toLocaleString;
   // a formatter made once per language and options (making one is what costs: the island writes
-  // a day's 1440 clock texts for Nova at a time, and a slow PC felt it)
+  // a day's 1440 clock texts for Noor at a time, and a slow PC felt it)
   const cache = new Map();
   const formatter = (loc, o) => {
     const k = JSON.stringify([loc ?? null, o]);

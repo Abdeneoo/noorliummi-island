@@ -1,6 +1,6 @@
-// Settings › Widgets (1.8): the panel for Nova's desktop widgets, the desktop being the canvas
+// Settings › Widgets (1.8): the panel for Noor's desktop widgets, the desktop being the canvas
 // (as a page builder: the panel holds the pieces, the page is where they stand). Every widget and
-// ready group is shown as its picture, drawn by Nova with the desktop's own code; a click puts it
+// ready group is shown as its picture, drawn by Noor with the desktop's own code; a click puts it
 // on the desktop, a click again takes it off. Where it stands is set on the desktop, by dragging;
 // a widget's right-click menu removes or ungroups it there too, and this page follows.
 // Text is English here; prefs-i18n.js puts the Arabic over it.

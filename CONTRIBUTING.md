@@ -1,4 +1,6 @@
-# Contributing to Nova Island
+# Contributing to Noorliummi Island
+
+> Noorliummi Island is a modified version of Nova Island by AmerTech. Changes that belong in the original app are best offered there.
 
 Thank you for helping. Please read this first, so your work lands in the app people use.
 

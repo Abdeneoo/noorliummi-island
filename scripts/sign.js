@@ -54,7 +54,7 @@ if (cmd === 'news') {
       version: manifest.version,
       size: buf.length,
       sha256: crypto.createHash('sha256').update(buf).digest('hex'),
-      url: `https://github.com/NOVA-TECH-KIT/nova-island-plugins/releases/download/${tag}/${tag}.nvp`,
+      url: `https://github.com/Abdeneoo/noorliummi-island-plugins/releases/download/${tag}/${tag}.nvp`,
     });
   }
   cat.sig = sign({ plugins: cat.plugins });

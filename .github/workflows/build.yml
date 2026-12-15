@@ -1,0 +1,62 @@
+# Builds Noorliummi Island on Windows: the app and its installer.
+# Every push to main: the installer as a downloadable artifact of the run.
+# A tag vX.Y.Z (equal to the version in nova-next/crates/nova-app/Cargo.toml): a GitHub release
+# with the installer and latest.yml, which is what the app's updater reads.
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust
+        run: rustup toolchain install stable --profile minimal --no-self-update; rustup default stable
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~\.cargo\registry
+            ~\.cargo\git
+            nova-next\target
+          key: cargo-${{ hashFiles('nova-next/Cargo.lock') }}
+      - name: Tools (Pillow, NSIS)
+        run: |
+          python -m pip install --disable-pip-version-check pillow
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) { choco install nsis -y --no-progress }
+      - name: Tests (reported, not blocking yet)
+        continue-on-error: true
+        working-directory: nova-next
+        run: cargo test --workspace --release
+      - name: Build the app and the installer
+        run: powershell -ExecutionPolicy Bypass -File nova-next\installer\build.ps1
+      - name: latest.yml
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path nova-next\crates\nova-app\Cargo.toml -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
+          $name = "Noorliummi-Island-Setup-$version.exe"
+          $file = "nova-next\target\dist\$name"
+          $sha = [Convert]::ToBase64String([System.Security.Cryptography.SHA512]::Create().ComputeHash([IO.File]::ReadAllBytes($file)))
+          $size = (Get-Item $file).Length
+          $date = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
+          "version: $version`nfiles:`n  - url: $name`n    sha512: $sha`n    size: $size`npath: $name`nsha512: $sha`nreleaseDate: '$date'`n" | Set-Content -NoNewline -Encoding utf8 nova-next\target\dist\latest.yml
+          "VERSION=$version" >> $env:GITHUB_ENV
+          Get-Content nova-next\target\dist\latest.yml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Noorliummi-Island-Setup-${{ env.VERSION }}
+          path: |
+            nova-next/target/dist/Noorliummi-Island-Setup-*.exe
+            nova-next/target/dist/latest.yml
+      - name: Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ("v$env:VERSION" -ne "${{ github.ref_name }}") { throw "tag ${{ github.ref_name }} is not the app's version $env:VERSION" }
+          gh release create "${{ github.ref_name }}" "nova-next/target/dist/Noorliummi-Island-Setup-$env:VERSION.exe" nova-next/target/dist/latest.yml --title "Noorliummi Island $env:VERSION" --generate-notes

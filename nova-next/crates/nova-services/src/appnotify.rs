@@ -45,7 +45,7 @@ impl AppNotify {
                     // one read at a time: Windows refuses reads that overlap
                     if let Some(list) = nova_sys::notify::read() {
                         if let Some(old) = &seen {
-                            let new: Vec<_> = list.iter().filter(|n| !old.contains(&n.id) && n.app != "Nova Island").collect();
+                            let new: Vec<_> = list.iter().filter(|n| !old.contains(&n.id) && n.app != "Noorliummi Island").collect();
                             // the newest one, and how many more came with it
                             if let Some(n) = new.iter().max_by_key(|n| n.id) {
                                 let icon = icons.entry(n.app.clone()).or_insert_with(|| nova_sys::notify::icon(n)).clone();

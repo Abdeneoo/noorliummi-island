@@ -1,8 +1,8 @@
-﻿# Builds the Nova Island installer for GitHub (NSIS), like `npm run dist` did for 1.7:
+﻿# Builds the Noorliummi Island installer for GitHub (NSIS), like `npm run dist` did for 1.7:
 #   1. the app, release profile (cargo)
 #   2. the installer pictures from build/icon.png (installer/nsis/make-art.py)
 #   3. the installer (NSIS 3: electron-builder's cached copy, else an installed one)
-# Output: <target>\dist\Nova-Island-Setup-<version>.exe (target: -Target, else CARGO_TARGET_DIR, else nova-next\target)
+# Output: <target>\dist\Noorliummi-Island-Setup-<version>.exe (target: -Target, else CARGO_TARGET_DIR, else nova-next\target)
 #   powershell -ExecutionPolicy Bypass -File nova-next\installer\build.ps1
 #   -Target <folder>   build there instead (when the usual folder can't be written, e.g. an
 #                      antivirus locked a file in it)
@@ -15,7 +15,7 @@ $target = $Target
 $env:CARGO_TARGET_DIR = $target
 
 $version = (Select-String -Path "$next\crates\nova-app\Cargo.toml" -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
-Write-Host "Nova Island $version"
+Write-Host "Noorliummi Island $version"
 
 Push-Location $next
 cargo build --release -p nova-app
@@ -34,7 +34,7 @@ $makensis = @(
 ) | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
 if (-not $makensis) { throw 'NSIS 3 (makensis.exe) not found: install it from nsis.sourceforge.io' }
 New-Item -ItemType Directory -Force "$target\dist" | Out-Null
-$out = "$target\dist\Nova-Island-Setup-$version.exe"
+$out = "$target\dist\Noorliummi-Island-Setup-$version.exe"
 Push-Location "$here\nsis"
 & $makensis /V2 "/DVERSION=$version" "/DEXE=$target\release\nova-island.exe" "/DOUT=$out" nova-island.nsi
 if ($LASTEXITCODE) { throw 'makensis failed' }
@@ -44,7 +44,7 @@ Pop-Location
 # Windows Error Reporting) can then be read as function names and lines
 New-Item -ItemType Directory -Force "$target\dist\symbols\$version" | Out-Null
 Copy-Item "$target\release\nova_island.pdb" "$target\dist\symbols\$version\nova_island.pdb" -Force
-Copy-Item "$target\release\nova-island.exe" "$target\dist\symbols\$version\Nova Island.exe" -Force
+Copy-Item "$target\release\nova-island.exe" "$target\dist\symbols\$version\Noorliummi Island.exe" -Force
 
 $f = Get-Item $out
 $sha = (Get-FileHash $out -Algorithm SHA256).Hash.ToLower()

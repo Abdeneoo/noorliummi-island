@@ -1,4 +1,4 @@
-# nova-next: the Nova Island app
+# nova-next: the app (Noorliummi Island, based on Nova Island 1.8)
 
 This folder is the app that ships: Nova Island 1.8 and later, written in Rust. It replaced the
 Electron app (1.7 and earlier, kept in git history and the `electron-baseline-1.7.0` tag).

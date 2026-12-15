@@ -1,11 +1,11 @@
-; Nova Island 1.8 installer (NSIS, Modern UI 2), the same install as 1.7's electron-builder one:
+; Noorliummi Island 1.8 installer (NSIS, Modern UI 2), the same install as 1.7's electron-builder one:
 ; for the current user only, the same "Installed apps" entry (its GUID), the same Start-menu and
-; desktop shortcuts, "Run Nova Island" at the end, and the data in %APPDATA%\dynamic-nova never
+; desktop shortcuts, "Run Noorliummi Island" at the end, and the data in %APPDATA%\noorliummi-island never
 ; touched. Over a 1.7 install it closes the app, removes Electron's files and installs into the
 ; same folder. It takes electron-updater's switches too, so 1.7 updates itself into 1.8:
 ;   /S             silent
 ;   --updated      an update (keeps the user's shortcuts as they are)
-;   --force-run    start Nova Island when done
+;   --force-run    start Noorliummi Island when done
 ; Built by build.ps1:  makensis /DVERSION=1.8.0 /DEXE=<release exe> /DOUT=<setup exe> nova-island.nsi
 
 Unicode true
@@ -18,12 +18,12 @@ SetCompressor /SOLID lzma
 !include "WordFunc.nsh"
 !include "LogicLib.nsh"
 
-!define APP "Nova Island"
-!define PUBLISHER "AmerTech"
-; electron-builder's UUID v5 of the appId com.dynamicnova.app: keeps one entry in Installed apps
-!define UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\a9c08701-fc32-5535-8c18-9dda7436a24c"
+!define APP "Noorliummi Island"
+!define PUBLISHER "Noor Li Ummi"
+; electron-builder's UUID v5 of the appId io.noorliummi.island: keeps one entry in Installed apps
+!define UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\7d4f2b9e-3c61-5a8d-9e47-6b1f0c2a8d35"
 !define RUN_KEY "Software\Microsoft\Windows\CurrentVersion\Run"
-!define RUN_VALUE "electron.app.Nova Island"
+!define RUN_VALUE "electron.app.Noorliummi Island"
 !define WEBVIEW2 "{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
 !define ROOT "..\..\.."
 
@@ -70,7 +70,7 @@ VIAddVersionKey "LegalCopyright" "Copyright (C) 2026 ${PUBLISHER}. GPL v3."
 
 Var IsUpdate
 
-; Starts Nova Island as the signed-in user, also from an installer that has admin rights (a 1.7
+; Starts Noorliummi Island as the signed-in user, also from an installer that has admin rights (a 1.7
 ; install in Program Files): Explorer starts it, so it never runs as admin.
 !macro StartApp
   Exec '"$WINDIR\explorer.exe" "$INSTDIR\${APP}.exe"'
@@ -93,7 +93,7 @@ Function CanWrite
   ${EndIf}
 FunctionEnd
 
-; Nova Island is running (1.7 or 1.8): close it, with the WebView2 / Electron processes it started
+; Noorliummi Island is running (1.7 or 1.8): close it, with the WebView2 / Electron processes it started
 !macro CloseApp
   nsExec::Exec 'taskkill /F /T /IM "${APP}.exe"'
   Pop $0
@@ -126,7 +126,7 @@ Function .onInit
   ${EndIf}
 
   ; where it is installed already: 1.8 writes InstallLocation; 1.7 only an UninstallString whose
-  ; folder holds the uninstaller, with the app in it or in its "Nova Island" subfolder
+  ; folder holds the uninstaller, with the app in it or in its "Noorliummi Island" subfolder
   ReadRegStr $0 HKCU "${UNINST_KEY}" "InstallLocation"
   ${If} $0 != ""
   ${AndIf} ${FileExists} "$0\${APP}.exe"
@@ -144,7 +144,7 @@ Function .onInit
     ${EndIf}
   ${EndIf}
 
-  ; 1.7 let people install into a folder of their choice, often C:\Program Files\Nova Island,
+  ; 1.7 let people install into a folder of their choice, often C:\Program Files\Noorliummi Island,
   ; which this installer (no admin rights) can't write to: 1.8.0's update closed 1.7 there and
   ; then couldn't put itself in. Now it asks Windows for admin rights once, for that folder.
   Call CanWrite
@@ -207,7 +207,7 @@ Section "Install"
     Delete "$0\uninstallerIcon.ico"
   ${EndIf}
   ; 1.7's update downloads (the last one is often ~110 MB)
-  RMDir /r "$LOCALAPPDATA\nova-island-updater\pending"
+  RMDir /r "$LOCALAPPDATA\noorliummi-island-updater\pending"
 
   ; (1.8.7) a write that fails is tried again, then said: never the old version left in place
   ; quietly as if updated
@@ -220,7 +220,7 @@ Section "Install"
   ${EndIf}
   ${If} ${Errors}
     SetErrorLevel 2
-    MessageBox MB_ICONSTOP "Nova Island is still running and couldn't be replaced. Close it and run the installer again." /SD IDOK
+    MessageBox MB_ICONSTOP "Noorliummi Island is still running and couldn't be replaced. Close it and run the installer again." /SD IDOK
     Abort
   ${EndIf}
   WriteUninstaller "$INSTDIR\Uninstall ${APP}.exe"
@@ -230,7 +230,7 @@ Section "Install"
   WriteRegStr HKCU "${UNINST_KEY}" "DisplayVersion" "${VERSION}"
   WriteRegStr HKCU "${UNINST_KEY}" "Publisher" "${PUBLISHER}"
   WriteRegStr HKCU "${UNINST_KEY}" "Comments" "A living island for your Windows desktop"
-  WriteRegStr HKCU "${UNINST_KEY}" "URLInfoAbout" "https://github.com/NOVA-TECH-KIT/nova-island"
+  WriteRegStr HKCU "${UNINST_KEY}" "URLInfoAbout" "https://github.com/Abdeneoo/noorliummi-island"
   WriteRegStr HKCU "${UNINST_KEY}" "DisplayIcon" "$INSTDIR\${APP}.exe,0"
   WriteRegStr HKCU "${UNINST_KEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${UNINST_KEY}" "UninstallString" '"$INSTDIR\Uninstall ${APP}.exe"'
@@ -278,7 +278,7 @@ Section "Uninstall"
   DeleteRegValue HKCU "${RUN_KEY}" "${RUN_VALUE}"
   DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run" "${RUN_VALUE}"
   DeleteRegKey HKCU "${UNINST_KEY}"
-  ; WebView2's cache; the settings in %APPDATA%\dynamic-nova stay, like 1.7
+  ; WebView2's cache; the settings in %APPDATA%\noorliummi-island stay, like 1.7
   RMDir /r "$LOCALAPPDATA\${APP}\EBWebView"
   RMDir "$LOCALAPPDATA\${APP}"
 SectionEnd

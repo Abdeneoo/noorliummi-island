@@ -1,6 +1,6 @@
 // The reminder card's copy button (1.8): the verse, dhikr, du'a or hadith on the card goes to the
 // clipboard as plain text, with its source on the next line when it has one (the surah and verse
-// number). The app writes it, quietly: it doesn't land in Nova's own clipboard history. The
+// number). The app writes it, quietly: it doesn't land in Noor's own clipboard history. The
 // button shows a tick for a moment.
 (() => {
   const btn = document.getElementById('rm-copy');

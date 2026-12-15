@@ -8,13 +8,13 @@ use serde_json::{json, Map, Value};
 
 use crate::ctx::{now_ms, Ctx, Wake};
 
-const URL: &str = "https://raw.githubusercontent.com/NOVA-TECH-KIT/nova-island/main/news.json";
+const URL: &str = "https://raw.githubusercontent.com/Abdeneoo/noorliummi-island/main/news.json";
 const FIRST_MS: u64 = 2 * 60 * 1000;
 const EVERY_MS: u64 = 15 * 60 * 1000;
 const DAY_MS: f64 = 24.0 * 60.0 * 60.0 * 1000.0;
 
 /// The app's version, for an item's minVersion / maxVersion.
-pub const VERSION: &str = "1.8.7";
+pub const VERSION: &str = "1.0.0"; // Noorliummi Island's own numbering (based on Nova Island 1.8.7)
 
 /// nova://plugins/<id>, nova://settings/<page>, or Nova's own pages on the web
 pub fn link_ok(l: &str) -> bool {
@@ -22,14 +22,8 @@ pub fn link_ok(l: &str) -> bool {
     if let Some(rest) = l.strip_prefix("nova://plugins/").or(l.strip_prefix("nova://settings/")) {
         return word(rest);
     }
-    if let Some(rest) = l.strip_prefix("https://github.com/NOVA-TECH-KIT/") {
-        return rest.bytes().all(|b| b.is_ascii_alphanumeric() || b"_./#?=&-".contains(&b));
-    }
-    if l == "https://ko-fi.com/binamer" {
-        return true;
-    }
-    if let Some(rest) = l.strip_prefix("https://ipn.eg/S/binamerbm/") {
-        return !rest.is_empty() && rest.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'/');
+    if let Some(rest) = l.strip_prefix("https://github.com/Abdeneoo/noorliummi-island").or(l.strip_prefix("https://noorliummi.io")) {
+        return rest.is_empty() || (rest.starts_with('/') && rest.bytes().all(|b| b.is_ascii_alphanumeric() || b"_./#?=&-".contains(&b)));
     }
     false
 }

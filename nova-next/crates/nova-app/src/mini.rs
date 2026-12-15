@@ -226,10 +226,10 @@ fn create(a: &Rc<RefCell<App>>) -> Result<(), String> {
     let y = saved["y"].as_f64().unwrap_or(wa.y + wa.height - height - EDGE_GAP + PAD);
     let hwnd = unsafe {
         let inst = GetModuleHandleW(None).map_err(|e| e.to_string())?;
-        let cls = WNDCLASSW { lpfnWndProc: Some(wndproc), hInstance: HINSTANCE(inst.0), lpszClassName: w!("NovaIslandMini"), hCursor: LoadCursorW(None, IDC_ARROW).map_err(|e| e.to_string())?, ..Default::default() };
+        let cls = WNDCLASSW { lpfnWndProc: Some(wndproc), hInstance: HINSTANCE(inst.0), lpszClassName: w!("NoorliummiIslandMini"), hCursor: LoadCursorW(None, IDC_ARROW).map_err(|e| e.to_string())?, ..Default::default() };
         RegisterClassW(&cls);
         // frameless, transparent, no taskbar button, floating on top
-        CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_NOREDIRECTIONBITMAP, w!("NovaIslandMini"), w!("Mini Player"), WS_POPUP, 0, 0, 1, 1, None, None, Some(HINSTANCE(inst.0)), None)
+        CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_NOREDIRECTIONBITMAP, w!("NoorliummiIslandMini"), w!("Mini Player"), WS_POPUP, 0, 0, 1, 1, None, None, Some(HINSTANCE(inst.0)), None)
             .map_err(|e| e.to_string())?
     };
     set_bounds(hwnd, screen::Rect { x, y, width, height });
