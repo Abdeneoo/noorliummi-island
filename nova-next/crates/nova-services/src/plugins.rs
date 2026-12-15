@@ -593,7 +593,7 @@ mod radio_tests {
         let m = check_bundle(&b).expect("signed and valid");
         assert_eq!(m["version"], "1.1.0");
         let st = m["stations"].as_array().unwrap();
-        assert_eq!(st.len(), 178);
+        assert_eq!(st.len(), 134); // Noorliummi Island: the 129 reciters and the 5 mixed recitations (the bundle has 178)
         let with = st.iter().filter(|s| s.get("surahs").is_some()).count();
         assert_eq!(with, 129);
         // a changed byte breaks the signature
