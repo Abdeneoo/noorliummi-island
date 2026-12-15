@@ -68,6 +68,10 @@ the license asks of modified versions.
   stations, tafsir, hadith, adhkar and translation stations of the plugin are not shown.
 - Settings in the project's colours, and readable adhan and series lists.
 
+## 1.0.7 (December 2026)
+- Reminder cards: a long source line no longer runs into the progress bar.
+- The Microsoft Store package (identity, location capability), built by GitHub Actions.
+
 ## Not changed yet
 - Plugins and news are still checked against the original author's signing key, so the two
   built-in plugins (Quran Radio, Tasks) work exactly as he published them, and nothing else can be

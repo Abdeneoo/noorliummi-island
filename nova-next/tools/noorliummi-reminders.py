@@ -30,7 +30,7 @@ for f in sorted(glob.glob(str(SITE / 'adhkar' / '*.json')), key=lambda p: int(Pa
         t = one(it['t'])
         if len(bare(t)) <= 110 and it.get('r') and '<' not in t:
             ref = f"{bare(d['title'])} · {it['r']}"
-            dhikr.append(line('dhikr', t, ref if len(ref) <= 90 else it['r'] if len(it['r']) <= 90 else f"{bare(d['title'])} · حصن المسلم"))
+            dhikr.append(line('dhikr', t, ref if len(ref) <= 58 else it['r'] if len(it['r']) <= 58 else f"{bare(d['title'])} · حصن المسلم"))
 
 dua = []
 for x in load(SITE / 'duas' / 'qahtani.json')['duas']:
@@ -38,7 +38,7 @@ for x in load(SITE / 'duas' / 'qahtani.json')['duas']:
     if x['kind'] != 'sunnah' or not m or len(x['notes']) != 1 or len(bare(m.group(1))) > 200:
         continue
     note = re.sub(r'^\[\d+\]\s*', '', x['notes'][0]).strip()
-    dua.append(line('dua', m.group(1).strip(), note if len(note) <= 90 else 'الدعاء من الكتاب والسنة'))
+    dua.append(line('dua', m.group(1).strip(), note if len(note) <= 58 else 'الدعاء من الكتاب والسنة'))
 
 hadith = []
 for x in load(SITE / 'hadith' / 'nawawi.json'):

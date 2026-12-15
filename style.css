@@ -741,6 +741,8 @@ svg.s { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: rou
 .rm-text .sep { font-style: normal; font-family: "Segoe UI", sans-serif; font-size: .7em; color: var(--text-2); margin-left: .15em; }
 .rm-text .br { font-style: normal; font-weight: 400; color: rgb(var(--rm-rgb)); margin: 0 .22em; }
 .rm-ref { flex: none; text-align: center; font-size: 11.5px; color: var(--text-2); min-height: 16px; }
+/* Noorliummi Island: the source stays on one line, clear of the progress bar */
+.rm-ref { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rm-time { position: absolute; left: 30px; right: 30px; bottom: 7px; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .08); overflow: hidden; }
 .rm-time b { display: block; height: 100%; width: 100%; margin-right: auto; border-radius: 2px; background: rgb(var(--rm-rgb)); box-shadow: 0 0 6px rgba(var(--rm-rgb), .8); transition: width .25s linear; }
 .l-reminder.paused .rm-time b { opacity: .45; }
