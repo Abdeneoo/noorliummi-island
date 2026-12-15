@@ -7,6 +7,7 @@ description = "Nova's native drawing: Direct2D, DirectWrite and DWM glass, no We
 
 [dependencies]
 serde_json = "1"
+nova-prayer = { path = "../nova-prayer" }
 windows-numerics = "0.3.1"
 
 [dependencies.windows]

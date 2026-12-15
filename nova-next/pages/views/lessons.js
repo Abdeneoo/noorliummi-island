@@ -36,6 +36,7 @@
     const c = cur();
     if (!c) return stop();
     seekTo = places()[c.key] || 0;
+    window.dispatchEvent(new Event('noor-lesson-start'));
     audio.src = c.url;
     audio.play().catch(() => report({ error: true }));
     report();
@@ -76,6 +77,9 @@
       report();
     }
   }, 1000);
+
+  // the radio started: the lesson waits
+  window.addEventListener('noor-radio-start', () => { if (cur() && !audio.paused) audio.pause(); });
 
   bridge.onLesson((c) => {
     if (!c || typeof c !== 'object') return;

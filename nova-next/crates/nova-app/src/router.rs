@@ -98,6 +98,22 @@ thread_local! {
     static LESSON: RefCell<Value> = const { RefCell::new(Value::Null) };
 }
 
+/// Noorliummi Island: the lesson the island is playing: (title, playing), for the tray menu.
+pub fn lesson_now() -> Option<(String, bool)> {
+    LESSON.with(|l| {
+        let l = l.borrow();
+        l["key"].as_str()?;
+        Some((l["title"].as_str().unwrap_or("").to_string(), l["playing"].as_bool().unwrap_or(false)))
+    })
+}
+
+/// Noorliummi Island: "pause", "resume" or "stop" to the island's lesson player.
+pub fn lesson_send(app: &Rc<RefCell<App>>, cmd: &str) {
+    if let Some(p) = app.borrow().page.clone() {
+        p.event("lesson", json!({ "cmd": cmd }));
+    }
+}
+
 /// Settings > Support: the page names a link, the app holds the addresses.
 fn support_link(key: &str) -> Option<&'static str> {
     Some(match key {

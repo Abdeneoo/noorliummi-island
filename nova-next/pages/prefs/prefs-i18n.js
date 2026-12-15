@@ -42,6 +42,8 @@
     "Couldn't play the lesson. Check the connection": 'تعذّر تشغيل الدرس. تحقق من الاتصال',
     'A prayer for my mother': 'الدعاء للوالدة',
     'Dhikr of the hour': 'ذكر كل ساعة',
+    'Days to Ramadan': 'العدّ لرمضان',
+    'Qibla direction': 'اتجاه القبلة',
     'Experimental: still being finished': 'تجريبي: ما زال قيد الإكمال',
     'Noorliummi Island Settings': 'إعدادات Noorliummi Island',
     'General': 'عام',

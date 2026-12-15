@@ -64,6 +64,96 @@ impl Face for Dhikr {
     }
 }
 
+/// Days left to Ramadan by the Umm al-Qura calendar (Windows' own); in Ramadan, the day it is.
+pub struct Ramadan;
+impl Ramadan {
+    /// (in Ramadan: its day; otherwise the days left to its first day)
+    fn state() -> Option<(bool, u32)> {
+        let now = Now::get();
+        // local noon of today, read as a UTC instant: the date alone matters
+        let noon = (now.utc_ms + now.offset_ms).div_euclid(86_400_000) * 86_400_000 + 43_200_000;
+        let today = nova_prayer::icu::fields("UTC", "islamic-umalqura", noon as f64)?;
+        if today.month == 9 {
+            return Some((true, today.day));
+        }
+        (1..=360u32).find(|n| nova_prayer::icu::fields("UTC", "islamic-umalqura", (noon + *n as i64 * 86_400_000) as f64).is_some_and(|f| f.month == 9 && f.day == 1)).map(|n| (false, n))
+    }
+}
+impl Face for Ramadan {
+    fn size(&self) -> (f32, f32) {
+        (176.0, 176.0)
+    }
+    fn id(&self) -> &str {
+        "ramadan"
+    }
+    fn tick(&self) -> u32 {
+        10 * MINUTE
+    }
+    fn draw(&mut self, ctx: &Ctx) -> Result<()> {
+        let p = P::new(ctx);
+        let (w, h) = self.size();
+        p.card(w, h)?;
+        let soft: ID2D1Brush = p.solid(white(0.62))?.cast()?;
+        let gold: ID2D1Brush = p.solid(c3(GOLD, 1.0))?.cast()?;
+        let Some((inside, n)) = Ramadan::state() else {
+            return p.text("التقويم الهجري غير متاح", ui(13.0, 400), rect(8.0, 0.0, w - 8.0, h), Align::Center, &soft);
+        };
+        p.text(if inside { "اليوم من رمضان" } else { "باقٍ على رمضان" }, ui(12.0, 600), rect(0.0, 20.0, w, 40.0), Align::Center, &soft)?;
+        p.text(&n.to_string(), ui(60.0, 700), rect(0.0, 40.0, w, 104.0), Align::Center, &gold)?;
+        p.text(if inside { "رمضان" } else if n == 1 { "يوم" } else if n == 2 { "يومان" } else if (3..=10).contains(&n) { "أيام" } else { "يومًا" }, ruqaa(26.0), rect(4.0, 102.0, w - 4.0, 136.0), Align::Center, &p.solid(white(1.0))?.cast()?)?;
+        p.text("تقويم أم القرى", ui(10.5, 400), rect(0.0, 140.0, w, 156.0), Align::Center, &soft)
+    }
+}
+
+/// The Qibla's direction from the place the prayer times are for: degrees clockwise from north.
+pub struct Qibla {
+    place: Box<dyn Fn() -> Option<(f64, f64)>>,
+}
+impl Qibla {
+    pub fn new(place: Box<dyn Fn() -> Option<(f64, f64)>>) -> Qibla {
+        Qibla { place }
+    }
+    fn bearing(lat: f64, lon: f64) -> f64 {
+        let (kl, ko) = (21.4225f64.to_radians(), 39.8262f64.to_radians());
+        let (la, lo) = (lat.to_radians(), lon.to_radians());
+        let d = ko - lo;
+        (d.sin().atan2(la.cos() * kl.tan() - la.sin() * d.cos()).to_degrees() + 360.0) % 360.0
+    }
+}
+impl Face for Qibla {
+    fn size(&self) -> (f32, f32) {
+        (176.0, 176.0)
+    }
+    fn id(&self) -> &str {
+        "qibla"
+    }
+    fn tick(&self) -> u32 {
+        10 * MINUTE
+    }
+    fn draw(&mut self, ctx: &Ctx) -> Result<()> {
+        let p = P::new(ctx);
+        let (w, h) = self.size();
+        p.card(w, h)?;
+        let soft: ID2D1Brush = p.solid(white(0.62))?.cast()?;
+        let gold: ID2D1Brush = p.solid(c3(GOLD, 1.0))?.cast()?;
+        let Some((lat, lon)) = (self.place)() else {
+            return p.text("حدِّد مدينتك لمعرفة القبلة", ui(13.0, 400), rect(10.0, 0.0, w - 10.0, h), Align::Center, &soft);
+        };
+        let deg = Qibla::bearing(lat, lon);
+        let (cx, cy, r) = (w / 2.0, 80.0, 46.0);
+        p.stroke_circle(cx, cy, r, &p.solid(white(0.22))?.cast()?, 1.5);
+        // north at the top
+        p.text("ش", ui(10.5, 600), rect(cx - 10.0, cy - r - 16.0, cx + 10.0, cy - r - 2.0), Align::Center, &soft)?;
+        let a = (deg as f32).to_radians();
+        let tip = (cx + (r - 6.0) * a.sin(), cy - (r - 6.0) * a.cos());
+        p.line((cx, cy), tip, &gold, 3.0, true)?;
+        p.fill_circle(tip.0, tip.1, 5.0, &gold);
+        p.fill_circle(cx, cy, 3.5, &p.solid(white(0.9))?.cast()?);
+        p.text(&format!("القبلة {}°", deg.round() as i32), ui(13.0, 600), rect(0.0, 134.0, w, 152.0), Align::Center, &p.solid(white(1.0))?.cast()?)?;
+        p.text("من الشمال مع عقارب الساعة", ui(9.5, 400), rect(0.0, 152.0, w, 166.0), Align::Center, &soft)
+    }
+}
+
 /// (the dhikr, the reference Hisn al-Muslim gives, its chapter in the book)
 const ADHKAR: &[(&str, &str, &str)] = &[
     ("الحَمْدُ لِلَّهِ الذِي أَحْيَانَا بَعْدَمَا أَمَاتَنَا، وَإِلَيْهِ النُّشُّورُ", "البخاري مع الفتح 11/ 113 ومسلم 4/ 2083", "أذكار الاستيقاظ من النوم"),

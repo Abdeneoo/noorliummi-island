@@ -56,6 +56,13 @@ the license asks of modified versions.
   Settings is closed. For this the island's page may play media from any https address.
 - Two desktop widgets: the request for a prayer, and a dhikr from Hisn al-Muslim that changes each hour.
 
+## 1.0.5 (December 2026)
+- Lessons: Pause, Resume and Stop in the tray menu; the radio stops when a lesson starts, and a
+  lesson waits when the radio starts.
+- Two more desktop widgets: the days left to Ramadan (Umm al-Qura calendar) and the Qibla's
+  direction from the place the prayer times are for.
+- A version raised on main is released by GitHub Actions by itself.
+
 ## Not changed yet
 - Plugins and news are still checked against the original author's signing key, so the two
   built-in plugins (Quran Radio, Tasks) work exactly as he published them, and nothing else can be

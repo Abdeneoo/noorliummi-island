@@ -122,6 +122,9 @@
     connect();
   }
 
+  // Noorliummi Island: a lesson started (views/lessons.js): the radio stops; the radio started: the lesson waits
+  window.addEventListener('noor-lesson-start', () => { if (want) stop(); });
+  audio.addEventListener('playing', () => window.dispatchEvent(new Event('noor-radio-start')));
   audio.addEventListener('playing', () => {
     clearTimeout(stallTimer);
     fails = 0;

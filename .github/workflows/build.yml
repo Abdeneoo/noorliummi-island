@@ -1,7 +1,8 @@
 # Builds Noorliummi Island on Windows: the app and its installer.
 # Every push to main: the installer as a downloadable artifact of the run.
-# A release (the installer and latest.yml, which is what the app's updater reads): Actions > build >
-# Run workflow with "release" ticked, or a pushed tag vX.Y.Z equal to the app's version.
+# A release (the installer and latest.yml, which is what the app's updater reads) is published by
+# itself when main carries a version that has no release yet: raising the version in
+# nova-next/crates/nova-app/Cargo.toml is what ships an update to every installed copy.
 name: build
 on:
   push:
@@ -57,12 +58,15 @@ jobs:
           path: |
             nova-next/target/dist/Noorliummi-Island-Setup-*.exe
             nova-next/target/dist/latest.yml
-      - name: Release (a tag, or "Run workflow" with release ticked)
-        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release)
+      - name: Release (main with a version not released yet, a tag, or "Run workflow" with release ticked)
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = "v$env:VERSION"
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) { "release $tag is already published"; $global:LASTEXITCODE = 0; exit 0 }
+          $global:LASTEXITCODE = 0
           if ("${{ github.ref_type }}" -eq 'tag' -and $tag -ne "${{ github.ref_name }}") { throw "tag ${{ github.ref_name }} is not the app's version $env:VERSION" }
           gh release create $tag "nova-next/target/dist/Noorliummi-Island-Setup-$env:VERSION.exe" nova-next/target/dist/latest.yml --target "${{ github.sha }}" --title "Noorliummi Island $env:VERSION" --generate-notes

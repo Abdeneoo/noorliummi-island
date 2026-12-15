@@ -17,6 +17,9 @@ pub const ID_STARTUP: u32 = 4;
 pub const ID_TOGGLE: u32 = 5;
 pub const ID_SETTINGS: u32 = 6;
 pub const ID_QUIT: u32 = 7;
+// Noorliummi Island: the lesson the island is playing
+pub const ID_LESSON_TOGGLE: u32 = 8;
+pub const ID_LESSON_STOP: u32 = 9;
 
 /// Adds the tray icon (icon file from the embedded app icon), tooltip "Noorliummi Island".
 pub fn add(hwnd: HWND) {
@@ -51,6 +54,8 @@ pub struct MenuState {
     pub shown: bool,
     pub vertical: bool,
     pub startup: Option<bool>, // None: the Store version (Windows manages startup)
+    /// Noorliummi Island: the lesson being played (its title, playing or paused)
+    pub lesson: Option<(String, bool)>,
 }
 
 /// Shows the app menu at the cursor; returns the chosen item's id (0: none).
@@ -83,6 +88,13 @@ pub fn popup(_hwnd: HWND, s: &MenuState) -> u32 {
         let check = |on: bool| if on { MF_CHECKED } else { MF_UNCHECKED };
         let _ = AppendMenuW(menu, MF_STRING | MF_GRAYED, 0, &HSTRING::from("Noorliummi Island"));
         let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
+        if let Some((title, playing)) = &s.lesson {
+            let short: String = title.chars().take(48).collect();
+            let _ = AppendMenuW(menu, MF_STRING | MF_GRAYED, 0, &HSTRING::from(short));
+            let _ = AppendMenuW(menu, MF_STRING, ID_LESSON_TOGGLE as usize, &HSTRING::from(if *playing { "Pause the lesson" } else { "Resume the lesson" }));
+            let _ = AppendMenuW(menu, MF_STRING, ID_LESSON_STOP as usize, &HSTRING::from("Stop the lesson"));
+            let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
+        }
         let _ = AppendMenuW(menu, MF_STRING | check(s.shown), ID_SHOW as usize, &HSTRING::from("Show island"));
         let _ = AppendMenuW(menu, MF_STRING | check(s.vertical), ID_VERTICAL as usize, &HSTRING::from("Vertical (dock left / right)"));
         let _ = AppendMenuW(menu, MF_STRING, ID_RESET as usize, &HSTRING::from("Bring back to the top of the screen"));
