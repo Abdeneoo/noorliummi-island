@@ -20,6 +20,7 @@ pub const ID_QUIT: u32 = 7;
 // Noorliummi Island: the lesson the island is playing
 pub const ID_LESSON_TOGGLE: u32 = 8;
 pub const ID_LESSON_STOP: u32 = 9;
+pub const ID_LESSONS: u32 = 10;
 
 /// Adds the tray icon (icon file from the embedded app icon), tooltip "Noorliummi Island".
 pub fn add(hwnd: HWND) {
@@ -87,6 +88,8 @@ pub fn popup(_hwnd: HWND, s: &MenuState) -> u32 {
         let Ok(menu) = CreatePopupMenu() else { return 0 };
         let check = |on: bool| if on { MF_CHECKED } else { MF_UNCHECKED };
         let _ = AppendMenuW(menu, MF_STRING | MF_GRAYED, 0, &HSTRING::from("Noorliummi Island"));
+        let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
+        let _ = AppendMenuW(menu, MF_STRING, ID_LESSONS as usize, &HSTRING::from("Lessons and the Prophet's biography"));
         let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
         if let Some((title, playing)) = &s.lesson {
             let short: String = title.chars().take(48).collect();

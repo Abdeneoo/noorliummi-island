@@ -744,6 +744,11 @@ pub fn handle(app: &Rc<RefCell<App>>, msg: Msg, src: Src) {
             crate::prefs::open(None);
             Value::Null
         }
+        // Noorliummi Island: the island's Lessons button: Settings, on the Noor Li Ummi page
+        "open-lessons" => {
+            crate::prefs::open(Some("noor".into()));
+            Value::Null
+        }
         "island-ready" => {
             nova_core::log::info("island ready");
             crate::set_page_alive(true);

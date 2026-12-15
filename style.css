@@ -690,6 +690,10 @@ svg.s { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: rou
 .gear { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: var(--text-3); transition: color var(--dur-fast), background var(--dur-fast), transform .5s var(--spring); }
 .gear svg { width: 15px; height: 15px; }
 .gear:hover { color: var(--text-1); background: var(--fill-1); transform: rotate(60deg); }
+/* Noorliummi Island: the Lessons button (gold, and it does not spin) */
+.gear.lessons-btn { color: #e6cf9a; }
+.gear.lessons-btn:hover { color: #f0deb4; transform: none; }
+.gear.lessons-btn.playing { background: rgba(230, 207, 154, .16); }
 
 /* ============ reminders: dhikr / du'a / Qur'an ============ */
 /* KFGQPC Hafs (King Fahd Complex, unmodified; see fonts/KFGQPC-LICENSE.txt) for the texts and

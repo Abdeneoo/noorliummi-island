@@ -419,7 +419,7 @@ const PATCHES: &[(&str, &str, &str)] = &[
     // nova-app (router.rs) only hands it addresses of that podcast host.
     ("index.html", "  <script src=\"views/ready.js\"></script>\n", "  <script src=\"views/lessons.js\"></script>\n  <script src=\"views/ready.js\"></script>\n"),
     ("index.html", "media-src ", "media-src https: "),
-    ("preload.js", "  onFeatures: on('features'),\n", "  onFeatures: on('features'),\n  onLesson: on('lesson'),\n  lessonState: (s) => ipcRenderer.send('lesson-state', s),\n"),
+    ("preload.js", "  onFeatures: on('features'),\n", "  onFeatures: on('features'),\n  onLesson: on('lesson'),\n  openLessons: () => ipcRenderer.send('open-lessons'),\n  lessonState: (s) => ipcRenderer.send('lesson-state', s),\n"),
     ("prefs/preload.js", "  onFeatures: on('features'),\n", "  onFeatures: on('features'),\n  lessonCmd: (c) => ipcRenderer.send('lesson-cmd', c),\n  lessonGet: () => ipcRenderer.invoke('lesson-get'),\n  onLessonState: on('lesson-state'),\n"),
 ];
 

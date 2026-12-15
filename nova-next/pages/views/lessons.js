@@ -81,6 +81,12 @@
   // the radio started: the lesson waits
   window.addEventListener('noor-radio-start', () => { if (cur() && !audio.paused) audio.pause(); });
 
+  // the island's own button: straight to the lessons list
+  const open = document.getElementById('open-lessons');
+  if (open && bridge.openLessons) open.addEventListener('click', () => bridge.openLessons());
+  audio.addEventListener('play', () => open && open.classList.add('playing'));
+  audio.addEventListener('pause', () => open && open.classList.remove('playing'));
+
   bridge.onLesson((c) => {
     if (!c || typeof c !== 'object') return;
     if (c.cmd === 'play' && Array.isArray(c.queue) && c.queue.length) {

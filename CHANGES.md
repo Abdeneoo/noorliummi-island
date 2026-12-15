@@ -74,7 +74,11 @@ the license asks of modified versions.
 
 ## 1.0.8 (December 2026)
 - Quran Radio lists all of the plugin's stations again (1.0.6 had kept the recitation ones only).
-- The Noor Li Ummi logo in the title bar of the Radio and Tasks windows.
+- The Noor Li Ummi logo in the title bar of the Radio window.
+
+## 1.0.9 (December 2026)
+- Lessons are one click away: a Lessons button on the island beside the gear, and a Lessons entry
+  at the top of the tray menu. Noor Li Ummi is the first page of Settings.
 
 ## Not changed yet
 - Plugins and news are still checked against the original author's signing key, so the two
