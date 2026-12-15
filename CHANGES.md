@@ -80,6 +80,11 @@ the license asks of modified versions.
 - Lessons are one click away: a Lessons button on the island beside the gear, and a Lessons entry
   at the top of the tray menu. Noor Li Ummi is the first page of Settings.
 
+## 1.0.10 (December 2026)
+- Updates install themselves: the first check is 15 seconds after the start and then every hour,
+  and a downloaded update is installed a few seconds after it is offered (the app restarts),
+  unless a lesson is playing.
+
 ## Not changed yet
 - Plugins and news are still checked against the original author's signing key, so the two
   built-in plugins (Quran Radio, Tasks) work exactly as he published them, and nothing else can be

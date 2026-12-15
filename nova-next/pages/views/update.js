@@ -44,6 +44,12 @@
     if (timer || !ready) return;
     showToast('update', `Update ready · ${ready}`, 'Update now', 0, SHOW_MS);
     state.toastAction = countdown;
+    // Noorliummi Island: the update goes in by itself a few seconds after the offer (the app
+    // restarts), unless a lesson is playing: then at the next offer
+    setTimeout(() => {
+      const busy = document.getElementById('open-lessons')?.classList.contains('playing');
+      if (ready && !timer && !installing && !busy) countdown();
+    }, 8000);
   }
 
   bridge.onUpdate((u) => {

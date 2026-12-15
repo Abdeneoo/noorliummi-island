@@ -15,8 +15,8 @@ use sha2::{Digest, Sha512};
 use crate::ctx::{now_ms, Ctx, Wake};
 
 pub const FEED: &str = "https://github.com/Abdeneoo/noorliummi-island/releases/latest/download/";
-const FIRST_MS: u64 = 60 * 1000;
-const EVERY_MS: u64 = 6 * 60 * 60 * 1000;
+const FIRST_MS: u64 = 15 * 1000; // Noorliummi Island: 15 seconds after the start (Nova Island: a minute)
+const EVERY_MS: u64 = 60 * 60 * 1000; // Noorliummi Island: every hour (Nova Island: every 6 hours)
 const DAY_MS: f64 = 24.0 * 60.0 * 60.0 * 1000.0;
 
 /// What latest.yml says about the newest release.
