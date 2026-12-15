@@ -75,6 +75,48 @@ pub fn set_file(fajr: bool, path: &str) -> Value {
     json!({ "ok": true })
 }
 
+/// Noorliummi Island: the adhans of noorliummi.io that are in the public domain (Internet Archive
+/// uploads marked Public Domain or CC0; the site's adhan registry has each one's source). The
+/// recordings the site has from IslamWeb are not offered here: IslamWeb allows them on the site,
+/// not inside another program. (id, name, a Fajr adhan)
+pub const SITE: &[(&str, &str, bool)] = &[
+    ("ia-imadi", "أحمد العمادي", false),
+    ("ia-hamathani", "ماجد الهمذاني", false),
+    ("ia-afasy-fajr", "مشاري راشد العفاسي — الفجر", true),
+    ("ia-hadj-slimane", "مختار حاج سليمان", false),
+    ("ia-qatami", "ناصر القطامي", false),
+    ("ia-makkah-isha-mulla", "أذان الحرم المكي — الشيخ علي أحمد ملا", false),
+    ("ia-makkah-fajr-2009", "أذان الفجر — الحرم المكي", true),
+    ("ia-makkah-friday-2009", "أذان الجمعة — الحرم المكي", false),
+    ("ia-makkah-isha-2009", "أذان العشاء — الحرم المكي", false),
+    ("ia-madinah-fajr-2009", "أذان الفجر — المسجد النبوي", true),
+    ("ia-madinah-fajr-numan", "أذان الفجر — المسجد النبوي (فيصل نعمان)", true),
+];
+
+pub fn site_list() -> Value {
+    Value::Array(SITE.iter().map(|(id, name, fajr)| json!({ "id": id, "name": name, "fajr": fajr })).collect())
+}
+
+/// Downloads one of SITE from noorliummi.io and uses it like a chosen file: {ok} or {error}.
+pub fn set_from_site(fajr: bool, id: &str) -> Value {
+    let Some((id, name, _)) = SITE.iter().find(|a| a.0 == id) else { return json!({ "error": "type" }) };
+    let url = format!("https://noorliummi.io/audio/adhan/{id}.mp3");
+    let body = match nova_core::http::get(&url, 60000) {
+        Ok(r) if r.status == 200 && r.body.len() > 50_000 && (r.body.len() as u64) < MAX_BYTES => r.body,
+        _ => return json!({ "error": "net" }),
+    };
+    let tmp = crate::data_dir().join("adhan-download.mp3");
+    if std::fs::write(&tmp, &body).is_err() {
+        return json!({ "error": "copy" });
+    }
+    let r = set_file(fajr, &tmp.to_string_lossy());
+    let _ = std::fs::remove_file(&tmp);
+    if r.get("ok").is_some() {
+        let _ = std::fs::write(crate::data_dir().join(format!("{}.txt", stem(fajr))), name);
+    }
+    r
+}
+
 /// Back to Nova's own adhan.
 pub fn reset(fajr: bool) {
     clear(fajr);

@@ -38,6 +38,17 @@ the license asks of modified versions.
 ## 1.0.2 (December 2026)
 - Reminder cards are shorter: smaller text sizes.
 
+## 1.0.3 (December 2026)
+- The cards' dhikr, du'as and hadiths now come from noorliummi.io's data, word for word with their
+  sources (Hisn al-Muslim, al-Qahtani's "Ad-Du'a min al-Kitab wa as-Sunnah", the Forty of al-Nawawi,
+  the Forty Qudsi hadiths), written by `nova-next/tools/noorliummi-reminders.py`. The original
+  app's dhikr and du'a texts are no longer included; its Qur'an verses are kept.
+- Adhan: two public-domain recordings are built in (Makkah, and Makkah's Fajr), and Settings offers
+  the public-domain adhans of noorliummi.io, downloaded when chosen.
+- The request for a prayer also takes a turn in the idle pill and is shown in Settings.
+- A theme in the colours of Noor Li Ummi (emerald and gold), the default for new installs.
+- A left click on the tray icon, and Ctrl+Alt+I, bring back an island that was hidden.
+
 ## Not changed yet
 - Plugins and news are still checked against the original author's signing key, so the two
   built-in plugins (Quran Radio, Tasks) work exactly as he published them, and nothing else can be

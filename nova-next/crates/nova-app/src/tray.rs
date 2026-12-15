@@ -30,7 +30,7 @@ pub fn add(hwnd: HWND) {
         if let Some(i) = icon {
             nid.hIcon = i;
         }
-        let tip: Vec<u16> = "Noorliummi Island".encode_utf16().collect();
+        let tip: Vec<u16> = "Noorliummi Island: click to show (Ctrl+Alt+I)".encode_utf16().collect();
         nid.szTip[..tip.len()].copy_from_slice(&tip);
         let _ = Shell_NotifyIconW(NIM_ADD, &nid);
     }
@@ -85,7 +85,7 @@ pub fn popup(_hwnd: HWND, s: &MenuState) -> u32 {
         let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
         let _ = AppendMenuW(menu, MF_STRING | check(s.shown), ID_SHOW as usize, &HSTRING::from("Show island"));
         let _ = AppendMenuW(menu, MF_STRING | check(s.vertical), ID_VERTICAL as usize, &HSTRING::from("Vertical (dock left / right)"));
-        let _ = AppendMenuW(menu, MF_STRING, ID_RESET as usize, &HSTRING::from("Reset position"));
+        let _ = AppendMenuW(menu, MF_STRING, ID_RESET as usize, &HSTRING::from("Bring back to the top of the screen"));
         if let Some(on) = s.startup {
             let _ = AppendMenuW(menu, MF_STRING | check(on), ID_STARTUP as usize, &HSTRING::from("Start with Windows"));
         }

@@ -230,6 +230,17 @@ fn prefs_channel(app: &Rc<RefCell<App>>, channel: &str, args: &[Value], id: Opti
             }
             r
         }
+        // Noorliummi Island: an adhan from noorliummi.io's public-domain ones
+        "adhan-site-list" => crate::adhan::site_list(),
+        "adhan-site" => {
+            let r = crate::adhan::set_from_site(arg0 == "fajr", args.get(1).and_then(Value::as_str).unwrap_or(""));
+            if r.get("ok").is_some() {
+                if let Some(p) = app.borrow().page.clone() {
+                    p.event("adhan-file", Value::Null);
+                }
+            }
+            r
+        }
         "adhan-reset" => {
             crate::adhan::reset(arg0 == "fajr");
             if let Some(p) = app.borrow().page.clone() {

@@ -130,3 +130,11 @@
   --th-radius: 5px;
   --th-prev: #0b0f0c;
 }
+/* Noorliummi Island: the colours of Noor Li Ummi (the site's emerald cover and gold line) */
+[data-theme="noor"] {
+  --th-bg: linear-gradient(180deg, #236b54, #14503f);
+  --th-deco: radial-gradient(60% 120% at 50% -30%, rgba(230, 207, 154, .18), transparent 70%);
+  --th-line: #b08e4e; --th-line-w: 1px;
+  --th-text: #fbfaf6; --th-soft: rgba(234, 241, 237, .74); --th-hi: #e6cf9a;
+  --th-prev: #124536;
+}

@@ -409,7 +409,13 @@ extern "system" fn wndproc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
             }
             WM_HOTKEY if w.0 as i32 == HOTKEY_TOGGLE => {
                 if let Some(a) = app() {
-                    a.borrow_mut().core.toggle();
+                    // Noorliummi Island: the hotkey also brings back an island hidden from the tray
+                    let mut s = a.borrow_mut();
+                    if s.core.user_hidden {
+                        s.core.user_hidden = false;
+                        s.core.update_visibility();
+                    }
+                    s.core.toggle();
                 }
             }
             bus::WM_BUS => {
@@ -422,7 +428,21 @@ extern "system" fn wndproc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
                     drain_sys(&a);
                 }
             }
-            tray::WM_TRAY if matches!(l.0 as u32, WM_LBUTTONUP | WM_RBUTTONUP) => menu(h),
+            // Noorliummi Island: a left click on the tray icon brings the island back (shown again if
+            // it was hidden, and opened); the menu stays on the right click
+            tray::WM_TRAY if l.0 as u32 == WM_LBUTTONUP => {
+                if let Some(a) = app() {
+                    if let Ok(mut s) = a.try_borrow_mut() {
+                        if s.core.user_hidden {
+                            s.core.user_hidden = false;
+                            s.core.update_visibility();
+                        }
+                        s.core.toggle();
+                    }
+                    router::notify_general(&a);
+                }
+            }
+            tray::WM_TRAY if l.0 as u32 == WM_RBUTTONUP => menu(h),
             WM_WTSSESSION_CHANGE => {
                 // 7: locked, 8: unlocked
                 if let Some(a) = app() {

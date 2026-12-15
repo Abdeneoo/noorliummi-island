@@ -374,10 +374,10 @@ const PATCHES: &[(&str, &str, &str)] = &[
 "##, r##"            <label class="row"><b>Hanafi Asr</b><input type="checkbox" class="sw" data-feature="asrHanafi"></label>
             <label class="row"><div class="txt"><b>Adhan sound</b><small>Plays with the prayer alert, which lasts as long as the adhan</small></div><input type="checkbox" class="sw" data-feature="adhanSound"></label>
             <div class="row sub adhan-row" data-adhan="main"><div class="txt"><b>Adhan</b><small class="adhan-name">Noor's adhan</small></div>
-              <div class="adhan-btns"><button class="btn adhan-play">Play</button><button class="btn adhan-pick">Choose file</button><button class="btn adhan-reset" hidden>Default</button></div>
+              <div class="adhan-btns"><button class="btn adhan-play">Play</button><select class="btn adhan-site" aria-label="Adhans from Noor Li Ummi"><option value="">Choose an adhan</option></select><button class="btn adhan-pick">Choose file</button><button class="btn adhan-reset" hidden>Default</button></div>
             </div>
             <div class="row sub adhan-row" data-adhan="fajr"><div class="txt"><b>Fajr adhan</b><small class="adhan-name">Noor's Fajr adhan</small></div>
-              <div class="adhan-btns"><button class="btn adhan-play">Play</button><button class="btn adhan-pick">Choose file</button><button class="btn adhan-reset" hidden>Default</button></div>
+              <div class="adhan-btns"><button class="btn adhan-play">Play</button><select class="btn adhan-site" aria-label="Adhans from Noor Li Ummi"><option value="">Choose an adhan</option></select><button class="btn adhan-pick">Choose file</button><button class="btn adhan-reset" hidden>Default</button></div>
             </div>
 "##),
     ("prefs/index.html", r##"  <script src="widgets.js"></script>
@@ -389,6 +389,8 @@ const PATCHES: &[(&str, &str, &str)] = &[
   adhan: () => ipcRenderer.invoke('adhan-get'),
   adhanPick: (which) => ipcRenderer.invoke('adhan-pick', which),
   adhanReset: (which) => ipcRenderer.invoke('adhan-reset', which),
+  adhanSites: () => ipcRenderer.invoke('adhan-site-list'),
+  adhanSite: (which, id) => ipcRenderer.invoke('adhan-site', which, id),
   widgets:"##),
     ("views/prayer.js", r##"          ms: 45000,
         });

@@ -50,6 +50,29 @@
           : r.error === 'type' ? 'Choose an audio file (mp3, m4a, ogg, wav)' : "Couldn't use the file";
       } else refresh();
     });
+    // Noorliummi Island: the public-domain adhans of noorliummi.io, downloaded when chosen
+    const site = row.querySelector('.adhan-site');
+    if (site && api.adhanSites) {
+      api.adhanSites().then((list) => {
+        for (const a of list || []) {
+          if (which === 'fajr' && !a.fajr) continue;
+          const o = document.createElement('option');
+          o.value = a.id;
+          o.textContent = a.name;
+          site.append(o);
+        }
+      });
+      site.addEventListener('change', async () => {
+        const id = site.value;
+        if (!id) return;
+        stop();
+        row.querySelector('.adhan-name').textContent = 'Downloading…';
+        const r = await api.adhanSite(which, id);
+        site.value = '';
+        if (r && r.error) row.querySelector('.adhan-name').textContent = "Couldn't download it. Check the connection and try again";
+        else refresh();
+      });
+    }
     row.querySelector('.adhan-reset').addEventListener('click', async () => {
       stop();
       await api.adhanReset(which);

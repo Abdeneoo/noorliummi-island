@@ -201,3 +201,13 @@ body[data-theme="nody"] #net-ping[data-grade="bad"], body[data-theme="nody"] #i-
 .scene-card .sc-adhan svg { width: 15px; height: 15px; }
 .scene-card .sc-adhan:hover { background: rgba(255, 255, 255, .18); }
 .scene-card .sc-adhan.on { background: rgba(251, 191, 36, .25); color: #fcd34d; }
+
+/* Noorliummi Island: the Noor Li Ummi theme's accent (gold on emerald) */
+body[data-theme="noor"] { --accent-rgb: 230, 207, 154; --glass-stroke: rgba(176, 142, 78, .55); }
+body[data-theme="noor"] .slider .fill, body[data-theme="noor"] .t-bar b, body[data-theme="noor"] .slider .knob { background: #e6cf9a; }
+body[data-theme="noor"] .ctl.play { background: #e6cf9a; color: #103d32; box-shadow: 0 4px 16px rgba(230, 207, 154, .22); }
+body[data-theme="noor"] .ctl.play:hover { background: #f0deb4; }
+body[data-theme="noor"] .tab.active { color: #e6cf9a; }
+body[data-theme="noor"] .eq i { background: #e6cf9a; box-shadow: none; }
+body[data-theme="noor"] .pr-row.next { background: rgba(230, 207, 154, .12); box-shadow: inset 0 0 0 .5px rgba(230, 207, 154, .4); }
+body[data-theme="noor"] .pr-bell.on { background: rgba(230, 207, 154, .14); color: #e6cf9a; }

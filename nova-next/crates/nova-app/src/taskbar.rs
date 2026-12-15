@@ -193,7 +193,7 @@ pub fn on_line(app: &Rc<RefCell<App>>, line: &Value) {
         } else {
             Content::Perf { cpu: s.perf.0, ram: s.perf.1 }
         };
-        let accent = if theme == "madar" { (147.0 / 255.0, 228.0 / 255.0, 200.0 / 255.0) } else { (140.0 / 255.0, 200.0 / 255.0, 1.0) };
+        let accent = if theme == "noor" { (230.0 / 255.0, 207.0 / 255.0, 154.0 / 255.0) } else if theme == "madar" { (147.0 / 255.0, 228.0 / 255.0, 200.0 / 255.0) } else { (140.0 / 255.0, 200.0 / 255.0, 1.0) };
         let place = Place { x_min: slot.x_min, x_max: slot.x_max, at_end: slot.at_end, top: slot.taskbar.top, bottom: slot.taskbar.bottom, dpi: slot.dpi };
         let mood = mood_now(s, line);
         strip::show(&place, &content, &Look { light: slot.light, accent, still }, mood);

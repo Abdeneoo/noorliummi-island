@@ -21,6 +21,7 @@ function nope(el) {
 
 // ---- themes: a gallery of live previews (colors from ../themes.css) ----
 const THEMES = [
+  ['noor', 'Noor Li Ummi', 'Emerald and gold'],
   ['original', 'Original Noor', 'Liquid glass'],
   ['bakka', 'Bakka', 'Deep green and gold'],
   ['outline', 'Outline', 'Glass with a clean line'],

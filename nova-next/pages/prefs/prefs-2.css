@@ -65,3 +65,13 @@ html.i18n-wait body { visibility: hidden; }
 #adhan-name, .adhan-row .adhan-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px; display: block; }
 /* (1.8.7) a feature that isn't out yet */
 .row.soon { opacity: .55; cursor: default; }
+
+/* Noorliummi Island: the list of noorliummi.io's adhans beside Play */
+.adhan-row .adhan-site { max-width: 150px; appearance: none; text-align: center; cursor: pointer; }
+.adhan-row .adhan-site option { background: #1c1c22; color: #fff; }
+
+/* Noorliummi Island: the Noor Li Ummi logo in the title bar and on the project's page */
+.titlebar .logo { background: url("../build/icon.png") center / cover no-repeat; border-radius: 6px; box-shadow: none; }
+.titlebar .logo i { display: none; }
+.noor-logo { display: block; width: 84px; height: 84px; margin: 4px auto 14px; border-radius: 20px; background: url("../build/icon.png") center / cover no-repeat; }
+.side-pray { text-align: center; margin-bottom: 6px; color: var(--text-2); }
