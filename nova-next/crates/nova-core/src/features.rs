@@ -88,8 +88,9 @@ pub fn defaults() -> Map<String, Value> {
         ("remindAyah", json!(true)),
         ("remindDhikr", json!(true)),
         ("remindDua", json!(true)),
+        ("remindHadith", json!(true)), // Noorliummi Island: hadith cards (the Forty of al-Nawawi)
         ("remindEvery", json!(5)), // minutes
-        ("remindFor", json!(30)),  // seconds on screen
+        ("remindFor", json!(5)),   // seconds on screen (Noorliummi Island: 5; Nova Island: 30)
         // quiet hours for reminders (minutes after midnight; may wrap past midnight)
         ("quietHours", json!(false)),
         ("quietFrom", json!(23 * 60)),
@@ -162,8 +163,8 @@ fn settle(values: &mut Map<String, Value>) {
     for k in FIXED_ON {
         values.insert(k.to_string(), json!(true));
     }
-    // the taskbar strip: "Coming soon" in Settings, off until it ships
-    values.insert("taskbarStrip".into(), json!(false));
+    // the taskbar strip: Nova Island 1.8.7 forced it off ("Coming soon"). Noorliummi Island lets
+    // it be switched on in Settings, marked experimental; it stays off by default.
     if values.get("addrIsland") == Some(&json!(true)) {
         values.insert("addrIsland".into(), json!(false));
         values.insert("browserLine".into(), json!(true));

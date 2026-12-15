@@ -31,7 +31,7 @@ jobs:
       - name: Tests (reported, not blocking yet)
         continue-on-error: true
         working-directory: nova-next
-        run: cargo test --workspace --release
+        run: cargo test --workspace --release --no-fail-fast
       - name: Build the app and the installer
         run: powershell -ExecutionPolicy Bypass -File nova-next\installer\build.ps1
       - name: latest.yml

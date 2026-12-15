@@ -18,7 +18,7 @@ Noorliummi Island only *downloads* the following. It doesn't send personal data 
 
 | What | From | Why |
 |---|---|---|
-| Your approximate location (city level) | ipwho.is, geojs.io or ipapi.co | Prayer times and weather. You can type your city instead in Settings |
+| Your location | Windows' location service when it is on, then bigdatacloud.net to name the city (it receives the coordinates rounded to about a kilometre); otherwise ipwho.is, geojs.io or ipapi.co (city level) | Prayer times and weather. You can type your city instead in Settings |
 | City search | open-meteo.com | Only when you search for your city in Settings |
 | Weather | open-meteo.com | The weather in the island |
 | Connection check | msftconnecttest.com (Microsoft) | Knowing whether you're online |

@@ -9,6 +9,7 @@ pub mod apps;
 pub mod appwin;
 pub mod audio;
 pub mod clip;
+pub mod geo;
 pub mod brightness;
 pub mod icons;
 pub mod json;

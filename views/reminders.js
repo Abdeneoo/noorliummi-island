@@ -4,8 +4,8 @@
   const layer = $('.l-reminder');
   const textEl = $('#rm-text');
   const bar = $('.rm-time b');
-  const KIND_NAME = { ayah: 'آية', dhikr: 'ذكر', dua: 'دعاء' };
-  const KIND_FEATURE = { ayah: 'remindAyah', dhikr: 'remindDhikr', dua: 'remindDua' };
+  const KIND_NAME = { ayah: 'آية', dhikr: 'ذكر', dua: 'دعاء', hadith: 'حديث' };
+  const KIND_FEATURE = { ayah: 'remindAyah', dhikr: 'remindDhikr', dua: 'remindDua', hadith: 'remindHadith' };
   const WIDTH = 500;
   const V_WIDTH = 340; // docked to a side edge
   const MAX_H = 270;
@@ -21,7 +21,7 @@
     const to = f.quietTo ?? 420;
     return from <= to ? m >= from && m < to : m >= from || m < to;
   }
-  const showMs = () => (state.features.remindFor || 30) * 1000;
+  const showMs = () => (state.features.remindFor || 5) * 1000;
 
   // shuffled bag so nothing repeats until every text has been shown once
   let bag = [];

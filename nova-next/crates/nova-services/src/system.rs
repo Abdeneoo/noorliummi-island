@@ -66,8 +66,23 @@ fn capital_of_zone() -> Option<Value> {
     CAPITALS.iter().find(|c| c.0 == zone).map(|c| json!({ "city": c.1, "lat": c.2, "lon": c.3, "country": c.4, "timezone": zone, "approx": true }))
 }
 
+/// Noorliummi Island: the PC's own location first (Windows location service), named by a reverse
+/// lookup of the coordinates rounded to about a kilometre. None: the IP services below are used.
+fn locate_device() -> Option<Value> {
+    let (lat, lon) = nova_sys::geo::device()?;
+    let url = format!("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude={:.2}&longitude={:.2}&localityLanguage=en", lat, lon);
+    let j = http::get_json(&url, 10000).ok()?;
+    let country = j["countryCode"].as_str().filter(|c| c.len() == 2)?;
+    let city = ["city", "locality", "principalSubdivision"].iter().filter_map(|k| j[*k].as_str()).find(|s| !s.trim().is_empty())?;
+    let round = |x: f64| (x * 1000.0).round() / 1000.0;
+    Some(json!({ "lat": round(lat), "lon": round(lon), "city": city, "country": country, "timezone": nova_prayer::icu::default_zone() }))
+}
+
 /// IP geolocation with fallbacks (free services rate-limit often).
 fn locate() -> Result<Value, String> {
+    if let Some(loc) = locate_device() {
+        return Ok(loc);
+    }
     type Pick = fn(&Value) -> Option<Value>;
     let num = |v: &Value| v.as_f64().or_else(|| v.as_str().and_then(|s| s.parse().ok()));
     let services: [(&str, Pick); 3] = [
