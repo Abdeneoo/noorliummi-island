@@ -400,10 +400,10 @@ const PATCHES: &[(&str, &str, &str)] = &[
           ...(window.adhanScene?.() || {}),
         });
 "##),
-    ("views/prayer.js", r##"          showToast('prayer', `حان الآن موعد صلاة ${NAMES[k]}`, clock(t), 0, 9000);
+    ("views/prayer.js", r##"          showToast('prayer', `حان الآن موعد أذان ${NAMES[k]}`, clock(t), 0, 9000);
           setTimeout(() => island.classList.remove('prayer-alert'), 9200);
 "##, r##"          const tms = window.adhanToast?.() || 9000;
-          showToast('prayer', `حان الآن موعد صلاة ${NAMES[k]}`, clock(t), 0, tms);
+          showToast('prayer', `حان الآن موعد أذان ${NAMES[k]}`, clock(t), 0, tms);
           setTimeout(() => island.classList.remove('prayer-alert'), tms + 200);
 "##),
     ("preload.js", r##"  network: () => ipcRenderer.invoke('net-get'),

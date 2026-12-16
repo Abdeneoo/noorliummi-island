@@ -124,12 +124,12 @@
         const shown = feat('novaPrayer') && window.playScene?.({
           who: 'nova', props: ['cap', 'rug'], arms: 'fold', tone: 'gold', badge: '☾ الأذان', lang: 'ar',
           title: 'أَقِمْ صَلَاتَكَ', quran: true,
-          sub: `حان الآن وقت صلاة <b>${NAMES[k]}</b><bdi dir="ltr">${clock(t)}</bdi>${iftar}`,
+          sub: `حان الآن موعد أذان <b>${NAMES[k]}</b><bdi dir="ltr">${clock(t)}</bdi>${iftar}`,
           ms: 45000,
         });
         if (!shown) {
           island.classList.add('prayer-alert');
-          showToast('prayer', `حان الآن موعد صلاة ${NAMES[k]}`, clock(t), 0, 9000);
+          showToast('prayer', `حان الآن موعد أذان ${NAMES[k]}`, clock(t), 0, 9000);
           setTimeout(() => island.classList.remove('prayer-alert'), 9200);
         }
       } else if (diff > 0 && diff <= SOON_MIN * 60000 && diff > (SOON_MIN - 1) * 60000 && !fired.has(`${id}-soon`)) {

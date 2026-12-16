@@ -94,6 +94,9 @@ the license asks of modified versions.
   and the whole adhan are choices in Settings). The adhan's sound is on by default.
 - Updates are looked for every 10 minutes, and the tray menu has "Check for updates now".
 
+## 1.0.13 (December 2026)
+- The prayer alert reads "حان الآن موعد أذان" with the prayer's name.
+
 ## Not changed yet
 - Plugins and news are still checked against the original author's signing key, so the two
   built-in plugins (Quran Radio, Tasks) work exactly as he published them, and nothing else can be
