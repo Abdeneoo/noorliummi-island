@@ -6,7 +6,8 @@
   const bar = $('.rm-time b');
   const KIND_NAME = { ayah: 'آية', dhikr: 'ذكر', dua: 'دعاء', hadith: 'حديث' };
   const KIND_FEATURE = { ayah: 'remindAyah', dhikr: 'remindDhikr', dua: 'remindDua', hadith: 'remindHadith' };
-  const WIDTH = 500;
+  const WIDTH = 430; // Noorliummi Island: a smaller card (Nova Island: 500); 370 for a short text
+  const PAD = 70; // the card's height around its text: the padding, the head, the source line and the gaps
   const V_WIDTH = 340; // docked to a side edge
   const MAX_H = 270;
 
@@ -22,6 +23,12 @@
     return from <= to ? m >= from && m < to : m >= from || m < to;
   }
   const showMs = () => (state.features.remindFor || 5) * 1000;
+  // Noorliummi Island: a card stays as long as its text takes to read: about a third of a second
+  // a word after a second and a half, at least 3 seconds, and never longer than the setting
+  const readMs = (item) => {
+    const n = String(item.text || '').trim().split(/\s+/).length;
+    return Math.round(Math.max(3000, Math.min(showMs(), 1500 + n * 330)));
+  };
 
   // shuffled bag so nothing repeats until every text has been shown once
   let bag = [];
@@ -61,9 +68,9 @@
     if (item.html != null) {
       const w = anchor.vertical ? V_WIDTH : WIDTH;
       measure.classList.add('ui');
-      measure.style.width = `${w - 44}px`;
+      measure.style.width = `${w - 36}px`;
       measure.innerHTML = item.html;
-      const h = Math.min(MAX_H, Math.ceil(measure.scrollHeight) + 82);
+      const h = Math.min(MAX_H, Math.ceil(measure.scrollHeight) + PAD);
       measure.classList.remove('ui');
       state.reminderSize = [w, h];
       island.style.setProperty('--rw', `${w}px`);
@@ -72,19 +79,19 @@
     }
     // diacritics and Qur'anic marks (U+064B–065F, U+0670, U+06D6–06ED) add characters but no width
     const len = item.text.replace(/[ً-ٰٟۖ-ۭ]/g, '').length;
-    let fs = len <= 40 ? 25 : len <= 80 ? 22 : 20; // Noorliummi Island: a shorter card (Nova Island: 30, 26, 23)
-    const w = anchor.vertical ? V_WIDTH : WIDTH;
-    measure.style.width = `${w - 44}px`;
+    let fs = len <= 40 ? 22 : len <= 80 ? 20 : 18; // Noorliummi Island: a smaller card (Nova Island: 30, 26, 23)
+    const w = anchor.vertical ? V_WIDTH : len <= 40 ? 370 : WIDTH;
+    measure.style.width = `${w - 36}px`;
     measure.innerHTML = words(item);
     // long texts (سيد الاستغفار) step the font down until they fit under MAX_H
     // padding 12 + head 24 + gaps 12 + ref 16 + bottom 16
     for (;;) {
       measure.style.setProperty('--rm-fs', `${fs}px`);
-      if (fs <= 15 || measure.scrollHeight + 82 <= MAX_H) break;
+      if (fs <= 15 || measure.scrollHeight + PAD <= MAX_H) break;
       fs -= 2;
     }
     layer.style.setProperty('--rm-fs', `${fs}px`);
-    const h = Math.min(MAX_H, Math.ceil(measure.scrollHeight) + 82);
+    const h = Math.min(MAX_H, Math.ceil(measure.scrollHeight) + PAD);
     state.reminderSize = [w, h];
     island.style.setProperty('--rw', `${w}px`);
     island.style.setProperty('--rh', `${h}px`);
@@ -116,7 +123,7 @@
     fit(item);
     // first card before the Qur'an font finished loading: measure again once it has
     if (!fontReady) loadFonts().then(() => { fit(item); positionIsland(); });
-    total = item.ms || showMs();
+    total = item.ms || (item.text ? readMs(item) : showMs());
     state.reminderUntil = Date.now() + total;
     bar.style.width = '100%';
     render();

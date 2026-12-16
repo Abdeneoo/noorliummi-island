@@ -716,7 +716,7 @@ svg.s { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: rou
     radial-gradient(90% 80% at 100% 0%, rgba(255, 212, 121, .20), transparent 60%),
     radial-gradient(80% 90% at 0% 100%, rgba(var(--rm-rgb), .22), transparent 65%);
 }
-.l-reminder { --rm-rgb: 255, 212, 121; display: flex; flex-direction: column; padding: 12px 22px 16px; gap: 6px; }
+.l-reminder { --rm-rgb: 255, 212, 121; display: flex; flex-direction: column; padding: 9px 18px 13px; gap: 4px; } /* Noorliummi Island: tighter (12px 22px 16px, 6px) */
 .l-reminder.dhikr { --rm-rgb: 94, 234, 212; }
 .l-reminder.dua { --rm-rgb: 167, 139, 250; }
 .l-reminder.hadith { --rm-rgb: 125, 211, 160; }

@@ -85,6 +85,10 @@ the license asks of modified versions.
   and a downloaded update is installed a few seconds after it is offered (the app restarts),
   unless a lesson is playing.
 
+## 1.0.11 (December 2026)
+- Reminder cards are smaller, and each stays as long as its text takes to read (from 3 seconds up
+  to the time set in Settings).
+
 ## Not changed yet
 - Plugins and news are still checked against the original author's signing key, so the two
   built-in plugins (Quran Radio, Tasks) work exactly as he published them, and nothing else can be
