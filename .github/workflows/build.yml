@@ -37,10 +37,10 @@ jobs:
       - name: Tests (reported, not blocking yet)
         continue-on-error: true
         working-directory: nova-next
-        # the calendar fixtures (parity/fixtures/calendar.json) were made on a UTC+3 clock and some
+        # the calendar fixtures (parity/fixtures/calendar.json) were made on a Cairo clock (UTC+2, +3 in summer) and some
         # feeds have floating (local) times: the tests run on that clock, not the runner's UTC
         run: |
-          tzutil /s "Arab Standard Time"
+          tzutil /s "Egypt Standard Time"
           cargo test --workspace --release --no-fail-fast
       - name: Build the app and the installer
         run: powershell -ExecutionPolicy Bypass -File nova-next\installer\build.ps1

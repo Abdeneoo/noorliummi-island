@@ -50,6 +50,9 @@ pub struct Font {
 pub const fn ui(size: f32, weight: i32) -> Font {
     Font { family: crate::font::UI, size, weight: DWRITE_FONT_WEIGHT(weight) }
 }
+pub const fn quran(size: f32) -> Font {
+    Font { family: crate::font::QURAN, size, weight: DWRITE_FONT_WEIGHT_NORMAL }
+}
 pub const fn ruqaa(size: f32) -> Font {
     Font { family: crate::font::CALLIGRAPHY, size, weight: DWRITE_FONT_WEIGHT_BOLD }
 }
@@ -232,6 +235,28 @@ impl<'a> P<'a> {
             self.rt().DrawTextLayout(pt(r.left, r.top), &l, b, D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT);
         }
         Ok(())
+    }
+    /// Noorliummi Island: text over several lines, centred in its box, made smaller (down to `min`)
+    /// until it fits; still too long at `min`: it ends with "…".
+    pub fn text_fit(&self, s: &str, f: Font, min: f32, r: D2D_RECT_F, b: &ID2D1Brush) -> Result<()> {
+        unsafe {
+            let (w, h) = (r.right - r.left, r.bottom - r.top);
+            let mut size = f.size;
+            loop {
+                let l = self.layout(s, Font { size, ..f }, w, h, Align::Center)?;
+                l.SetWordWrapping(DWRITE_WORD_WRAPPING_WRAP)?;
+                let mut m = DWRITE_TEXT_METRICS::default();
+                l.GetMetrics(&mut m)?;
+                if m.height <= h || size <= min {
+                    let trim = DWRITE_TRIMMING { granularity: DWRITE_TRIMMING_GRANULARITY_WORD, delimiter: 0, delimiterCount: 0 };
+                    let sign = self.ctx.fonts.factory.CreateEllipsisTrimmingSign(&l)?;
+                    l.SetTrimming(&trim, &sign)?;
+                    self.rt().DrawTextLayout(pt(r.left, r.top), &l, b, D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT);
+                    return Ok(());
+                }
+                size -= 1.0;
+            }
+        }
     }
     /// The width a line of text takes.
     pub fn measure(&self, s: &str, f: Font) -> Result<f32> {

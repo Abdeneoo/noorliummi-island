@@ -13,7 +13,7 @@ use sha2::{Digest, Sha256};
 const SERVED: &[(&str, &[&str])] = &[
     ("", &["html", "css", "js"]),
     ("views", &["js"]),
-    ("fonts", &["ttf"]),
+    ("fonts", &["ttf", "txt"]), // Noorliummi Island: the Qur'an font's license goes with it
     ("prefs", &["html", "css", "js"]),
     ("mini", &["html", "css", "js"]),
 ];
@@ -459,6 +459,7 @@ fn mime(path: &str) -> &'static str {
         "js" => "text/javascript; charset=utf-8",
         "json" => "application/json; charset=utf-8",
         "ttf" => "font/ttf",
+        "txt" => "text/plain; charset=utf-8",
         "png" => "image/png",
         "mp3" => "audio/mpeg",
         "ico" => "image/x-icon",

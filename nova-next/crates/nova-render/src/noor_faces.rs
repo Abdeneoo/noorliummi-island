@@ -59,7 +59,7 @@ impl Face for Dhikr {
         let (text, source, chapter) = ADHKAR[hour.rem_euclid(ADHKAR.len() as i64) as usize];
         // the chapter says when the dhikr is said
         p.text(chapter, ui(11.5, 600), rect(0.0, 16.0, w, 34.0), Align::Center, &p.solid(c3(GOLD, 0.9))?.cast()?)?;
-        p.text(text, ui(19.0, 600), rect(18.0, 36.0, w - 18.0, 132.0), Align::Center, &p.solid(white(1.0))?.cast()?)?;
+        p.text_fit(text, ui(19.0, 600), 13.0, rect(18.0, 36.0, w - 18.0, 134.0), &p.solid(white(1.0))?.cast()?)?;
         p.text(source, ui(11.0, 400), rect(14.0, 138.0, w - 14.0, 158.0), Align::Center, &p.solid(white(0.6))?.cast()?)
     }
 }
@@ -226,3 +226,30 @@ const ADHKAR: &[(&str, &str, &str)] = &[
     ("سُبْحَانَ اللَّهِ", "البخاري مع الفتح 1/ 210 و 390 و 414 ومسلم 4/ 1857", "دعاء التعجب والأمر السار"),
     ("لَا إِلَهَ إِلَّا اللَّهُ", "البخاري مع الفتح 6/ 181، ومسلم 4/ 2208", "ما يقال عند الفزع"),
 ];
+
+/// Noorliummi Island: a verse of the Qur'an, a new one each day, in the King Fahd Complex's font,
+/// with its surah and number (the verses: noor_ayat.rs, word for word from the app's own list).
+pub struct Ayah;
+impl Face for Ayah {
+    fn size(&self) -> (f32, f32) {
+        (370.0, 176.0)
+    }
+    fn id(&self) -> &str {
+        "ayah"
+    }
+    fn tick(&self) -> u32 {
+        10 * MINUTE
+    }
+    fn draw(&mut self, ctx: &Ctx) -> Result<()> {
+        let p = P::new(ctx);
+        let (w, h) = self.size();
+        p.card(w, h)?;
+        let now = Now::get();
+        let day = (now.utc_ms + now.offset_ms).div_euclid(86_400_000);
+        let list = crate::noor_ayat::AYAT;
+        let (text, reference) = list[day.rem_euclid(list.len() as i64) as usize];
+        p.text("آية اليوم", ui(11.5, 600), rect(0.0, 14.0, w, 32.0), Align::Center, &p.solid(c3(GOLD, 0.9))?.cast()?)?;
+        p.text_fit(text, quran(25.0), 16.0, rect(16.0, 34.0, w - 16.0, 140.0), &p.solid(white(1.0))?.cast()?)?;
+        p.text(reference, ui(11.5, 500), rect(14.0, 142.0, w - 14.0, 162.0), Align::Center, &p.solid(white(0.6))?.cast()?)
+    }
+}

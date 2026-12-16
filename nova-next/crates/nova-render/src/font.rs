@@ -8,9 +8,13 @@ use windows::{
 
 static RUQAA: &[u8] = include_bytes!("../../../assets/fonts/ArefRuqaa-Regular.ttf");
 static RUQAA_BOLD: &[u8] = include_bytes!("../../../assets/fonts/ArefRuqaa-Bold.ttf");
+/// Noorliummi Island: the King Fahd Complex's Hafs font for the Qur'an, unmodified, under its own
+/// license (fonts/KFGQPC-LICENSE.txt: free to use, copy and distribute; not to be sold or changed)
+static QURAN_FONT: &[u8] = include_bytes!("../../../../fonts/KFGQPC-Hafs-V30.ttf");
 
 pub const CALLIGRAPHY: &str = "Aref Ruqaa";
 pub const UI: &str = "Segoe UI Variable Display";
+pub const QURAN: &str = "KFGQPC Hafs V3";
 
 pub struct Fonts {
     pub factory: IDWriteFactory5,
@@ -25,7 +29,7 @@ impl Fonts {
             let loader = factory.CreateInMemoryFontFileLoader()?;
             factory.RegisterFontFileLoader(&loader)?;
             let builder: IDWriteFontSetBuilder1 = factory.CreateFontSetBuilder()?.cast()?;
-            for data in [RUQAA, RUQAA_BOLD] {
+            for data in [RUQAA, RUQAA_BOLD, QURAN_FONT] {
                 // no owner: DirectWrite keeps its own copy of the bytes
                 let file = loader.CreateInMemoryFontFileReference(&factory, data.as_ptr() as _, data.len() as u32, None)?;
                 builder.AddFontFile(&file)?;
@@ -39,7 +43,7 @@ impl Fonts {
     /// A text format: `family` from the app's own fonts (Aref Ruqaa) or Windows'.
     pub fn format(&self, family: &str, size: f32, weight: DWRITE_FONT_WEIGHT, rtl: bool) -> Result<IDWriteTextFormat> {
         unsafe {
-            let own = family == CALLIGRAPHY;
+            let own = family == CALLIGRAPHY || family == QURAN;
             let collection: Option<IDWriteFontCollection> = if own { Some(self.own.cast()?) } else { None };
             let f = self.factory.CreateTextFormat(
                 &HSTRING::from(family),

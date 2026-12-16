@@ -106,12 +106,19 @@ the license asks of modified versions.
 - The prayer alert speaks: a voice says "حان الآن موعد أذان" and the prayer's name (on by default;
   Settings › Prayer & Dhikr). The voice was made with Lahajati (AI voice).
 
+## 1.0.17 (December 2026)
+- A "Verse of the day" desktop widget: a verse of the Qur'an each day in the King Fahd Complex's
+  Hafs font, with its surah and number (the verses of the app's own list, word for word).
+- The Qur'an font's license file now ships inside the app with the font (free to use, copy and
+  distribute; not to be sold or changed; the font is unmodified).
+- The dhikr widget's text goes over several lines and gets smaller to fit instead of being cut.
+
 ## 1.0.16 (December 2026)
 - A Lessons window of its own (the island's Lessons button and the tray menu open it): the series on
   the side, their lessons, and a player with back 15 s, forward 30 s, previous and next lesson.
 - The lesson on the island itself: in the Music view when nothing else plays, with the same controls.
 - The tray menu in Arabic (it follows the Settings language), right to left; Settings opens in Arabic.
-- The tests run on a UTC+3 clock in CI, like the calendar fixtures.
+- The tests run on a Cairo clock in CI, like the calendar fixtures.
 
 ## Not changed yet
 - Plugins and news are still checked against the original author's signing key, so the two

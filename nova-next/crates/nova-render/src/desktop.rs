@@ -33,12 +33,13 @@ pub const WIDGETS: &[(&str, &str, &str, layout::Slot)] = &[
     // Noorliummi Island
     ("pray", "الدعاء للوالدة", "A prayer for my mother", layout::Slot::Wide),
     ("dhikr", "ذكر كل ساعة", "Dhikr of the hour", layout::Slot::Wide),
+    ("ayah", "آية اليوم", "Verse of the day", layout::Slot::Wide),
     ("ramadan", "العدّ لرمضان", "Days to Ramadan", layout::Slot::Small),
     ("qibla", "اتجاه القبلة", "Qibla direction", layout::Slot::Small),
 ];
 
 /// The widgets people can use now (all of them); one left out shows as "coming soon".
-pub const READY: &[&str] = &["prayer", "prayers", "sun", "hijri", "day", "dates", "month", "tasks", "tasbih", "moon", "focus", "water", "pulse", "pray", "dhikr", "ramadan", "qibla"];
+pub const READY: &[&str] = &["prayer", "prayers", "sun", "hijri", "day", "dates", "month", "tasks", "tasbih", "moon", "focus", "water", "pulse", "pray", "dhikr", "ayah", "ramadan", "qibla"];
 /// The ready groups can be used too.
 pub const GROUPS_READY: bool = true;
 
@@ -79,6 +80,7 @@ pub fn face(name: &str, dir: &Path, store: &Store) -> Option<Box<dyn Face>> {
         "pulse" => Box::new(Pulse::new()),
         "pray" => Box::new(crate::noor_faces::Pray),
         "dhikr" => Box::new(crate::noor_faces::Dhikr),
+        "ayah" => Box::new(crate::noor_faces::Ayah),
         "ramadan" => Box::new(crate::noor_faces::Ramadan),
         "qibla" => {
             // the city typed in Settings, else the one found automatically
