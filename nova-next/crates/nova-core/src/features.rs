@@ -136,9 +136,9 @@ fn range(key: &str) -> Option<(f64, f64)> {
 }
 
 /// Settings that are one of a fixed list.
-pub const THEMES: &[&str] = &["original", "bakka", "outline", "midnight", "forest", "snow", "cat", "galaxy", "aurora", "ocean", "nody", "lava", "retro", "madar", "noor"];
+pub const THEMES: &[&str] = &["original", "bakka", "outline", "midnight", "forest", "snow", "cat", "galaxy", "aurora", "ocean", "nody", "lava", "retro", "madar", "noor", "noor-light"];
 /// Themes without glass: no screen capture behind them.
-pub const SOLID_THEMES: &[&str] = &["bakka", "midnight", "forest", "cat", "galaxy", "aurora", "ocean", "nody", "lava", "retro", "madar", "noor"];
+pub const SOLID_THEMES: &[&str] = &["bakka", "midnight", "forest", "cat", "galaxy", "aurora", "ocean", "nody", "lava", "retro", "madar", "noor", "noor-light"];
 
 /// Keeps only known keys with values of the right type (numbers rounded and clamped to their range).
 pub fn pick(obj: &Value, defaults: &Map<String, Value>) -> Map<String, Value> {

@@ -106,6 +106,10 @@ the license asks of modified versions.
 - The prayer alert speaks: a voice says "حان الآن موعد أذان" and the prayer's name (on by default;
   Settings › Prayer & Dhikr). The voice was made with Lahajati (AI voice).
 
+## 1.0.19 (December 2026)
+- A light theme, "Noor Li Ummi light": cream, emerald and gold, with dark text over the island's
+  views (Settings › Themes). The emerald theme stays the default.
+
 ## 1.0.18 (December 2026)
 - Prayer: the alert before the adhan is set in Settings (0 to 60 minutes, 0: none), an iqama alert
   after the adhan (off until set), and a bar of the time passed towards the next prayer.

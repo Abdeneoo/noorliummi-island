@@ -34,6 +34,8 @@
     'Downloading…': 'جارٍ التنزيل…',
     "Couldn't download it. Check the connection and try again": 'تعذّر التنزيل. تحقق من الاتصال وحاول مرة أخرى',
     'Emerald and gold': 'زمردي وذهبي',
+    'Noor Li Ummi light': 'نور لأمي الفاتح',
+    'Cream, emerald and gold': 'كريمي وزمردي وذهبي',
     'Lessons': 'الدروس',
     'Series': 'السلسلة',
     'Pause': 'إيقاف مؤقت',
