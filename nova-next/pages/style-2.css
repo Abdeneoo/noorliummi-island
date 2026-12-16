@@ -229,3 +229,28 @@ body[data-theme="noor"] .pr-bell.on { background: rgba(230, 207, 154, .14); colo
 .topbar .tab.active span { max-width: 76px; text-overflow: ellipsis; }
 .topbar .clock { flex: 1 0 auto; justify-content: flex-end; gap: 2px; }
 .topbar .bell:not(.unread) { display: none; }
+
+/* Noorliummi Island 1.0.16: the lesson on the island (views/lessons.js), in the Music view when no
+   other player is on: series art button, title, a seek bar and the controls */
+#v-media .lesson-now { display: none; flex: 1; align-items: center; gap: 16px; padding: 0 6px; min-width: 0; }
+#v-media.none.has-lesson .empty { display: none; }
+#v-media.none.has-lesson .lesson-now { display: flex; }
+.lesson-now .ln-art { flex: none; width: 92px; height: 92px; border-radius: 20px; display: grid; place-items: center;
+  background: linear-gradient(135deg, #236b54, #14503f); color: #e6cf9a; box-shadow: 0 6px 18px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(230, 207, 154, .35); }
+.lesson-now .ln-art svg { width: 40px; height: 40px; }
+.lesson-now .ln-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.lesson-now .ln-title { font-size: 14px; font-weight: 650; color: var(--text-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lesson-now .ln-sub { font-size: 11.5px; color: #e6cf9a; }
+.lesson-now .ln-bar { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-3); font-variant-numeric: tabular-nums; margin-top: 4px; }
+.lesson-now .ln-seek { flex: 1; min-width: 0; height: 4px; accent-color: #e6cf9a; }
+.lesson-now .ln-btns { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 2px; }
+.lesson-now .ln-btns button { position: relative; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--text-2); }
+.lesson-now .ln-btns button:hover { background: var(--fill-1); color: var(--text-1); }
+.lesson-now .ln-btns svg { width: 17px; height: 17px; }
+.lesson-now .ln-btns small { position: absolute; bottom: 1px; font-size: 8px; font-weight: 700; }
+.lesson-now .ln-btns .main { width: 38px; height: 38px; background: #e6cf9a; color: #14503f; }
+.lesson-now .ln-btns .main:hover { background: #f0deb4; color: #14503f; }
+.lesson-now .ln-btns .main svg { fill: currentColor; stroke: none; }
+.lesson-now .ln-btns .stop svg { width: 12px; height: 12px; fill: currentColor; stroke: none; }
+.lesson-now .i-lpause, .lesson-now.playing .i-lplay { display: none; }
+.lesson-now.playing .i-lpause { display: block; }

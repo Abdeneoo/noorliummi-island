@@ -70,6 +70,8 @@ pub enum Bridge {
     Mini,
     Radio,
     Tasks,
+    /// Noorliummi Island: the Lessons window
+    Lessons,
 }
 
 impl Bridge {
@@ -80,6 +82,7 @@ impl Bridge {
             Bridge::Mini => nova_assets::PRELOAD_MINI,
             Bridge::Radio => nova_assets::PRELOAD_RADIO,
             Bridge::Tasks => nova_assets::PRELOAD_TASKS,
+            Bridge::Lessons => nova_assets::PRELOAD_LESSONS,
         }
     }
 

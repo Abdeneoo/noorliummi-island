@@ -1,0 +1,41 @@
+/* Noorliummi Island: the Lessons window. Settings' look (prefs.css) and the Radio window's rows. */
+.side { width: 230px; }
+#series { display: flex; flex-direction: column; gap: 2px; }
+.side a { justify-content: flex-start; cursor: pointer; }
+.side a .n { margin-inline-start: auto; color: var(--text-3); font-size: 11.5px; font-weight: 500; }
+.side .site { margin-top: auto; padding: 9px 10px; border-radius: 9px; color: var(--text-2); font-size: 12.5px; text-align: start; }
+.side .site:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+
+.content { padding: 18px 26px 30px; overflow-y: auto; }
+.lead { color: var(--text-3); margin: -6px 0 14px; }
+
+/* the player, at the top while a lesson is on */
+.player { position: sticky; top: -18px; z-index: 2; margin: -18px -26px 18px; padding: 14px 26px 12px;
+  background: linear-gradient(135deg, rgba(35, 107, 84, .95), rgba(20, 80, 63, .95)); border-bottom: 1px solid rgba(230, 207, 154, .25); }
+.p-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.p-head b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.player.playing .eq { display: inline-flex; }
+.eq i { background: #e6cf9a; }
+.p-bar { display: flex; align-items: center; gap: 10px; margin: 10px 0 8px; font-size: 11.5px; color: rgba(255, 255, 255, .75); font-variant-numeric: tabular-nums; direction: ltr; }
+.p-bar input { flex: 1; accent-color: #e6cf9a; }
+.p-btns { display: flex; justify-content: center; align-items: center; gap: 8px; direction: ltr; }
+.p-btns button { position: relative; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+.p-btns button:hover { background: rgba(255, 255, 255, .12); }
+.p-btns svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.p-btns small { position: absolute; bottom: 3px; font-size: 8.5px; font-weight: 700; }
+.p-btns .main { width: 46px; height: 46px; background: #e6cf9a; color: #14503f; }
+.p-btns .main:hover { background: #f0deb4; }
+.p-btns .main svg { fill: currentColor; stroke: none; width: 20px; height: 20px; }
+.p-btns .main .i-pause, .player.playing .p-btns .main .i-play { display: none; }
+.player.playing .p-btns .main .i-pause { display: block; }
+.p-btns .stop svg { fill: currentColor; stroke: none; width: 13px; height: 13px; }
+
+/* the lessons of a series */
+.ep { display: flex; align-items: center; gap: 12px; width: 100%; text-align: start; }
+.ep .num { flex: none; width: 26px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.ep .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ep .d { flex: none; color: var(--text-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+.ep .left { flex: none; color: #e6cf9a; font-size: 11.5px; }
+.row.ep:hover { background: rgba(255, 255, 255, .04); }
+.ep.now .t { color: #e6cf9a; font-weight: 600; }
+.hint { color: var(--text-3); font-size: 12px; margin-top: 12px; }

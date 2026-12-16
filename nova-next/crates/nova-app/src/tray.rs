@@ -35,7 +35,7 @@ pub fn add(hwnd: HWND) {
         if let Some(i) = icon {
             nid.hIcon = i;
         }
-        let tip: Vec<u16> = "Noorliummi Island: click to show (Ctrl+Alt+I)".encode_utf16().collect();
+        let tip: Vec<u16> = "نور لأمي Noorliummi Island: اضغط للإظهار (Ctrl+Alt+I)".encode_utf16().collect();
         nid.szTip[..tip.len()].copy_from_slice(&tip);
         let _ = Shell_NotifyIconW(NIM_ADD, &nid);
     }
@@ -58,6 +58,8 @@ pub struct MenuState {
     pub startup: Option<bool>, // None: the Store version (Windows manages startup)
     /// Noorliummi Island: the lesson being played (its title, playing or paused)
     pub lesson: Option<(String, bool)>,
+    /// Noorliummi Island: the menu in Arabic (Settings › language), English otherwise
+    pub arabic: bool,
 }
 
 /// Shows the app menu at the cursor; returns the chosen item's id (0: none).
@@ -83,6 +85,10 @@ fn owner() -> HWND {
     }
 }
 
+fn tr(arabic: bool, en: &'static str, ar: &'static str) -> &'static str {
+    if arabic { ar } else { en }
+}
+
 pub fn popup(_hwnd: HWND, s: &MenuState) -> u32 {
     let hwnd = owner();
     unsafe {
@@ -90,31 +96,31 @@ pub fn popup(_hwnd: HWND, s: &MenuState) -> u32 {
         let check = |on: bool| if on { MF_CHECKED } else { MF_UNCHECKED };
         let _ = AppendMenuW(menu, MF_STRING | MF_GRAYED, 0, &HSTRING::from("Noorliummi Island"));
         let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
-        let _ = AppendMenuW(menu, MF_STRING, ID_LESSONS as usize, &HSTRING::from("Lessons and the Prophet's biography"));
+        let _ = AppendMenuW(menu, MF_STRING, ID_LESSONS as usize, &HSTRING::from(tr(s.arabic, "Lessons and the Prophet's biography", "الدروس والسيرة النبوية")));
         let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
         if let Some((title, playing)) = &s.lesson {
             let short: String = title.chars().take(48).collect();
             let _ = AppendMenuW(menu, MF_STRING | MF_GRAYED, 0, &HSTRING::from(short));
-            let _ = AppendMenuW(menu, MF_STRING, ID_LESSON_TOGGLE as usize, &HSTRING::from(if *playing { "Pause the lesson" } else { "Resume the lesson" }));
-            let _ = AppendMenuW(menu, MF_STRING, ID_LESSON_STOP as usize, &HSTRING::from("Stop the lesson"));
+            let _ = AppendMenuW(menu, MF_STRING, ID_LESSON_TOGGLE as usize, &HSTRING::from(if *playing { tr(s.arabic, "Pause the lesson", "إيقاف الدرس مؤقتًا") } else { tr(s.arabic, "Resume the lesson", "استكمال الدرس") }));
+            let _ = AppendMenuW(menu, MF_STRING, ID_LESSON_STOP as usize, &HSTRING::from(tr(s.arabic, "Stop the lesson", "إنهاء الدرس")));
             let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
         }
-        let _ = AppendMenuW(menu, MF_STRING | check(s.shown), ID_SHOW as usize, &HSTRING::from("Show island"));
-        let _ = AppendMenuW(menu, MF_STRING | check(s.vertical), ID_VERTICAL as usize, &HSTRING::from("Vertical (dock left / right)"));
-        let _ = AppendMenuW(menu, MF_STRING, ID_RESET as usize, &HSTRING::from("Bring back to the top of the screen"));
+        let _ = AppendMenuW(menu, MF_STRING | check(s.shown), ID_SHOW as usize, &HSTRING::from(tr(s.arabic, "Show island", "إظهار الجزيرة")));
+        let _ = AppendMenuW(menu, MF_STRING | check(s.vertical), ID_VERTICAL as usize, &HSTRING::from(tr(s.arabic, "Vertical (dock left / right)", "رأسية (يمين أو يسار الشاشة)")));
+        let _ = AppendMenuW(menu, MF_STRING, ID_RESET as usize, &HSTRING::from(tr(s.arabic, "Bring back to the top of the screen", "إرجاعها لأعلى الشاشة")));
         if let Some(on) = s.startup {
-            let _ = AppendMenuW(menu, MF_STRING | check(on), ID_STARTUP as usize, &HSTRING::from("Start with Windows"));
+            let _ = AppendMenuW(menu, MF_STRING | check(on), ID_STARTUP as usize, &HSTRING::from(tr(s.arabic, "Start with Windows", "التشغيل مع ويندوز")));
         }
-        let _ = AppendMenuW(menu, MF_STRING, ID_TOGGLE as usize, &HSTRING::from("Expand / collapse\tCtrl+Alt+I"));
-        let _ = AppendMenuW(menu, MF_STRING, ID_SETTINGS as usize, &HSTRING::from("Settings…"));
-        let _ = AppendMenuW(menu, MF_STRING, ID_UPDATE as usize, &HSTRING::from("Check for updates now"));
+        let _ = AppendMenuW(menu, MF_STRING, ID_TOGGLE as usize, &HSTRING::from(tr(s.arabic, "Expand / collapse\tCtrl+Alt+I", "فتح / تصغير\tCtrl+Alt+I")));
+        let _ = AppendMenuW(menu, MF_STRING, ID_SETTINGS as usize, &HSTRING::from(tr(s.arabic, "Settings…", "الإعدادات…")));
+        let _ = AppendMenuW(menu, MF_STRING, ID_UPDATE as usize, &HSTRING::from(tr(s.arabic, "Check for updates now", "البحث عن تحديث الآن")));
         let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
-        let _ = AppendMenuW(menu, MF_STRING, ID_QUIT as usize, &HSTRING::from("Quit"));
+        let _ = AppendMenuW(menu, MF_STRING, ID_QUIT as usize, &HSTRING::from(tr(s.arabic, "Quit", "خروج")));
         let mut p = POINT::default();
         let _ = GetCursorPos(&mut p);
         // the menu closes properly only if its owner is in front while it is open
         let _ = SetForegroundWindow(hwnd);
-        let id = TrackPopupMenuEx(menu, (TPM_RETURNCMD | TPM_NONOTIFY | TPM_RIGHTBUTTON).0, p.x, p.y, hwnd, None).0 as u32;
+        let id = TrackPopupMenuEx(menu, (TPM_RETURNCMD | TPM_NONOTIFY | TPM_RIGHTBUTTON).0 | if s.arabic { TPM_LAYOUTRTL.0 } else { 0 }, p.x, p.y, hwnd, None).0 as u32;
         let _ = PostMessageW(Some(hwnd), WM_NULL, WPARAM(0), LPARAM(0));
         let _ = DestroyMenu(menu);
         id

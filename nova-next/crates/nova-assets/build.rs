@@ -26,7 +26,7 @@ const SKIP: &[&str] = &["preload.js", "prefs/preload.js", "mini/preload.js", "no
 
 const OVERLAY: &str = "nova-next/pages";
 // preload files in the overlay: bridges, not pages
-const OVERLAY_PRELOADS: &[&str] = &["radio/preload.js", "tasks/preload.js"];
+const OVERLAY_PRELOADS: &[&str] = &["radio/preload.js", "tasks/preload.js", "lessons/preload.js"];
 const PATCHES: &[(&str, &str, &str)] = &[
     // Quran Radio plays surahs from mp3quran's server (1.8)
     ("index.html", "https://qurango.net https://*.qurango.net", "https://qurango.net https://*.qurango.net https://cdn.mp3quran.net"),
@@ -524,7 +524,7 @@ fn main() {
         writeln!(code, "    ({rel:?}, include_bytes!({path:?}), {:?}),", mime(rel)).unwrap();
     }
     code.push_str("];\n");
-    for (name, rel) in [("PRELOAD_NOVA", "preload.js"), ("PRELOAD_PREFS", "prefs/preload.js"), ("PRELOAD_MINI", "mini/preload.js"), ("PRELOAD_RADIO", "radio/preload.js"), ("PRELOAD_TASKS", "tasks/preload.js")] {
+    for (name, rel) in [("PRELOAD_NOVA", "preload.js"), ("PRELOAD_PREFS", "prefs/preload.js"), ("PRELOAD_MINI", "mini/preload.js"), ("PRELOAD_RADIO", "radio/preload.js"), ("PRELOAD_TASKS", "tasks/preload.js"), ("PRELOAD_LESSONS", "lessons/preload.js")] {
         let path = abs(rel);
         let bytes = fs::read(Path::new(&path)).unwrap();
         writeln!(manifest, "{:x}  {rel}", Sha256::digest(&bytes)).unwrap();

@@ -33,6 +33,8 @@ pub enum Src {
     Mini = 2,
     Radio = 3,
     Tasks = 4,
+    /// Noorliummi Island: the Lessons window
+    Lessons = 5,
 }
 
 const SRC_SLOTS: u64 = 8;
@@ -67,6 +69,7 @@ pub fn answer(app: &Rc<RefCell<App>>, id: u64, v: Value) {
         2 => crate::mini::page(),
         3 => crate::prefs::page(app, crate::prefs::Kind::Radio),
         4 => crate::prefs::page(app, crate::prefs::Kind::Tasks),
+        5 => crate::prefs::page(app, crate::prefs::Kind::Lessons),
         _ => None,
     };
     if let Some(p) = page {
@@ -112,6 +115,47 @@ pub fn lesson_send(app: &Rc<RefCell<App>>, cmd: &str) {
     if let Some(p) = app.borrow().page.clone() {
         p.event("lesson", json!({ "cmd": cmd }));
     }
+}
+
+/// Noorliummi Island: a lesson command (Settings, the Lessons window) to the island's player.
+/// Only the lecturer's podcast host is accepted.
+pub fn lesson_cmd(app: &Rc<RefCell<App>>, arg0: &Value) {
+    let ok_url = |u: &Value| u.as_str().is_some_and(|u| u.starts_with("https://api.spreaker.com/download/episode/") && u.len() < 200 && !u.contains(['"', '\'', ' ', '<']));
+    let ok = match arg0["cmd"].as_str() {
+        Some("play") => arg0["queue"].as_array().is_some_and(|q| !q.is_empty() && q.len() <= 80 && q.iter().all(|e| ok_url(&e["url"]) && e["key"].is_string() && e["title"].is_string())),
+        Some("pause" | "resume" | "stop" | "seek" | "skip" | "next" | "prev") => true,
+        _ => false,
+    };
+    if ok {
+        if let Some(p) = app.borrow().page.clone() {
+            p.event("lesson", arg0.clone());
+        }
+    }
+}
+
+/// Noorliummi Island: the island is asked for its lesson state; the last one known is the answer.
+pub fn lesson_get(app: &Rc<RefCell<App>>) -> Value {
+    if let Some(p) = app.borrow().page.clone() {
+        p.event("lesson", json!({ "cmd": "get" }));
+    }
+    LESSON.with(|l| l.borrow().clone())
+}
+
+/// Noorliummi Island: messages from the Lessons window (lessons/preload.js).
+fn lessons_channel(app: &Rc<RefCell<App>>, channel: &str, args: &[Value]) -> Option<Value> {
+    let arg0 = args.first().cloned().unwrap_or(Value::Null);
+    match channel {
+        "lesson-cmd" => lesson_cmd(app, &arg0),
+        "lesson-get" => return Some(lesson_get(app)),
+        "lessons-window" => match arg0.as_str() {
+            Some("close") => crate::prefs::close_kind(crate::prefs::Kind::Lessons),
+            Some("minimize") => crate::prefs::minimize_kind(crate::prefs::Kind::Lessons),
+            _ => {}
+        },
+        "lessons-site" => crate::bus::open_web_link("https://noorliummi.io/series"),
+        _ => return None,
+    }
+    Some(Value::Null)
 }
 
 /// Settings > Support: the page names a link, the app holds the addresses.
@@ -254,25 +298,10 @@ fn prefs_channel(app: &Rc<RefCell<App>>, channel: &str, args: &[Value], id: Opti
         // Noorliummi Island: lessons (Settings chooses, the island plays). Only the lecturer's
         // podcast host is accepted, and the island is asked for its state on "lesson-get".
         "lesson-cmd" => {
-            let ok_url = |u: &Value| u.as_str().is_some_and(|u| u.starts_with("https://api.spreaker.com/download/episode/") && u.len() < 200 && !u.contains(['"', '\'', ' ', '<']));
-            let ok = match arg0["cmd"].as_str() {
-                Some("play") => arg0["queue"].as_array().is_some_and(|q| !q.is_empty() && q.len() <= 80 && q.iter().all(|e| ok_url(&e["url"]) && e["key"].is_string() && e["title"].is_string())),
-                Some("pause" | "resume" | "stop" | "seek") => true,
-                _ => false,
-            };
-            if ok {
-                if let Some(p) = app.borrow().page.clone() {
-                    p.event("lesson", arg0.clone());
-                }
-            }
+            lesson_cmd(app, &arg0);
             Value::Null
         }
-        "lesson-get" => {
-            if let Some(p) = app.borrow().page.clone() {
-                p.event("lesson", json!({ "cmd": "get" }));
-            }
-            LESSON.with(|l| l.borrow().clone())
-        }
+        "lesson-get" => lesson_get(app),
         // Noorliummi Island: an adhan from noorliummi.io's public-domain ones
         "adhan-site-list" => crate::adhan::site_list(),
         "adhan-site" => {
@@ -316,6 +345,14 @@ pub fn handle(app: &Rc<RefCell<App>>, msg: Msg, src: Src) {
     if src == Src::Radio {
         if let (Some(v), Some(id)) = (crate::radio::channel(app, &channel, &args), id) {
             answer(app, id, v);
+        }
+        return;
+    }
+    if src == Src::Lessons {
+        if let Some(v) = lessons_channel(app, &channel, &args) {
+            if let Some(id) = id {
+                answer(app, id, v);
+            }
         }
         return;
     }
@@ -440,6 +477,7 @@ pub fn handle(app: &Rc<RefCell<App>>, msg: Msg, src: Src) {
         "lesson-state" => {
             LESSON.with(|l| *l.borrow_mut() = arg0.clone());
             crate::prefs::send(app, "lesson-state", arg0.clone());
+            crate::prefs::send_kind(app, crate::prefs::Kind::Lessons, "lesson-state", arg0.clone());
             Value::Null
         }
         "copy-text" => {
@@ -744,9 +782,9 @@ pub fn handle(app: &Rc<RefCell<App>>, msg: Msg, src: Src) {
             crate::prefs::open(None);
             Value::Null
         }
-        // Noorliummi Island: the island's Lessons button: Settings, on the Noor Li Ummi page
+        // Noorliummi Island: the island's Lessons button: the Lessons window
         "open-lessons" => {
-            crate::prefs::open(Some("noor".into()));
+            crate::prefs::open_kind(crate::prefs::Kind::Lessons, None);
             Value::Null
         }
         "island-ready" => {

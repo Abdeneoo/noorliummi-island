@@ -119,6 +119,8 @@ pub struct App {
     pub radio: Option<prefs::Prefs>,
     /// the Tasks window (1.8.3), open only while it shows
     pub tasks_win: Option<prefs::Prefs>,
+    /// Noorliummi Island: the Lessons window
+    pub lessons_win: Option<prefs::Prefs>,
     /// The island's radio: {station, surah, playing, live}, for the Radio window.
     pub radio_now: Value,
     clip_seq: Option<u64>,
@@ -485,7 +487,7 @@ pub fn menu(h: HWND) {
     let Some(a) = app() else { return };
     let state = {
         let s = a.borrow();
-        tray::MenuState { shown: !s.core.user_hidden, vertical: s.core.prefs.get("vertical").and_then(Value::as_bool).unwrap_or(false), startup: (startup::installed() && !startup::store()).then(startup::starts_with_windows), lesson: router::lesson_now() }
+        tray::MenuState { shown: !s.core.user_hidden, vertical: s.core.prefs.get("vertical").and_then(Value::as_bool).unwrap_or(false), startup: (startup::installed() && !startup::store()).then(startup::starts_with_windows), lesson: router::lesson_now(), arabic: s.core.features.get().get("prefsLang").and_then(Value::as_str) != Some("en") }
     };
     let id = tray::popup(h, &state);
     match id {
@@ -498,7 +500,7 @@ pub fn menu(h: HWND) {
         tray::ID_RESET => a.borrow_mut().core.reset_position(),
         tray::ID_STARTUP => startup::set_start_with_windows(!state.startup.unwrap_or(false)),
         tray::ID_SETTINGS => prefs::open(None),
-        tray::ID_LESSONS => prefs::open(Some("noor".into())),
+        tray::ID_LESSONS => prefs::open_kind(prefs::Kind::Lessons, None),
         // Noorliummi Island: a check at once; a newer version is downloaded and then installs itself
         tray::ID_UPDATE => a.borrow().updater.check_now(),
         tray::ID_TOGGLE => (a.borrow().core.send)("toggle", Value::Null),
@@ -853,7 +855,7 @@ fn run() -> Result<(), String> {
     let tasks = nova_services::tasks::Tasks::new(ctx.clone());
     let app_notify = nova_services::appnotify::AppNotify::new(ctx.clone());
     let shots = nova_services::screenshot::Screenshots::new(ctx.clone(), shelf.clone());
-    let app_rc = Rc::new(RefCell::new(App { core: core::Core::new(win, send, Store::new(dir.clone()), features), glass: glass::Glass::new(), env: None, page: None, sys, sys_lines: line_rx, bus, bus_rx, shared_features, system, prayer, network, privacy, apps, shelf, downloads, news, calendar, plugins, shots, updater, app_notify, prefs: None, radio: None, tasks_win: None, tasks, radio_now: serde_json::json!({}), clip_seq: None }));
+    let app_rc = Rc::new(RefCell::new(App { core: core::Core::new(win, send, Store::new(dir.clone()), features), glass: glass::Glass::new(), env: None, page: None, sys, sys_lines: line_rx, bus, bus_rx, shared_features, system, prayer, network, privacy, apps, shelf, downloads, news, calendar, plugins, shots, updater, app_notify, prefs: None, radio: None, tasks_win: None, lessons_win: None, tasks, radio_now: serde_json::json!({}), clip_seq: None }));
     APP.with(|a| *a.borrow_mut() = Some(app_rc.clone()));
 
     // HardwareMediaKeyHandling off, like nova.js: the island's own audio (Quran Radio, the adhan)
