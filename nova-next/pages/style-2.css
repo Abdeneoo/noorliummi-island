@@ -254,3 +254,9 @@ body[data-theme="noor"] .pr-bell.on { background: rgba(230, 207, 154, .14); colo
 .lesson-now .ln-btns .stop svg { width: 12px; height: 12px; fill: currentColor; stroke: none; }
 .lesson-now .i-lpause, .lesson-now.playing .i-lplay { display: none; }
 .lesson-now.playing .i-lpause { display: block; }
+
+/* Noorliummi Island 1.0.18: the time passed towards the next prayer, and cards that open a page */
+.pr-prog { flex: none; height: 4px; margin: 5px 0 1px; width: 100%; border-radius: 4px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+.pr-prog b { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, #b08e4e, #e6cf9a); transition: width .6s; }
+.l-reminder.linked { cursor: pointer; }
+.l-reminder.linked .rm-ref::before { content: 'اضغط للفتح · '; color: #e6cf9a; }

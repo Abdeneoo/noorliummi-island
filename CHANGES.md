@@ -106,6 +106,16 @@ the license asks of modified versions.
 - The prayer alert speaks: a voice says "حان الآن موعد أذان" and the prayer's name (on by default;
   Settings › Prayer & Dhikr). The voice was made with Lahajati (AI voice).
 
+## 1.0.18 (December 2026)
+- Prayer: the alert before the adhan is set in Settings (0 to 60 minutes, 0: none), an iqama alert
+  after the adhan (off until set), and a bar of the time passed towards the next prayer.
+- Cards of the day, each once a day and each opening its page on noorliummi.io when clicked: morning
+  adhkar after Fajr, evening adhkar after Asr (word for word from the site's Hisn al-Muslim), a
+  Friday reminder of Surat al-Kahf, Hijri occasions the evening before (Umm al-Qura calendar), and
+  the daily Qur'an wird. Each has its switch in Settings › Prayer & Dhikr.
+- A "Hadith of the day" desktop widget (al-Nawawi's Forty and the Qudsi hadiths, with sources).
+- A welcome page in Settings the first time: city, the spoken call, the adhan, themes, lessons.
+
 ## 1.0.17 (December 2026)
 - A "Verse of the day" desktop widget: a verse of the Qur'an each day in the King Fahd Complex's
   Hafs font, with its surah and number (the verses of the app's own list, word for word).

@@ -7,6 +7,7 @@ pub mod font;
 pub mod layout;
 pub mod noor_ayat;
 pub mod noor_faces;
+pub mod noor_hadith;
 pub mod paint;
 pub mod prayer_faces;
 pub mod preview;

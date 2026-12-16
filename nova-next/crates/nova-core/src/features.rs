@@ -30,6 +30,14 @@ pub fn defaults() -> Map<String, Value> {
         ("hudBrightness", json!(true)),
         ("battery", json!(true)),
         ("prayerAlerts", json!(true)),
+        ("prayerSoonMin", json!(10)), // Noorliummi Island: the alert before the adhan, minutes (0: none)
+        ("iqamaAfter", json!(0)), // Noorliummi Island: an iqama alert this many minutes after the adhan (0: none)
+        ("remindMorning", json!(true)), // Noorliummi Island: cards of the day (views/noor-days.js)
+        ("remindEvening", json!(true)),
+        ("remindFriday", json!(true)),
+        ("remindHijri", json!(true)),
+        ("remindWird", json!(true)),
+        ("welcomed", json!(false)), // Noorliummi Island: the welcome page was shown
         ("asrHanafi", json!(false)), // Asr by the Hanafi shadow rule
         ("adhanSound", json!(false)), // the adhan plays with the prayer alert (off until turned on)
         ("prayerCall", json!(true)), // Noorliummi Island: a voice announces the adhan time
@@ -111,6 +119,8 @@ fn range(key: &str) -> Option<(f64, f64)> {
     Some(match key {
         "remindEvery" => (1.0, 240.0),
         "remindFor" => (5.0, 300.0),
+        "prayerSoonMin" => (0.0, 60.0),
+        "iqamaAfter" => (0.0, 60.0),
         "adhanShortFor" => (5.0, 120.0),
         "quietFrom" | "quietTo" => (0.0, 1439.0),
         "focusMin" => (5.0, 120.0),

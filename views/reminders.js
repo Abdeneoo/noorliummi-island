@@ -120,6 +120,9 @@
     textEl.innerHTML = content(item);
     textEl.classList.toggle('ui', item.html != null);
     $('#rm-ref').textContent = item.ref || '';
+    // Noorliummi Island: a card of the day opens its page on noorliummi.io when clicked
+    layer.dataset.link = item.link || '';
+    layer.classList.toggle('linked', !!item.link);
     fit(item);
     // first card before the Qur'an font finished loading: measure again once it has
     if (!fontReady) loadFonts().then(() => { fit(item); positionIsland(); });
@@ -163,6 +166,15 @@
     show(draw());
   }
   setInterval(tick, 250);
+
+  layer.addEventListener('click', (e) => {
+    const link = layer.dataset.link;
+    if (!link || e.target.closest('#rm-close')) return;
+    e.stopPropagation();
+    bridge.openSite?.(link);
+    previewing = false;
+    hide();
+  }, true);
 
   $('#rm-close').addEventListener('click', (e) => {
     e.stopPropagation();

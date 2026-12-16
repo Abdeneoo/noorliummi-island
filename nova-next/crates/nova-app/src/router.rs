@@ -787,10 +787,24 @@ pub fn handle(app: &Rc<RefCell<App>>, msg: Msg, src: Src) {
             crate::prefs::open_kind(crate::prefs::Kind::Lessons, None);
             Value::Null
         }
+        // Noorliummi Island: a card of the day opens its page on noorliummi.io (a path only)
+        "open-site" => {
+            if let Some(p) = arg0.as_str() {
+                if p.starts_with('/') && p.len() < 60 && p.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '/' || c == '-') {
+                    crate::bus::open_web_link(&format!("https://noorliummi.io{p}"));
+                }
+            }
+            Value::Null
+        }
         "island-ready" => {
             nova_core::log::info("island ready");
             crate::set_page_alive(true);
             app.borrow_mut().core.relayout();
+            // Noorliummi Island: the first time, Settings opens on its welcome page
+            if app.borrow().core.features.get().get("welcomed").and_then(Value::as_bool) != Some(true) {
+                app.borrow_mut().core.features.set(&json!({ "welcomed": true }));
+                crate::prefs::open(Some("welcome".into()));
+            }
             Value::Null
         }
         _ => {

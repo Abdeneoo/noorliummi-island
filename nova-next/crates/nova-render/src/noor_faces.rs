@@ -253,3 +253,30 @@ impl Face for Ayah {
         p.text(reference, ui(11.5, 500), rect(14.0, 142.0, w - 14.0, 162.0), Align::Center, &p.solid(white(0.6))?.cast()?)
     }
 }
+
+/// Noorliummi Island: a hadith a day, with its source (noor_hadith.rs, word for word from the
+/// app's own list: al-Nawawi's Forty and the Qudsi hadiths of noorliummi.io).
+pub struct Hadith;
+impl Face for Hadith {
+    fn size(&self) -> (f32, f32) {
+        (370.0, 176.0)
+    }
+    fn id(&self) -> &str {
+        "hadith"
+    }
+    fn tick(&self) -> u32 {
+        10 * MINUTE
+    }
+    fn draw(&mut self, ctx: &Ctx) -> Result<()> {
+        let p = P::new(ctx);
+        let (w, h) = self.size();
+        p.card(w, h)?;
+        let now = Now::get();
+        let day = (now.utc_ms + now.offset_ms).div_euclid(86_400_000);
+        let list = crate::noor_hadith::AHADITH;
+        let (text, source) = list[(day + 7).rem_euclid(list.len() as i64) as usize];
+        p.text("حديث اليوم", ui(11.5, 600), rect(0.0, 12.0, w, 28.0), Align::Center, &p.solid(c3(GOLD, 0.9))?.cast()?)?;
+        p.text_fit(text, ui(15.0, 500), 11.5, rect(14.0, 30.0, w - 14.0, 148.0), &p.solid(white(0.95))?.cast()?)?;
+        p.text(source, ui(11.0, 500), rect(14.0, 150.0, w - 14.0, 168.0), Align::Center, &p.solid(white(0.6))?.cast()?)
+    }
+}

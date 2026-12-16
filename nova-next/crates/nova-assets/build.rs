@@ -420,9 +420,9 @@ const PATCHES: &[(&str, &str, &str)] = &[
     // and chosen in Settings (pages/prefs/lessons.js). Their audio is on the lecturer's podcast
     // host, which answers through other hosts, so the island may play media from any https address;
     // nova-app (router.rs) only hands it addresses of that podcast host.
-    ("index.html", "  <script src=\"views/ready.js\"></script>\n", "  <script src=\"views/lessons.js\"></script>\n  <script src=\"views/ready.js\"></script>\n"),
+    ("index.html", "  <script src=\"views/ready.js\"></script>\n", "  <script src=\"views/lessons.js\"></script>\n  <script src=\"views/noor-days-data.js\"></script>\n  <script src=\"views/noor-days.js\"></script>\n  <script src=\"views/ready.js\"></script>\n"),
     ("index.html", "media-src ", "media-src https: "),
-    ("preload.js", "  onFeatures: on('features'),\n", "  onFeatures: on('features'),\n  onLesson: on('lesson'),\n  openLessons: () => ipcRenderer.send('open-lessons'),\n  lessonState: (s) => ipcRenderer.send('lesson-state', s),\n"),
+    ("preload.js", "  onFeatures: on('features'),\n", "  onFeatures: on('features'),\n  onLesson: on('lesson'),\n  openLessons: () => ipcRenderer.send('open-lessons'),\n  openSite: (path) => ipcRenderer.send('open-site', path),\n  lessonState: (s) => ipcRenderer.send('lesson-state', s),\n"),
     ("prefs/preload.js", "  onFeatures: on('features'),\n", "  onFeatures: on('features'),\n  lessonCmd: (c) => ipcRenderer.send('lesson-cmd', c),\n  lessonGet: () => ipcRenderer.invoke('lesson-get'),\n  onLessonState: on('lesson-state'),\n"),
 ];
 

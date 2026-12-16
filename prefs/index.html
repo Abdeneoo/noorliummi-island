@@ -181,6 +181,12 @@
           <h2>Prayer</h2>
           <div class="card">
             <label class="row"><b>Prayer alerts</b><input type="checkbox" class="sw" data-feature="prayerAlerts"></label>
+            <div class="row sub" data-needs="prayerAlerts"><div class="txt"><b>Alert before the adhan</b><small>0: no alert before it</small></div>
+              <div class="stepper" data-num="prayerSoonMin" data-steps="0,5,10,15,20,30,45,60" data-unit="min"><button data-dir="-1" aria-label="Less">−</button><output></output><button data-dir="1" aria-label="More">+</button></div>
+            </div>
+            <div class="row sub" data-needs="prayerAlerts"><div class="txt"><b>Iqama alert after the adhan</b><small>0: no iqama alert</small></div>
+              <div class="stepper" data-num="iqamaAfter" data-steps="0,5,10,15,20,25,30" data-unit="min"><button data-dir="-1" aria-label="Less">−</button><output></output><button data-dir="1" aria-label="More">+</button></div>
+            </div>
             <label class="row"><b>Hanafi Asr</b><input type="checkbox" class="sw" data-feature="asrHanafi"></label>
             <div class="row"><div class="txt"><b>Hijri date</b><small>Match local moon sighting</small></div>
               <div class="stepper" data-num="hijriAdjust" data-steps="-2,-1,0,1,2" data-unit="day"><button data-dir="-1" aria-label="One day less">−</button><output></output><button data-dir="1" aria-label="One day more">+</button></div>
@@ -210,6 +216,16 @@
             </div>
           </div>
           <div class="actions"><button class="btn accent" id="rm-preview">Show one now</button></div>
+        </div>
+        <div class="group">
+          <h2>Cards of the day</h2>
+          <div class="card">
+            <label class="row"><div class="txt"><b>Morning adhkar</b><small>After Fajr; click to open them on noorliummi.io</small></div><input type="checkbox" class="sw" data-feature="remindMorning"></label>
+            <label class="row"><div class="txt"><b>Evening adhkar</b><small>After Asr</small></div><input type="checkbox" class="sw" data-feature="remindEvening"></label>
+            <label class="row"><div class="txt"><b>Friday reminder</b><small>Surat al-Kahf, from Dhuhr</small></div><input type="checkbox" class="sw" data-feature="remindFriday"></label>
+            <label class="row"><div class="txt"><b>Hijri occasions</b><small>Ramadan, the ten days, Arafah, Ashura, the white days: the evening before</small></div><input type="checkbox" class="sw" data-feature="remindHijri"></label>
+            <label class="row"><div class="txt"><b>Daily Qur'an wird</b><small>After Dhuhr; it goes on where you stopped</small></div><input type="checkbox" class="sw" data-feature="remindWird"></label>
+          </div>
         </div>
       </section>
 
@@ -302,6 +318,23 @@
       </section>
 
       <!-- NOOR LI UMMI (Noorliummi Island) -->
+      <section id="welcome" class="page">
+        <span class="noor-logo" aria-hidden="true"></span>
+        <h1>Welcome to Noor Li Ummi</h1>
+        <p class="welcome-lead">A few things to set once. Everything can be changed later here in Settings.</p>
+        <div class="group">
+          <div class="card">
+            <div class="row"><div class="txt"><b>Your city</b><small>For the prayer times: automatic, or search for it</small></div><button class="btn" data-go="general">Set the city</button></div>
+            <label class="row"><div class="txt"><b>Spoken prayer call</b><small>A voice says it is time for the adhan of the prayer</small></div><input type="checkbox" class="sw" data-feature="prayerCall"></label>
+            <label class="row"><div class="txt"><b>Adhan sound</b><small>The opening of the adhan with the prayer alert</small></div><input type="checkbox" class="sw" data-feature="adhanSound"></label>
+            <div class="row"><div class="txt"><b>Prayer &amp; Dhikr</b><small>Alerts, iqama, reminders and the cards of the day</small></div><button class="btn" data-go="faith">Open</button></div>
+            <div class="row"><div class="txt"><b>Themes</b><small>The island's colours</small></div><button class="btn" data-go="themes-page">Choose</button></div>
+            <div class="row"><div class="txt"><b>Lessons and the Prophet's biography</b><small>From noorliummi.io</small></div><button class="btn" data-go="noor">Open</button></div>
+          </div>
+        </div>
+        <div class="actions"><button class="btn accent" data-go="noor">Done</button></div>
+      </section>
+
       <section id="noor" class="page">
         <span class="noor-logo" aria-hidden="true"></span>
         <h1>Noor Li Ummi</h1>
@@ -351,5 +384,6 @@
   <script src="prefs.js"></script>
   <script src="lessons-data.js"></script>
   <script src="lessons.js"></script>
+  <script src="welcome.js"></script>
 </body>
 </html>

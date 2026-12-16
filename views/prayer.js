@@ -5,7 +5,9 @@
   const NAMES = { imsak: 'الإمساك', fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' };
   const PRAYERS = ORDER.filter((k) => k !== 'sunrise');
   const isRamadan = (d) => d?.today?.hijriMonth === 9;
-  const SOON_MIN = 10;
+  // Noorliummi Island: the alert before the adhan (Settings, 0: none) and the iqama after it
+  const soonMin = () => Math.max(0, Number(state.features.prayerSoonMin ?? 10) || 0);
+  const iqamaMin = () => Math.max(0, Number(state.features.iqamaAfter) || 0);
 
   const view = $('#v-prayer');
   const listEl = $('#pr-list');
@@ -132,9 +134,13 @@
           showToast('prayer', `حان الآن موعد أذان ${NAMES[k]}`, clock(t), 0, 9000);
           setTimeout(() => island.classList.remove('prayer-alert'), 9200);
         }
-      } else if (diff > 0 && diff <= SOON_MIN * 60000 && diff > (SOON_MIN - 1) * 60000 && !fired.has(`${id}-soon`)) {
+      } else if (soonMin() && diff > 0 && diff <= soonMin() * 60000 && diff > (soonMin() - 1) * 60000 && !fired.has(`${id}-soon`)) {
         fired.add(`${id}-soon`);
-        showToast('prayer-soon', `${NAMES[k]} بعد ${SOON_MIN} دقائق`, clock(t), 0, 5000);
+        showToast('prayer-soon', `${NAMES[k]} بعد ${soonMin()} ${soonMin() === 2 ? 'دقيقتين' : soonMin() <= 10 && soonMin() > 2 ? 'دقائق' : 'دقيقة'}`, clock(t), 0, 5000);
+      } else if (iqamaMin() && diff <= -iqamaMin() * 60000 && diff > -(iqamaMin() + 1) * 60000 && !fired.has(`${id}-iqama`)) {
+        fired.add(`${id}-iqama`);
+        showToast('prayer', `إقامة صلاة ${NAMES[k]}`, clock(new Date(t.getTime() + iqamaMin() * 60000)), 0, 8000);
+        chime();
       }
     }
   }
@@ -198,6 +204,13 @@
       $('#i-pr-left').textContent = left(ms);
       $('#v-pr-name').textContent = NAMES[next.key];
       $('#v-pr-left').textContent = shortLeft(ms);
+      // Noorliummi Island: how much of the time since the last prayer has passed
+      const prev = [...PRAYERS].reverse().map((k) => at(d.today.date, d.today.times[k])).find((x) => x <= now);
+      const bar = $('#pr-prog');
+      if (bar) {
+        bar.hidden = !prev;
+        if (prev) bar.firstElementChild.style.width = `${Math.min(100, ((now - prev) / (next.time - prev)) * 100).toFixed(1)}%`;
+      }
     }
     $('#pr-hijri').textContent = d.today.hijri || '';
     ramadan(d, now);
@@ -211,6 +224,13 @@
     }
     remind(d, now);
   }
+
+  // Noorliummi Island: today's prayer times as moments, for the cards of the day (noor-days.js)
+  window.prayerMoments = () => {
+    const d = days();
+    if (!d) return null;
+    return Object.fromEntries(PRAYERS.map((k) => [k, at(d.today.date, d.today.times[k])]));
+  };
 
   // for the morning card: the next prayer as text
   window.nextPrayerText = () => {
