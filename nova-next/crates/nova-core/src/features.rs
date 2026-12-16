@@ -32,6 +32,7 @@ pub fn defaults() -> Map<String, Value> {
         ("prayerAlerts", json!(true)),
         ("asrHanafi", json!(false)), // Asr by the Hanafi shadow rule
         ("adhanSound", json!(false)), // the adhan plays with the prayer alert (off until turned on)
+        ("prayerCall", json!(true)), // Noorliummi Island: a voice announces the adhan time
         ("adhanShort", json!(true)), // Noorliummi Island: only the opening of the adhan, as a short alert
         ("adhanShortFor", json!(20)), // its length, seconds
         ("hijriAdjust", json!(0)),   // days added to the Hijri date (local moon sighting)

@@ -44,6 +44,8 @@
     'Dhikr of the hour': 'ذكر كل ساعة',
     'Days to Ramadan': 'العدّ لرمضان',
     'Qibla direction': 'اتجاه القبلة',
+    'Spoken prayer call': 'تنبيه صوتي بموعد الأذان',
+    'A voice says it is time for the adhan of the prayer': 'صوت يقول: حان الآن موعد أذان الصلاة',
     'Only the opening of the adhan': 'بداية الأذان فقط',
     'A short alert: the adhan fades out after its first seconds': 'تنبيه قصير: يخفت الأذان بعد ثوانيه الأولى',
     'Length of the opening': 'مدة البداية',

@@ -118,7 +118,7 @@
       if (diff <= 0 && diff > -60000 && !fired.has(`${id}-now`)) {
         fired.add(`${id}-now`);
         note('🕌', `أذان ${NAMES[k]} ${clock(t)}`);
-        chime();
+        callOrChime(k);
         // Noor in her prayer cap on the rug; the plain toast when she's off or there's no room
         const iftar = k === 'maghrib' && isRamadan(d) ? ' · تقبّل الله صيامك' : '';
         const shown = feat('novaPrayer') && window.playScene?.({
@@ -167,6 +167,15 @@
 
   // soft descending three-note bell (shared AudioContext, renderer.js playTones)
   const chime = () => playTones([[0, 784], [0.35, 659], [0.7, 523]], { peak: 0.18, attack: 0.03, decay: 1.4 });
+  // Noorliummi Island: a voice says "حان الآن موعد أذان <prayer>" (sounds/call-<prayer>.mp3);
+  // the bell when the voice is off, when the adhan itself plays, or when the file can't play
+  const callAudio = new Audio();
+  function callOrChime(k) {
+    if (!feat('prayerCall') || feat('adhanSound')) { chime(); return; }
+    callAudio.src = `sounds/call-${k}.mp3`;
+    callAudio.volume = 1;
+    callAudio.play().catch(() => chime());
+  }
 
   let lastListKey = '';
   function tick() {

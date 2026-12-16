@@ -102,6 +102,10 @@ the license asks of modified versions.
   tasks, downloads), the app's name gives way down to its dot, the bell shows only with news.
 - The adhan's sound is off again by default: the prayer alert is its text and chime.
 
+## 1.0.15 (December 2026)
+- The prayer alert speaks: a voice says "حان الآن موعد أذان" and the prayer's name (on by default;
+  Settings › Prayer & Dhikr). The voice was made with Lahajati (AI voice).
+
 ## Not changed yet
 - Plugins and news are still checked against the original author's signing key, so the two
   built-in plugins (Quran Radio, Tasks) work exactly as he published them, and nothing else can be

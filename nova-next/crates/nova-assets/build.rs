@@ -372,6 +372,7 @@ const PATCHES: &[(&str, &str, &str)] = &[
     // (1.8.7) the adhan's sound (nova-app adhan.rs, pages/views/adhan.js, pages/prefs/adhan.js)
     ("prefs/index.html", r##"            <label class="row"><b>Hanafi Asr</b><input type="checkbox" class="sw" data-feature="asrHanafi"></label>
 "##, r##"            <label class="row"><b>Hanafi Asr</b><input type="checkbox" class="sw" data-feature="asrHanafi"></label>
+            <label class="row"><div class="txt"><b>Spoken prayer call</b><small>A voice says it is time for the adhan of the prayer</small></div><input type="checkbox" class="sw" data-feature="prayerCall"></label>
             <label class="row"><div class="txt"><b>Adhan sound</b><small>Plays with the prayer alert, which lasts as long as the adhan</small></div><input type="checkbox" class="sw" data-feature="adhanSound"></label>
             <label class="row sub" data-needs="adhanSound"><div class="txt"><b>Only the opening of the adhan</b><small>A short alert: the adhan fades out after its first seconds</small></div><input type="checkbox" class="sw" data-feature="adhanShort"></label>
             <div class="row sub" data-needs="adhanSound adhanShort"><b>Length of the opening</b><div class="stepper" data-num="adhanShortFor" data-steps="10,15,20,25,30,45,60" data-unit="s"><button data-dir="-1" aria-label="Less">−</button><output></output><button data-dir="1" aria-label="More">+</button></div></div>
