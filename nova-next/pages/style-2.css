@@ -211,3 +211,21 @@ body[data-theme="noor"] .tab.active { color: #e6cf9a; }
 body[data-theme="noor"] .eq i { background: #e6cf9a; box-shadow: none; }
 body[data-theme="noor"] .pr-row.next { background: rgba(230, 207, 154, .12); box-shadow: inset 0 0 0 .5px rgba(230, 207, 154, .4); }
 body[data-theme="noor"] .pr-bell.on { background: rgba(230, 207, 154, .14); color: #e6cf9a; }
+
+/* Noorliummi Island 1.0.14: the open island's top row holds any number of tabs (the radio, tasks
+   and downloads tabs come and go) without one part covering another. The tabs come first: they
+   keep their room and narrow a little when there are many; the app's name on the left gives its
+   room up, down to its dot; the bell shows only when there is news to read. */
+.topbar { display: flex; align-items: center; gap: 8px; }
+.chip-slot { container-type: inline-size; flex: 1 1 0; min-width: 24px; display: flex; }
+.topbar .chip { min-width: 24px; max-width: min(128px, 100%); }
+@container (max-width: 62px) {
+  .topbar .chip { width: 24px; padding: 0; justify-content: center; }
+  .topbar #x-app-name { display: none; }
+}
+.topbar .seg { flex: 0 1 auto; min-width: 0; }
+.topbar .tab { flex: 0 1 auto; width: 36px; min-width: 26px; padding: 0; justify-content: center; }
+.topbar .tab.active { flex: 0 0 auto; width: auto; padding: 0 12px 0 10px; }
+.topbar .tab.active span { max-width: 76px; text-overflow: ellipsis; }
+.topbar .clock { flex: 1 0 auto; justify-content: flex-end; gap: 2px; }
+.topbar .bell:not(.unread) { display: none; }

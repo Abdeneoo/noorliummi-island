@@ -97,6 +97,11 @@ the license asks of modified versions.
 ## 1.0.13 (December 2026)
 - The prayer alert reads "حان الآن موعد أذان" with the prayer's name.
 
+## 1.0.14 (December 2026)
+- The open island's top row was rebuilt: the tabs keep their room with any number of them (radio,
+  tasks, downloads), the app's name gives way down to its dot, the bell shows only with news.
+- The adhan's sound is off again by default: the prayer alert is its text and chime.
+
 ## Not changed yet
 - Plugins and news are still checked against the original author's signing key, so the two
   built-in plugins (Quran Radio, Tasks) work exactly as he published them, and nothing else can be
