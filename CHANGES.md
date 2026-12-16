@@ -89,6 +89,11 @@ the license asks of modified versions.
 - Reminder cards are smaller, and each stays as long as its text takes to read (from 3 seconds up
   to the time set in Settings).
 
+## 1.0.12 (December 2026)
+- The prayer alert plays the opening of the adhan and fades out (20 seconds by default; the length
+  and the whole adhan are choices in Settings). The adhan's sound is on by default.
+- Updates are looked for every 10 minutes, and the tray menu has "Check for updates now".
+
 ## Not changed yet
 - Plugins and news are still checked against the original author's signing key, so the two
   built-in plugins (Quran Radio, Tasks) work exactly as he published them, and nothing else can be

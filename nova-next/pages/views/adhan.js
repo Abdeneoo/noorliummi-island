@@ -20,8 +20,25 @@
   let cur = sounds.main;
   window.addEventListener('island:adhan', (e) => { cur = e.detail?.prayer === 'fajr' ? sounds.fajr : sounds.main; });
 
+  // Noorliummi Island: "Only the opening of the adhan" (Settings): the alert is the adhan's first
+  // seconds, faded out at the end. 0: the whole adhan.
+  const FADE_MS = 2500;
+  const shortMs = () => (feat('adhanShort') ? Math.max(5, state.features.adhanShortFor || 20) * 1000 : 0);
+  let fadeAt = null;
+  let fadeStep = null;
+  function clearShort() {
+    clearTimeout(fadeAt);
+    clearInterval(fadeStep);
+    fadeAt = fadeStep = null;
+    for (const s of Object.values(sounds)) s.audio.volume = 1;
+  }
+
   // the alert's length: the adhan and a moment after it (8 min at most, whatever the file)
-  const lengthMs = () => Math.min(Math.round(cur.audio.duration * 1000) + 1500, 8 * 60000);
+  const lengthMs = () => {
+    const whole = Math.min(Math.round(cur.audio.duration * 1000) + 1500, 8 * 60000);
+    const short = shortMs();
+    return short && short + 500 < whole ? short + 500 : whole;
+  };
 
   const SPEAKER = '<svg class="s" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
   const btn = document.createElement('button');
@@ -41,10 +58,27 @@
     btn.setAttribute('aria-label', btn.title);
   }
   function play() {
+    clearShort();
     cur.audio.currentTime = 0;
     cur.audio.play().catch(() => {});
+    const short = shortMs();
+    if (short && short < cur.audio.duration * 1000) {
+      const a = cur.audio;
+      fadeAt = setTimeout(() => {
+        const t0 = Date.now();
+        fadeStep = setInterval(() => {
+          const left = 1 - (Date.now() - t0) / FADE_MS;
+          if (left <= 0) {
+            stop();
+            mark();
+            if (inAlert && window.sceneShowing?.()) window.endScene?.();
+          } else a.volume = left;
+        }, 100);
+      }, short - FADE_MS);
+    }
   }
   function stop() {
+    clearShort();
     for (const s of Object.values(sounds)) {
       s.audio.pause();
       try { s.audio.currentTime = 0; } catch {}

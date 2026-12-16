@@ -21,6 +21,7 @@ pub const ID_QUIT: u32 = 7;
 pub const ID_LESSON_TOGGLE: u32 = 8;
 pub const ID_LESSON_STOP: u32 = 9;
 pub const ID_LESSONS: u32 = 10;
+pub const ID_UPDATE: u32 = 11;
 
 /// Adds the tray icon (icon file from the embedded app icon), tooltip "Noorliummi Island".
 pub fn add(hwnd: HWND) {
@@ -106,6 +107,7 @@ pub fn popup(_hwnd: HWND, s: &MenuState) -> u32 {
         }
         let _ = AppendMenuW(menu, MF_STRING, ID_TOGGLE as usize, &HSTRING::from("Expand / collapse\tCtrl+Alt+I"));
         let _ = AppendMenuW(menu, MF_STRING, ID_SETTINGS as usize, &HSTRING::from("Settings…"));
+        let _ = AppendMenuW(menu, MF_STRING, ID_UPDATE as usize, &HSTRING::from("Check for updates now"));
         let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
         let _ = AppendMenuW(menu, MF_STRING, ID_QUIT as usize, &HSTRING::from("Quit"));
         let mut p = POINT::default();

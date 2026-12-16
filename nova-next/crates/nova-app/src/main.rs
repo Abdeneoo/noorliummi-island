@@ -499,6 +499,8 @@ pub fn menu(h: HWND) {
         tray::ID_STARTUP => startup::set_start_with_windows(!state.startup.unwrap_or(false)),
         tray::ID_SETTINGS => prefs::open(None),
         tray::ID_LESSONS => prefs::open(Some("noor".into())),
+        // Noorliummi Island: a check at once; a newer version is downloaded and then installs itself
+        tray::ID_UPDATE => a.borrow().updater.check_now(),
         tray::ID_TOGGLE => (a.borrow().core.send)("toggle", Value::Null),
         tray::ID_LESSON_TOGGLE => router::lesson_send(&a, if state.lesson.as_ref().is_some_and(|l| l.1) { "pause" } else { "resume" }),
         tray::ID_LESSON_STOP => router::lesson_send(&a, "stop"),
