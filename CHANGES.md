@@ -142,6 +142,8 @@ the license asks of modified versions.
   any other theme they are unchanged (pixel-compared). Radio and Lessons read the theme when they open, through a
   new "theme-get" call that answers the theme's id only; Settings follows a change at once.
   A build check fails if a rule of pages/prefs/light-windows.css is not scoped to the light theme.
+- nova-next/tests/prayer-alerts.mjs: the prayer alerts end to end on a fake clock (alert before, spoken call,
+  iqama, prayerCall off, alerts off): 9/9 locally; run by hand (nova-next/tests/README.md).
 - Tests: every hadith and verse of the widgets must be, character for character, a line of
   views/reminders-data.js (the file written from noorliummi.io's data).
 - nova-next/tools/noorliummi-reminders.py reads the site's hadiths whether their line breaks are
