@@ -10,4 +10,6 @@ contextBridge.exposeInMainWorld('radio', {
   play: (station, surah) => ipcRenderer.send('radio-play', { station, surah: surah || null }),
   favorite: (id, on) => ipcRenderer.send('radio-fav', id, !!on),
   window: (action) => ipcRenderer.send('radio-window', action),
+  // Noorliummi Island: the chosen theme's id, so this window can follow «نور لأمي الفاتح»
+  theme: () => ipcRenderer.invoke('theme-get'),
 });

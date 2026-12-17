@@ -1,0 +1,77 @@
+/* Noorliummi Island: Settings, Radio and Lessons in «نور لأمي الفاتح» (noor-light).
+   Only active while that theme is chosen (window-theme.js sets body[data-theme]); every other theme keeps
+   these windows exactly as they were. Colours: cream #fbf8ef / #efe6cf, emerald #236b54, ink #12392e, gold #b08e4e. */
+body[data-theme="noor-light"] {
+  --bg: #fbf8ef;
+  --side: #f2ead6;
+  --panel: rgba(18, 57, 46, .045);
+  --stroke: rgba(18, 57, 46, .13);
+  --text-1: #12392e;
+  --text-2: rgba(18, 57, 46, .74);
+  --text-3: rgba(18, 57, 46, .52);
+  --accent: #236b54;
+  --accent-2: #b08e4e;
+  --green: #1f7a46;
+  --ink-a: rgba(18, 57, 46, .06);
+  --ink-b: rgba(18, 57, 46, .1);
+  --ink-c: rgba(18, 57, 46, .16);
+  color-scheme: light;
+}
+
+/* white-on-dark text that would vanish on cream */
+body[data-theme="noor-light"] :is(.win-btns button:hover, .search input, .side a:hover, .side a.on, .chip:has(input:checked),
+  .seg button[aria-checked="true"], .stepper button:hover:not(:disabled), .th-meta b, .back:hover, .star:hover,
+  .side .site:hover, .ls-ep:hover, .side-social:hover, .side-social.tg:hover, .row.field input) { color: var(--text-1); }
+body[data-theme="noor-light"] .win-btns .close:hover { color: #fff; }
+
+/* translucent white surfaces become translucent ink */
+body[data-theme="noor-light"] :is(.win-btns button:hover, .search, .chip:hover, .btn, .status, .app-tags i, .select,
+  .row.st:hover, .surah:hover, .row.ep:hover, .loc-results button:hover, label.row:hover, .side a:hover, .th-card:hover,
+  .wg-tile:hover, .wg-tile.soon:hover, .star:hover, .side .site:hover, .ls-ep:hover) { background: var(--ink-a); }
+body[data-theme="noor-light"] :is(.side a.on, .btn:hover, .stepper button:hover:not(:disabled), kbd, .surah .num, .plug-bar-line) { background: var(--ink-b); }
+body[data-theme="noor-light"] :is(.seg, .stepper, .row.field input) { background: rgba(18, 57, 46, .05); }
+body[data-theme="noor-light"] .seg button[aria-checked="true"] { background: #fff; box-shadow: 0 1px 3px rgba(18, 57, 46, .18); }
+body[data-theme="noor-light"] .sw { background: var(--ink-c); }
+body[data-theme="noor-light"] .sw:checked { background: var(--accent); }
+body[data-theme="noor-light"] :is(.th-card, .wg-tile) { background: rgba(255, 255, 255, .6); }
+body[data-theme="noor-light"] .wg-tile { border-color: var(--stroke); }
+body[data-theme="noor-light"] .wg-tile.on { background: rgba(35, 107, 84, .08); }
+body[data-theme="noor-light"] :is(.plug + .plug, .wg-now-row + .wg-now-row) { border-top-color: var(--stroke); }
+body[data-theme="noor-light"] .content::-webkit-scrollbar-thumb { background: var(--ink-c); background-clip: padding-box; }
+body[data-theme="noor-light"] :is(.select option, .adhan-row .adhan-site option, .ls-series option) { background: #fbf8ef; color: #12392e; }
+body[data-theme="noor-light"] :is(.adhan-row .adhan-site, .ls-series) { color: var(--text-1); background-color: var(--ink-a); }
+body[data-theme="noor-light"] .btn.accent { background: var(--accent); color: #fbf8ef; }
+body[data-theme="noor-light"] .btn.accent:hover { background: #1b5a46; }
+
+/* chips, badges and states: the same meaning in darker tones */
+body[data-theme="noor-light"] .chip:has(input:checked) { background: rgba(35, 107, 84, .1); box-shadow: inset 0 0 0 1px rgba(35, 107, 84, .5); }
+body[data-theme="noor-light"] .chip:has(input:checked) svg { color: var(--accent); }
+body[data-theme="noor-light"] :is(.status.ok, .app-tags i:first-child, .th-meta em) { background: rgba(31, 122, 70, .12); color: #1f7a46; }
+body[data-theme="noor-light"] .status.failed { background: rgba(176, 48, 40, .1); color: #a3392f; }
+body[data-theme="noor-light"] .hint.warn { color: #9a5b00; }
+body[data-theme="noor-light"] .plug-ico { background: rgba(35, 107, 84, .12); color: #236b54; }
+body[data-theme="noor-light"] .plug-ico.tasks { background: rgba(10, 102, 194, .1); color: #0a66c2; }
+body[data-theme="noor-light"] .plug-bar-line b { background: #1f7a46; }
+body[data-theme="noor-light"] .wg-chip { background: var(--ink-a); color: var(--text-2); }
+body[data-theme="noor-light"] .wg-tile:hover .wg-chip { background: var(--accent); color: #fbf8ef; }
+body[data-theme="noor-light"] .wg-tile.on .wg-chip { background: rgba(35, 107, 84, .16); color: #1b5a46; }
+body[data-theme="noor-light"] .wg-tile.on:hover .wg-chip { background: rgba(176, 48, 40, .12); color: #a3392f; }
+body[data-theme="noor-light"] :is(.wg-tile.soon .wg-chip, .wg-tile.soon:hover .wg-chip) { background: rgba(176, 142, 78, .16); color: #7a5a1e; }
+body[data-theme="noor-light"] .update-bar { background: linear-gradient(90deg, rgba(31, 122, 70, .1), rgba(35, 107, 84, .06)), #fff; box-shadow: inset 0 0 0 1px rgba(31, 122, 70, .35), 0 10px 24px -14px rgba(18, 57, 46, .35); }
+body[data-theme="noor-light"] .update-bar .ver, body[data-theme="noor-light"] #update-check-row[data-tone="ok"] small { color: #1f7a46; }
+body[data-theme="noor-light"] #update-check-row[data-tone="new"] small { color: #236b54; }
+body[data-theme="noor-light"] #update-check-row[data-tone="bad"] small { color: #a3392f; }
+body[data-theme="noor-light"] .side-social svg { fill: #1877f2; }
+body[data-theme="noor-light"] .side-social.tg svg { fill: #1a8ccf; }
+
+/* lessons: gold accents darken; the emerald player banner keeps its light text */
+body[data-theme="noor-light"] :is(.ls-ep.on, .ep.now .t, .ep .left) { color: #8a6a2c; }
+body[data-theme="noor-light"] .ls-ep.on { background: rgba(176, 142, 78, .14); }
+body[data-theme="noor-light"] .ls-bar { accent-color: #b08e4e; }
+body[data-theme="noor-light"] .player { color: #fbf8ef; }
+
+/* radio: favourites gold, the station playing now green */
+body[data-theme="noor-light"] :is(.star.on, .side a.fav svg) { color: #b08e4e; }
+body[data-theme="noor-light"] .live-btn.now { background: rgba(31, 122, 70, .12); box-shadow: inset 0 0 0 1px rgba(31, 122, 70, .4); }
+body[data-theme="noor-light"] .surah.now { background: rgba(31, 122, 70, .07); box-shadow: inset 0 0 0 1px rgba(31, 122, 70, .45); }
+body[data-theme="noor-light"] .surah.now .num { background: rgba(31, 122, 70, .14); }

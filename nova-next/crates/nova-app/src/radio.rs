@@ -56,6 +56,8 @@ pub fn channel(a: &Rc<RefCell<App>>, channel: &str, args: &[Value]) -> Option<Va
     let arg0 = args.first().cloned().unwrap_or(Value::Null);
     match channel {
         "radio-data" => return Some(data(a)),
+        // Noorliummi Island: the chosen theme, so the window can follow «نور لأمي الفاتح»
+        "theme-get" => return Some(crate::router::theme(a)),
         // the island plays it
         "radio-play" => {
             let station = arg0["station"].as_str().filter(|s| !s.is_empty() && s.len() <= 80).map(str::to_string);

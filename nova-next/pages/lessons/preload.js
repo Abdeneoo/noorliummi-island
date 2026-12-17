@@ -8,4 +8,6 @@ contextBridge.exposeInMainWorld('lessons', {
   onState: (cb) => ipcRenderer.on('lesson-state', (_e, v) => cb(v)),
   window: (action) => ipcRenderer.send('lessons-window', action),
   site: () => ipcRenderer.send('lessons-site'),
+  // the chosen theme's id, so this window can follow «نور لأمي الفاتح»
+  theme: () => ipcRenderer.invoke('theme-get'),
 });

@@ -138,6 +138,10 @@ the license asks of modified versions.
 - Hadith of the day widget: taller (370×228, like the month widget is tall), so a hadith reads at
   13–16 px instead of shrinking to 11.5.
 - Timer on the light theme: Start, the time, the ring and Focus in darker tones that read on cream.
+- Settings, Radio and Lessons follow «نور لأمي الفاتح» when it is the chosen theme (cream, emerald, gold). Under
+  any other theme they are unchanged (pixel-compared). Radio and Lessons read the theme when they open, through a
+  new "theme-get" call that answers the theme's id only; Settings follows a change at once.
+  A build check fails if a rule of pages/prefs/light-windows.css is not scoped to the light theme.
 - Tests: every hadith and verse of the widgets must be, character for character, a line of
   views/reminders-data.js (the file written from noorliummi.io's data).
 - nova-next/tools/noorliummi-reminders.py reads the site's hadiths whether their line breaks are

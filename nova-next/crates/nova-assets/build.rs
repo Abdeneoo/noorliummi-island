@@ -467,9 +467,42 @@ fn mime(path: &str) -> &'static str {
     }
 }
 
+/// Noorliummi Island: every rule of pages/prefs/light-windows.css must start with the light theme's
+/// body selector, so Settings, Radio and Lessons stay exactly as they were under any other theme.
+fn check_light_windows(css: &str) {
+    let mut text = String::new();
+    let mut rest = css;
+    while let Some(i) = rest.find("/*") {
+        text.push_str(&rest[..i]);
+        rest = rest[i..].find("*/").map_or("", |j| &rest[i + j + 2..]);
+    }
+    text.push_str(rest);
+    for block in text.split('}') {
+        let Some((sel, _)) = block.split_once('{') else { continue };
+        let (mut depth, mut part) = (0, String::new());
+        let mut parts = Vec::new();
+        for c in sel.chars() {
+            match c {
+                '(' => depth += 1,
+                ')' => depth -= 1,
+                ',' if depth == 0 => { parts.push(std::mem::take(&mut part)); continue; }
+                _ => {}
+            }
+            part.push(c);
+        }
+        parts.push(part);
+        for p in parts {
+            let p = p.trim();
+            assert!(p.starts_with("body[data-theme=\"noor-light\"]"), "light-windows.css: a rule not scoped to the light theme: {p}");
+        }
+    }
+}
+
 fn main() {
     let manifest_dir = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap());
     let root = manifest_dir.join("../../..").canonicalize().unwrap();
+    println!("cargo:rerun-if-changed={}", root.join("nova-next/pages/prefs/light-windows.css").display());
+    check_light_windows(&fs::read_to_string(root.join("nova-next/pages/prefs/light-windows.css")).unwrap());
     let out_dir = PathBuf::from(env::var("OUT_DIR").unwrap());
     let mut files: Vec<String> = Vec::new();
     for (dir, exts) in SERVED {

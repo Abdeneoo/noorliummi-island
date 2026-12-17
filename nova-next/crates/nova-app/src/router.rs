@@ -141,12 +141,18 @@ pub fn lesson_get(app: &Rc<RefCell<App>>) -> Value {
     LESSON.with(|l| l.borrow().clone())
 }
 
+/// Noorliummi Island: the chosen theme's id, the only feature the Radio and Lessons windows may read.
+pub fn theme(app: &Rc<RefCell<App>>) -> Value {
+    json!(app.borrow().core.features.get()["theme"].as_str().unwrap_or("original"))
+}
+
 /// Noorliummi Island: messages from the Lessons window (lessons/preload.js).
 fn lessons_channel(app: &Rc<RefCell<App>>, channel: &str, args: &[Value]) -> Option<Value> {
     let arg0 = args.first().cloned().unwrap_or(Value::Null);
     match channel {
         "lesson-cmd" => lesson_cmd(app, &arg0),
         "lesson-get" => return Some(lesson_get(app)),
+        "theme-get" => return Some(theme(app)),
         "lessons-window" => match arg0.as_str() {
             Some("close") => crate::prefs::close_kind(crate::prefs::Kind::Lessons),
             Some("minimize") => crate::prefs::minimize_kind(crate::prefs::Kind::Lessons),
