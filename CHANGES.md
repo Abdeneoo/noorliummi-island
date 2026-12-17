@@ -134,8 +134,16 @@ the license asks of modified versions.
 - The tray menu in Arabic (it follows the Settings language), right to left; Settings opens in Arabic.
 - The tests run on a Cairo clock in CI, like the calendar fixtures.
 
+## 1.0.20
+- Hadith of the day widget: taller (370×228, like the month widget is tall), so a hadith reads at
+  13–16 px instead of shrinking to 11.5.
+- Timer on the light theme: Start, the time, the ring and Focus in darker tones that read on cream.
+- Tests: every hadith and verse of the widgets must be, character for character, a line of
+  views/reminders-data.js (the file written from noorliummi.io's data).
+- nova-next/tools/noorliummi-reminders.py reads the site's hadiths whether their line breaks are
+  <br> (before 16 December 2026) or newlines (since); its output is unchanged.
+
 ## Not changed yet
 - Plugins and news are still checked against the original author's signing key, so the two
   built-in plugins (Quran Radio, Tasks) work exactly as he published them, and nothing else can be
   installed until this edition has a key of its own.
-- The Microsoft Store manifest has placeholder publisher values; no Store package is built.

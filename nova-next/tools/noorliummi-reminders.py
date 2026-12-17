@@ -20,6 +20,8 @@ load = lambda p: json.loads(Path(p).read_text(encoding='utf-8'))
 js = lambda s: json.dumps(s, ensure_ascii=False)
 line = lambda kind, text, ref: f'  {{ kind: {js(kind)}, text: {js(text)}, ref: {js(ref)} }},'
 one = lambda t: re.sub(r'\s*<br\s*/?>\s*', ' ', t).strip()
+# the site wrote a hadith's line breaks as <br> until 2026-12-16 and as a newline since: either is one space here
+one_h = lambda t: re.sub(r'\s*(?:<br\s*/?>|\n)\s*', ' ', t).strip()
 
 dhikr = []
 for f in sorted(glob.glob(str(SITE / 'adhkar' / '*.json')), key=lambda p: int(Path(p).stem) if Path(p).stem.isdigit() else -1):
@@ -42,11 +44,11 @@ for x in load(SITE / 'duas' / 'qahtani.json')['duas']:
 
 hadith = []
 for x in load(SITE / 'hadith' / 'nawawi.json'):
-    t = one(x['t'])
+    t = one_h(x['t'])
     if len(bare(t)) <= 240 and '<' not in t:
         hadith.append(line('hadith', t, f"الأربعون النووية · الحديث {num(x['n'])}"))
 for x in load(SITE / 'hadith' / 'qudsi' / '1.json'):
-    t = one(x['t'])
+    t = one_h(x['t'])
     if len(bare(t)) <= 240 and 'رواه' in t and '<' not in t:
         hadith.append(line('hadith', t, f"الأحاديث القدسية · الحديث {num(x['n'])}"))
 

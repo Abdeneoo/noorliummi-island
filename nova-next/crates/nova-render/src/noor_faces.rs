@@ -259,7 +259,7 @@ impl Face for Ayah {
 pub struct Hadith;
 impl Face for Hadith {
     fn size(&self) -> (f32, f32) {
-        (370.0, 176.0)
+        (370.0, 228.0)
     }
     fn id(&self) -> &str {
         "hadith"
@@ -276,7 +276,7 @@ impl Face for Hadith {
         let list = crate::noor_hadith::AHADITH;
         let (text, source) = list[(day + 7).rem_euclid(list.len() as i64) as usize];
         p.text("حديث اليوم", ui(11.5, 600), rect(0.0, 12.0, w, 28.0), Align::Center, &p.solid(c3(GOLD, 0.9))?.cast()?)?;
-        p.text_fit(text, ui(15.0, 500), 11.5, rect(14.0, 30.0, w - 14.0, 148.0), &p.solid(white(0.95))?.cast()?)?;
-        p.text(source, ui(11.0, 500), rect(14.0, 150.0, w - 14.0, 168.0), Align::Center, &p.solid(white(0.6))?.cast()?)
+        p.text_fit(text, ui(16.0, 500), 13.0, rect(16.0, 32.0, w - 16.0, 196.0), &p.solid(white(0.95))?.cast()?)?;
+        p.text(source, ui(11.0, 500), rect(14.0, 200.0, w - 14.0, 218.0), Align::Center, &p.solid(white(0.6))?.cast()?)
     }
 }

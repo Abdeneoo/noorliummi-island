@@ -297,3 +297,13 @@ body[data-theme="noor-light"] .seg-thumb { background: rgba(176, 142, 78, .25); 
 body[data-theme="noor-light"] #island.reminder .tint, body[data-theme="noor-light"] #island.expanded .tint,
 body[data-theme="noor-light"] #island.peek .tint, body[data-theme="noor-light"] .tint { background: transparent; }
 body[data-theme="noor-light"] #island.reminder .clip { box-shadow: 0 2px 4px rgba(0, 0, 0, .12), 0 24px 60px -12px rgba(0, 0, 0, .35), 0 0 0 .5px rgba(176, 142, 78, .6); }
+/* the timer on the light theme: its orange and red were too faint on cream; same layout, darker tones */
+body[data-theme="noor-light"] #tm-start.pill.primary { background: #236b54; color: #fbf8ef; }
+body[data-theme="noor-light"] #tm-start.pill.primary:hover { background: #1b5a46; }
+body[data-theme="noor-light"] .ring-label b { color: #8a6a2c; }
+body[data-theme="noor-light"] .ring .track { stroke: rgba(138, 106, 44, .18); }
+body[data-theme="noor-light"] .ring .fill { stroke: #b08e4e; filter: none; }
+body[data-theme="noor-light"] .presets .focus-btn { background: rgba(179, 64, 58, .1); color: #a3392f; }
+body[data-theme="noor-light"] .presets .focus-btn:hover { background: rgba(179, 64, 58, .18); }
+body[data-theme="noor-light"] .presets .focus-btn.sel { background: #a3392f; color: #fbf8ef; }
+body[data-theme="noor-light"] #island.focus-on #tm-ring { stroke: #a3392f; }

@@ -17,3 +17,28 @@ pub const AHADITH: &[(&str, &str)] = &[
     ("عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ : إِنَّ اللَّهَ تَبَارَكَ وَتَعَالَى يَقُولُ يَوْمَ الْقِيَامَةِ: أَيْنَ الْمُتَحَابُّونَ بجَلَالِي؟ الْيَوْمَ أُظِلُّهُمْ فِي ظِلِّي يَوْمَ لَا ظِلَّ إِلَّا ظِلِّي رواه البخاري (وكذلك مالك)", "الأحاديث القدسية · الحديث ٢٣"),
     ("عَنْ أبي هرَيرَةَ رَضِيَ اللهُ عَنْهُ أَنَّ رَسُولَ اللهِ صَلَّى الله عَلَيْهِ وَ سَلَّمَ قَالَ يَقُولُ اللهُ تَعَالَى : مَا لِعَبْدِي المُؤْمِنِ عِنْدِي جَزَاءٌ، إِذا قَبَضْتُ صَفِيَّهُ، مِنْ أَهلِ الدُّنْيَا، ثُمَّ احْتَسبَهُ، إِلَّا الجَنَّةَ رواه البخاري", "الأحاديث القدسية · الحديث ٢٩"),
 ];
+
+#[cfg(test)]
+mod tests {
+    /// Every widget text is a line of views/reminders-data.js, character for character: that file is
+    /// written from noorliummi.io's data by nova-next/tools/noorliummi-reminders.py, so a hadith or a
+    /// verse here cannot drift from its source without this failing.
+    const DATA: &str = include_str!("../../../../views/reminders-data.js");
+
+    #[test]
+    fn hadiths_are_word_for_word() {
+        for (t, src) in super::AHADITH {
+            let line = format!("text: \"{}\", ref: \"{}\"", t.replace('"', "\\\""), src);
+            assert!(DATA.contains(&line), "not in reminders-data.js: {src}");
+            assert!(t.chars().count() <= 300, "too long for the card: {src}");
+        }
+    }
+
+    #[test]
+    fn verses_are_word_for_word() {
+        for (t, r) in crate::noor_ayat::AYAT {
+            let line = format!("text: '{t}', ref: '{r}'");
+            assert!(DATA.contains(&line), "not in reminders-data.js: {r}");
+        }
+    }
+}
