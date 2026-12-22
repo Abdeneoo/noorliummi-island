@@ -135,6 +135,9 @@ the license asks of modified versions.
 - The tests run on a Cairo clock in CI, like the calendar fixtures.
 
 ## 1.0.20
+- The prayer alert is always the spoken call «حان الآن موعد أذان …»; the adhan plays only if someone turns
+  «Adhan sound» on by hand. The switch is a new setting (adhanManual, off), so an «on» saved by an older
+  version (adhanSound) no longer replaces the call.
 - Hadith of the day widget: taller (370×228, like the month widget is tall), so a hadith reads at
   13–16 px instead of shrinking to 11.5.
 - Timer on the light theme: Start, the time, the ring and Focus in darker tones that read on cream.

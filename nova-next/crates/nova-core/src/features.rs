@@ -39,7 +39,7 @@ pub fn defaults() -> Map<String, Value> {
         ("remindWird", json!(true)),
         ("welcomed", json!(false)), // Noorliummi Island: the welcome page was shown
         ("asrHanafi", json!(false)), // Asr by the Hanafi shadow rule
-        ("adhanSound", json!(false)), // the adhan plays with the prayer alert (off until turned on)
+        ("adhanManual", json!(false)), // the adhan instead of the spoken call: only when someone turns it on by hand (replaces adhanSound, so an old "on" is not carried over)
         ("prayerCall", json!(true)), // Noorliummi Island: a voice announces the adhan time
         ("adhanShort", json!(true)), // Noorliummi Island: only the opening of the adhan, as a short alert
         ("adhanShortFor", json!(20)), // its length, seconds

@@ -8,7 +8,8 @@
 // Needs puppeteer-core (npm i puppeteer-core) and Chrome. Checks, for the made-up Dhuhr at 12:00:
 //   10 minutes before: «الظهر بعد 10 دقائق»; at 12:00: the spoken call sounds/call-dhuhr.mp3 and the
 //   island:adhan event; 15 minutes after (iqama 15): «إقامة صلاة الظهر»; with prayerCall off, the Asr
-//   alert is a chime, not the call; with the alerts switched off, no toast.
+//   alert is a chime, not the call; an old adhanSound "on" does not stop the call, only adhanManual does;
+//   with the alerts switched off, no toast.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,7 +32,7 @@ const at = (hm) => new Date(`${DAY}T${hm}:00`).getTime();
 const times = { fajr: '05:00', sunrise: '06:20', dhuhr: '12:00', asr: '15:00', maghrib: '17:30', isha: '19:00' };
 const prayer = { city: 'مدينة تجريبية', today: { date: DAY, tz: '', method: 'تجريبي', hijri: '', hijriMonth: 6, times },
   tomorrow: { date: '2026-12-21', times } };
-const features = { prayerAlerts: true, prayerSoonMin: 10, iqamaAfter: 15, prayerCall: true, adhanSound: false, novaPrayer: false, theme: 'noor' };
+const features = { prayerAlerts: true, prayerSoonMin: 10, iqamaAfter: 15, prayerCall: true, adhanSound: true, adhanManual: false, novaPrayer: false, theme: 'noor' };
 
 const browser = await puppeteer.launch({ executablePath: chrome, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
 const page = await browser.newPage();
@@ -72,18 +73,21 @@ const check = (name, ok, log) => results.push({ name, ok: !!ok, log });
 let log = await step('11:50');
 check('10 minutes before: «الظهر بعد 10 دقائق»', log.some(([a, k, l]) => a === 'toast' && k === 'prayer-soon' && /الظهر بعد 10 دقائق/.test(l)), log);
 log = await step('12:00');
-check('at the time: the spoken call for Dhuhr', log.some(([a, f]) => a === 'play' && f === 'call-dhuhr.mp3'), log);
+check('at the time: the spoken call for Dhuhr (an old adhanSound "on" no longer wins)', log.some(([a, f]) => a === 'play' && f === 'call-dhuhr.mp3'), log);
 check('at the time: island:adhan for dhuhr', log.some(([a, k]) => a === 'adhan' && k === 'dhuhr'), log);
 log = await step('12:15');
 check('iqama 15: «إقامة صلاة الظهر»', log.some(([a, , l]) => a === 'toast' && /إقامة صلاة الظهر/.test(l)), log);
-await send('features', { ...features, prayerCall: false });
+await send('features', { ...features, adhanManual: true });
 log = await step('15:00');
-check('prayerCall off: no spoken call for Asr', !log.some(([a, f]) => a === 'play' && /^call-/.test(f)), log);
-check('prayerCall off: the Asr alert still shows', log.some(([a, k]) => a === 'toast' && k === 'prayer'), log);
-await send('features', { ...features, prayerAlerts: false });
+check('adhan turned on by hand: no spoken call for Asr', !log.some(([a, f]) => a === 'play' && /^call-/.test(f)), log);
+await send('features', { ...features, prayerCall: false });
 log = await step('17:30');
-check('alerts off: no toast at Maghrib', !log.some(([a]) => a === 'toast'), log);
-check('alerts off: island:adhan still fires (the adhan sound has its own switch)', log.some(([a, k]) => a === 'adhan' && k === 'maghrib'), log);
+check('prayerCall off: no spoken call at Maghrib', !log.some(([a, f]) => a === 'play' && /^call-/.test(f)), log);
+check('prayerCall off: the Maghrib alert still shows', log.some(([a, k]) => a === 'toast' && k === 'prayer'), log);
+await send('features', { ...features, prayerAlerts: false });
+log = await step('19:00');
+check('alerts off: no toast at Isha', !log.some(([a]) => a === 'toast'), log);
+check('alerts off: island:adhan still fires (the adhan sound has its own switch)', log.some(([a, k]) => a === 'adhan' && k === 'isha'), log);
 check('no page errors', errors.length === 0, errors);
 
 await browser.close();

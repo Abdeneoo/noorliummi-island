@@ -177,7 +177,7 @@
   // the bell when the voice is off, when the adhan itself plays, or when the file can't play
   const callAudio = new Audio();
   function callOrChime(k) {
-    if (!feat('prayerCall') || feat('adhanSound')) { chime(); return; }
+    if (!feat('prayerCall') || feat('adhanManual')) { chime(); return; }
     callAudio.src = `sounds/call-${k}.mp3`;
     callAudio.volume = 1;
     callAudio.play().catch(() => chime());

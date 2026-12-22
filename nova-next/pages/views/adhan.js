@@ -131,7 +131,7 @@
   // the scene's options from views/prayer.js: the sound on, it plays and sets the length
   window.adhanScene = () => {
     const base = { adhan: true, onClose: stop };
-    if (feat('adhanSound') && cur.ready) {
+    if (feat('adhanManual') && cur.ready) {
       play();
       return { ...base, ms: lengthMs() };
     }
@@ -139,7 +139,7 @@
   };
   // no room for the scene (a side-docked island): the plain toast, as long as the adhan
   window.adhanToast = () => {
-    if (!feat('adhanSound') || !cur.ready) return 0;
+    if (!feat('adhanManual') || !cur.ready) return 0;
     play();
     return lengthMs();
   };
