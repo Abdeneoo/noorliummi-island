@@ -24,7 +24,7 @@ contextBridge.exposeInMainWorld('nova', {
   onSaver: on('saver'),
   onRecording: on('recording'),
   setFeatures: (patch) => ipcRenderer.send('features-set', patch),
-  openSettings: () => ipcRenderer.send('open-settings'),
+  openSettings: (page) => ipcRenderer.send('open-settings', page),
   ready: () => ipcRenderer.send('island-ready'),
   onReminderNow: on('reminder-now'),
   onVisibility: on('visibility'),

@@ -307,3 +307,5 @@ body[data-theme="noor-light"] .presets .focus-btn { background: rgba(179, 64, 58
 body[data-theme="noor-light"] .presets .focus-btn:hover { background: rgba(179, 64, 58, .18); }
 body[data-theme="noor-light"] .presets .focus-btn.sel { background: #a3392f; color: #fbf8ef; }
 body[data-theme="noor-light"] #island.focus-on #tm-ring { stroke: #a3392f; }
+/* the prayer card's city when it is only a guess from the internet address: underlined, opens Settings */
+#pr-city.pr-guessed { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; color: var(--gold-2, #e6cf9a); }

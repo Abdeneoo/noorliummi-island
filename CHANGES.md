@@ -135,6 +135,9 @@ the license asks of modified versions.
 - The tests run on a Cairo clock in CI, like the calendar fixtures.
 
 ## 1.0.20
+- A city found only from the internet address (often the capital: all of Saudi Arabia shows as Riyadh) is
+  marked «تقريبي — اضغط لاختيار مدينتك» on the prayer card; a click opens Settings on the city search.
+  A city chosen by hand or found by Windows location is not marked.
 - The prayer alert is always the spoken call «حان الآن موعد أذان …»; the adhan plays only if someone turns
   «Adhan sound» on by hand. The switch is a new setting (adhanManual, off), so an «on» saved by an older
   version (adhanSound) no longer replaces the call.

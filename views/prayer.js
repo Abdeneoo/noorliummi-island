@@ -215,6 +215,15 @@
     $('#pr-hijri').textContent = d.today.hijri || '';
     ramadan(d, now);
     $('#pr-city').textContent = [data.city, d.today.method].filter(Boolean).join(' · ');
+    // Noorliummi Island: a city guessed from the internet address (often the capital) is marked, and a
+    // click opens Settings on the city search
+    const cityEl = $('#pr-city');
+    cityEl.classList.toggle('pr-guessed', !!data.guessed);
+    if (data.guessed) {
+      cityEl.textContent += ' · تقريبي — اضغط لاختيار مدينتك';
+      cityEl.title = 'المدينة محددة تقريبيًا من عنوان الإنترنت. اضغط لاختيار مدينتك من الإعدادات.';
+      if (!cityEl.dataset.wired) { cityEl.dataset.wired = '1'; cityEl.addEventListener('click', () => { if (cityEl.classList.contains('pr-guessed')) bridge.openSettings?.('general'); }); }
+    } else cityEl.removeAttribute('title');
 
     // the list only changes when a prayer passes
     const key = `${d.today.date}-${next?.key}`;

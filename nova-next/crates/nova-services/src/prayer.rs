@@ -102,6 +102,8 @@ impl Prayer {
             "city": format!("{}{}", loc["city"].as_str().unwrap_or(""), if approx { " (approx.)" } else { "" }),
             "today": day(today)?,
             "tomorrow": day(tomorrow)?,
+            // Noorliummi Island: the city came from the internet address or the time zone, not the user or Windows
+            "guessed": approx || loc["from_ip"] == true,
         }))
     }
 }

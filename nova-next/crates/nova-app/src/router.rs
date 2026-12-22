@@ -785,7 +785,9 @@ pub fn handle(app: &Rc<RefCell<App>>, msg: Msg, src: Src) {
             Value::Null
         }
         "open-settings" => {
-            crate::prefs::open(None);
+            // Noorliummi Island: an optional page id, e.g. "general" for the city search
+            let page = arg0.as_str().filter(|p| p.len() < 20 && p.chars().all(|c| c.is_ascii_lowercase())).map(str::to_string);
+            crate::prefs::open(page);
             Value::Null
         }
         // Noorliummi Island: the island's Lessons button: the Lessons window

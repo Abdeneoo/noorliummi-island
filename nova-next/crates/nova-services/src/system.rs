@@ -95,7 +95,10 @@ fn locate() -> Result<Value, String> {
             if let Some(loc) = pick(&j) {
                 if num(&loc["lat"]).is_some_and(f64::is_finite) && num(&loc["lon"]).is_some_and(f64::is_finite) {
                     // drop missing fields, like JSON.stringify drops undefined
-                    let o: serde_json::Map<String, Value> = loc.as_object().unwrap().iter().filter(|(_, v)| !v.is_null()).map(|(k, v)| (k.clone(), v.clone())).collect();
+                    let mut o: serde_json::Map<String, Value> = loc.as_object().unwrap().iter().filter(|(_, v)| !v.is_null()).map(|(k, v)| (k.clone(), v.clone())).collect();
+                    // Noorliummi Island: from the internet address only: often the capital (all of Saudi Arabia
+                    // shows as Riyadh), so the prayer card asks the user to confirm the city
+                    o.insert("from_ip".into(), json!(true));
                     return Ok(Value::Object(o));
                 }
             }

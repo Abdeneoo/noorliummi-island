@@ -47,7 +47,7 @@ await page.evaluateOnNewDocument((start, preload) => {
   };
   window.__log = [];
   const listen = {}; window.__listen = listen;
-  const ipc = { send: () => {}, invoke: () => Promise.resolve([]), on: (ch, cb) => { (listen[ch] = listen[ch] || []).push(cb); } };
+  const ipc = { send: (ch, a) => window.__log && window.__log.push(['send', ch, a]), invoke: () => Promise.resolve([]), on: (ch, cb) => { (listen[ch] = listen[ch] || []).push(cb); } };
   window.require = () => ({ contextBridge: { exposeInMainWorld: (n, o) => { window[n] = o; } }, ipcRenderer: ipc });
   new Function(preload)();
   HTMLMediaElement.prototype.play = function () { window.__log.push(['play', String(this.src).split('/').pop()]); return Promise.resolve(); };
@@ -88,6 +88,19 @@ await send('features', { ...features, prayerAlerts: false });
 log = await step('19:00');
 check('alerts off: no toast at Isha', !log.some(([a]) => a === 'toast'), log);
 check('alerts off: island:adhan still fires (the adhan sound has its own switch)', log.some(([a, k]) => a === 'adhan' && k === 'isha'), log);
+// a city guessed from the internet address is marked and opens Settings on the city search
+await send('features', features);
+await send('prayer', { ...prayer, city: 'Riyadh', guessed: true });
+await page.evaluate(() => { window.__log.length = 0; });
+await new Promise((r) => setTimeout(r, 1300));
+const city = await page.evaluate(() => { const e = document.querySelector('#pr-city'); e.click(); return { text: e.textContent, guessed: e.classList.contains('pr-guessed') }; });
+log = await page.evaluate(() => window.__log.slice());
+check('guessed city: marked «تقريبي»', city.guessed && /تقريبي/.test(city.text), city);
+check('guessed city: a click opens Settings on «general»', log.some(([a, ch, arg]) => a === 'send' && ch === 'open-settings' && arg === 'general'), log);
+await send('prayer', { ...prayer, city: 'الدمام' });
+await new Promise((r) => setTimeout(r, 1300));
+const city2 = await page.evaluate(() => { const e = document.querySelector('#pr-city'); return { text: e.textContent, guessed: e.classList.contains('pr-guessed') }; });
+check('chosen city: no «تقريبي»', !city2.guessed && !/تقريبي/.test(city2.text), city2);
 check('no page errors', errors.length === 0, errors);
 
 await browser.close();
